@@ -155,7 +155,7 @@
   .statuscell{display:flex;align-items:center;gap:8px}
   .rlabel{font-size:11px;color:var(--muted)}
   .badge{display:inline-block;padding:3px 11px;border-radius:20px;font-weight:700;font-size:12px}
-  .badge.red{background:#fde9e9;color:#b23b3b}.badge.yellow{background:#fdf3e0;color:#8a5a00}.badge.green{background:#e6f6ee;color:#1f7a4d}
+  .badge.red{background:#fde9e9;color:#b23b3b}.badge.yellow{background:#fdf3e0;color:#8a5a00}.badge.green{background:#e6f6ee;color:#1f7a4d}.badge.grey{background:#eef1f8;color:#55627a}
   .badge.fa{background:#efe9fb;color:#5b3fa8;font-size:11px;padding:2px 8px;white-space:nowrap}
   .hidden{display:none!important}
   /* navigation: sections on top, the section's pages underneath */
@@ -167,6 +167,24 @@
   .sec[data-sec=settings]{display:none}
   .secs+.tabs{margin-top:10px}
   .tabs.single{display:none}
+  /* home page */
+  .athome #stats,.athome #reqBanner,.athome #tbSvc{display:none!important}
+  .hhead{margin:6px 0 14px}.hhead h2{margin:0 0 2px;font-size:19px}
+  .hh{font-size:13px;font-weight:700;margin:0 0 8px}
+  .hcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:20px}
+  .hcard,.hprog{font-family:inherit;text-align:start;white-space:normal;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;color:var(--ink)}
+  .hcard{display:flex;gap:14px;align-items:center;border-inline-start:5px solid #9aa4b8}
+  .hcard .n{font-size:26px;font-weight:700;min-width:30px;text-align:center;line-height:1.1;color:#55627a;font-variant-numeric:tabular-nums}
+  .hcard b,.hcard .hint{display:block}.hcard b{font-size:13.5px}.hcard .hint{font-weight:400;margin-top:2px}
+  .hcard.red{border-inline-start-color:#d64352}.hcard.red .n{color:#b23b3b}
+  .hcard.yellow{border-inline-start-color:#e0a81e}.hcard.yellow .n{color:#8a5a00}
+  .hcard.blue{border-inline-start-color:var(--brand)}.hcard.blue .n{color:#0077a3}
+  .hclear{padding:16px 18px;margin-bottom:20px;border-inline-start:5px solid #16b685;font-weight:600}
+  .hprogs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:20px}
+  .hprog .hl{display:block;font-weight:700;font-size:13.5px}.hprog .hint{display:block;font-weight:400}
+  .hbar{display:flex;height:10px;border-radius:5px;background:#e3e8f1;overflow:hidden;margin:9px 0 7px}
+  .hbar i{display:block;height:100%}.hbar .g{background:#16b685}.hbar .r{background:#d64352}
+  .late{color:#b23b3b;font-weight:600}.near{color:#8a5a00;font-weight:600}
   /* client list: one filter bar, header stays visible */
   .lfbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 16px}
   .lfbar select{padding:7px 9px;font-size:12.5px;max-width:190px}
@@ -187,7 +205,7 @@
     .wrap{padding:14px 12px 96px}
     header{padding:10px 12px}
     .secs{position:fixed;bottom:0;left:0;right:0;z-index:40;gap:0;flex-wrap:nowrap;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-    .sec,.sec[data-sec=settings]{display:block;flex:1 1 0;min-width:0;border:none;border-radius:0;background:none;padding:8px 2px;font-size:10.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .sec,.sec[data-sec=settings]{display:block;flex:1 1 0;min-width:0;border:none;border-radius:0;background:none;padding:8px 0;font-size:9.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .sec.active{background:var(--brand-soft);color:var(--brand)}
     .sec .si{display:block;font-size:19px;line-height:22px}
     .secs+.tabs{margin-top:0}
@@ -196,7 +214,7 @@
     .cstrip{overflow:visible}
     .cstrip .facts{gap:6px 16px}
     .hide-sm{display:none}
-    #btnUsers{display:none}
+    #btnUsers,.athome #btnAddGroup,.athome #btnRates{display:none}
   }
   .authwrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(130deg,#00aeef,#004c6c)}
   .authcard{background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);width:100%;max-width:400px;padding:30px}
@@ -261,6 +279,7 @@
   </header>
   <div class="wrap">
     <nav class="secs" id="secs">
+      <button class="sec" data-sec="home" onclick="openSection('home')"><span class="si">🏠</span><span data-i18n="go_home">Home</span></button>
       <button class="sec active" data-sec="clients" onclick="openSection('clients')"><span class="si">👥</span><span data-i18n="sec_clients">Clients</span></button>
       <button class="sec" data-sec="audit" onclick="openSection('audit')"><span class="si">📋</span><span data-i18n="sec_audit">Audit</span></button>
       <button class="sec" data-sec="insights" onclick="openSection('insights')"><span class="si">📊</span><span data-i18n="sec_insights">Insights</span></button>
@@ -268,6 +287,7 @@
       <button class="sec" data-sec="settings" onclick="openSection('settings')"><span class="si">⚙</span><span data-i18n="sec_settings">Settings</span></button>
     </nav>
     <div class="tabs" id="tabs">
+      <button class="tab" data-tab="home" onclick="setTab('home')" data-i18n="go_home">Home</button>
       <button class="tab active" data-tab="list" onclick="setTab('list')" data-i18n="tab_list">Client list</button>
       <button class="tab" data-tab="groups" onclick="setTab('groups')" data-i18n="tab_groups">Groups</button>
       <button class="tab hidden" data-tab="partners" onclick="setTab('partners')" id="tabPartners" data-i18n="tab_by_partner">Clients by partner</button>
@@ -290,14 +310,15 @@
       <button id="btnRequests" class="hidden" onclick="openRequests()"></button>
       <div class="spacer"></div>
       <span id="tbSvc" style="display:inline-flex;gap:10px"><select id="svcDept" onchange="onSvcFilter()" title="Filter clients by the services they use"><option value="">All services</option></select><select id="svcMode" class="hidden" onchange="renderAll()"><option value="using">Using</option></select></span>
-      <input class="search" id="search" data-i18n-ph="search_ph" placeholder="Search client or service…" oninput="renderAll()">
+      <input class="search" id="search" data-i18n-ph="search_ph" placeholder="Search client or service…" oninput="onSearch()">
     </div>
     <div id="mainView">
       <div id="reqBanner" class="hidden"></div>
+      <div id="tab-home" class="hidden"><div id="homePage"></div></div>
       <div id="tab-clients" class="hidden"><div class="panel"><h3 id="clientsTitle">Clients — ranked by revenue (EGP)</h3><div id="clientsTable"></div></div></div>
       <div id="tab-engagements" class="hidden"><div class="panel"><h3 data-i18n="tab_eng">All engagements</h3><div id="engTable"></div></div></div>
       <div id="tab-list"><div class="panel stick"><h3 id="listTitle">Client list</h3>
-        <div class="lfbar" id="listFilters"><select id="lf_partner" onchange="setLF('partner',this.value)"></select><select id="lf_risk" onchange="setLF('risk',this.value)"></select><select id="lf_tier" onchange="setLF('tier',this.value)"></select><span id="lfSvc"></span><select id="lf_group" onchange="setLF('group',this.value)"></select><select id="lf_status" onchange="setLF('status',this.value)"></select><button id="lfClear" class="hidden" onclick="clearLF()" data-i18n="lf_clear">Clear filters</button></div>
+        <div class="lfbar" id="listFilters"><select id="lf_partner" onchange="setLF('partner',this.value)"></select><select id="lf_risk" onchange="setLF('risk',this.value)"></select><select id="lf_tier" onchange="setLF('tier',this.value)"></select><span id="lfSvc"></span><select id="lf_group" onchange="setLF('group',this.value)"></select><select id="lf_status" onchange="setLF('status',this.value)"></select><select id="lf_missing" onchange="setLF('missing',this.value)"></select><button id="lfClear" class="hidden" onclick="clearLF()" data-i18n="lf_clear">Clear filters</button></div>
         <div id="listTable"></div></div></div>
       <div id="tab-services" class="hidden"><div id="servicesTable"></div></div>
       <div id="tab-alloc" class="hidden"><div id="allocTable"></div></div>
@@ -806,6 +827,23 @@ const I18N={
   tm_confirm_left:"Mark {n} as left? They can't be added to new teams, but past teams still show them.", tm_left_flag:"They are on {c} for {y}. Those teams will be flagged so someone can replace them.",
   tm_no_right:"you don't have permission to change this person.", tm_load_err:"Could not load the audit teams: ", tm_retry:"Try again",
   gr_manager:"Manager", gr_assistant:"Assistant manager", gr_supervisor:"Supervisor", gr_senior:"Senior", gr_semi:"Semi-senior", gr_junior:"Junior", gr_trainee:"Trainee",
+  hm_title:"What needs you", hm_key:"Click a box to open its list. Red means past its date, yellow means coming up, blue is waiting for you.",
+  hm_now:"Now", hm_later:"Coming up and to complete", hm_clear:"✓ Nothing urgent or waiting for you right now.", hm_progress:"Progress",
+  hm_none:"No clients are linked to you yet. If that looks wrong, ask an equity partner.",
+  hm_late1:"1 day late", hm_late:"{n} days late", hm_today:"due today", hm_in1:"in 1 day", hm_in:"in {n} days", hm_oldest:"The oldest is {x}", hm_next:"The next is {x}",
+  hm_over:"Audits past their due date", hm_soon:"Audits due in the next {n} days", hm_nodue:"Open audits with no due date",
+  hm_fu_over:"KYC and A&C past their renewal date", hm_fu_soon:"KYC and A&C renewals coming up", hm_fu_sub:"Companies in the same group count once",
+  hm_requests:"Removal requests to approve", hm_signoff:"Questionnaires to approve", hm_returned:"Questionnaires returned for changes",
+  hm_unassigned:"Audit clients not assigned to a partner", hm_nohead:"Audit staff without an audit head",
+  hm_team_none:"Your clients without an audit team", hm_team_left:"Your clients whose team includes someone who has left", hm_team_off:"Your clients whose team includes someone not in your team", hm_year:"Audit year {y}",
+  hm_req_mine:"Your removal requests waiting for a partner", hm_req_done:"Your removal requests decided in the last 7 days", hm_req_done_sub:"{a} approved, {r} rejected",
+  hm_m_ye:"Clients with no year-end", hm_m_industry:"Clients with no industry", hm_m_type:"Clients with no client type",
+  hm_p_kyc:"KYC", hm_p_ac:"Acceptance & Continuance", hm_p_team:"Audit teams, year {y}", hm_p_done:"{d} of {t} clients done", hm_p_over:"{n} out of date", hm_p_todo:"{n} not done yet",
+  hm_dead:"Audit deadlines: late, or due in the next {n} days", hm_all_dead:"Show all ({n})",
+  hm_mine:"Your clients", hm_all_mine:"Show all ({n})", hm_th_next:"Next audit deadline", hm_th_team:"Audit team", hm_undated:"No date set", hm_noaudit:"No open audit",
+  fu_all:"All ({n})", fu_over:"Out of date ({n})", fu_soon:"Renewal coming up ({n})", fu_todo:"Not done yet ({n})", fu_show:"Show", fu_more:"Show all {n}",
+  fu_note:"The bars count every client. In the lists below, companies in the same group share one row.",
+  bd_over:"{n} past their date", bd_soon:"{n} coming up", lf_missing:"Any details", lf_m_ye:"No year-end", lf_m_industry:"No industry", lf_m_type:"No client type",
   sec_clients:"Clients", sec_audit:"Audit", sec_insights:"Insights", sec_compliance:"Compliance", sec_settings:"Settings",
   tab_groups:"Groups", tab_deadlines:"Deadlines", tab_questionnaires:"Questionnaires", tab_followups:"KYC and A&C follow-up",
   lf_partner:"All partners", lf_risk:"Any risk", lf_tier:"Any tier", lf_no_tier:"No tier", lf_group:"All groups", lf_no_group:"Not in a group", lf_status:"Any status", lf_clear:"Clear filters",
@@ -1094,6 +1132,23 @@ const I18N={
   tm_confirm_left:"تسجيل أن {n} ترك العمل؟ لن يمكن إضافته إلى فرق جديدة، وسيبقى ظاهرًا في الفرق السابقة.", tm_left_flag:"في سنة {y}: {c}. ستظهر علامة على هذه الفرق لاختيار بديل.",
   tm_no_right:"ليس لديك صلاحية تعديل بيانات هذا الشخص.", tm_load_err:"تعذّر تحميل فرق المراجعة: ", tm_retry:"إعادة المحاولة",
   gr_manager:"مدير", gr_assistant:"مساعد مدير", gr_supervisor:"مشرف", gr_senior:"مراجع أول", gr_semi:"مراجع", gr_junior:"مراجع مبتدئ", gr_trainee:"متدرب",
+  hm_title:"ما يحتاج إليك", hm_key:"اضغط على أي مربع لفتح قائمته. الأحمر: تجاوز موعده، الأصفر: موعده قريب، الأزرق: بانتظارك.",
+  hm_now:"الآن", hm_later:"قريبًا وما يجب استكماله", hm_clear:"✓ لا يوجد شيء عاجل أو بانتظارك الآن.", hm_progress:"التقدم",
+  hm_none:"لا يوجد عملاء مرتبطون بك بعد. إذا بدا ذلك غير صحيح فاسأل أحد الشركاء أصحاب الحصص.",
+  hm_late1:"تأخير يوم واحد", hm_late:"تأخير {n} يوم", hm_today:"مستحق اليوم", hm_in1:"بعد يوم واحد", hm_in:"بعد {n} يوم", hm_oldest:"الأقدم: {x}", hm_next:"الأقرب: {x}",
+  hm_over:"تكليفات مراجعة تجاوزت موعدها", hm_soon:"تكليفات مراجعة مستحقة خلال {n} يومًا", hm_nodue:"تكليفات مراجعة مفتوحة بدون تاريخ استحقاق",
+  hm_fu_over:"KYC والقبول والاستمرار: تجاوز موعد التجديد", hm_fu_soon:"KYC والقبول والاستمرار: تجديدات قريبة", hm_fu_sub:"شركات المجموعة الواحدة تُحسب مرة واحدة",
+  hm_requests:"طلبات حذف بانتظار موافقتك", hm_signoff:"استبيانات بانتظار اعتمادك", hm_returned:"استبيانات أُعيدت للتعديل",
+  hm_unassigned:"عملاء مراجعة غير موزّعين على شريك", hm_nohead:"أفراد مراجعة بدون رئيس مراجعة",
+  hm_team_none:"عملاؤك بدون فريق مراجعة", hm_team_left:"عملاؤك الذين يضم فريقهم من ترك العمل", hm_team_off:"عملاؤك الذين يضم فريقهم من ليس من فريقك", hm_year:"سنة المراجعة {y}",
+  hm_req_mine:"طلبات الحذف المقدمة منك بانتظار أحد الشركاء", hm_req_done:"طلبات الحذف المقدمة منك التي حُسمت خلال آخر 7 أيام", hm_req_done_sub:"تمت الموافقة: {a}، مرفوض: {r}",
+  hm_m_ye:"عملاء بدون نهاية سنة مالية", hm_m_industry:"عملاء بدون مجال", hm_m_type:"عملاء بدون نوع عميل",
+  hm_p_kyc:"KYC", hm_p_ac:"قبول العميل واستمراره", hm_p_team:"فرق المراجعة، سنة {y}", hm_p_done:"تم {d} من {t} عميل", hm_p_over:"انتهت صلاحيته: {n}", hm_p_todo:"لم يُستكمل بعد: {n}",
+  hm_dead:"مواعيد المراجعة: المتأخرة أو المستحقة خلال {n} يومًا", hm_all_dead:"عرض الكل ({n})",
+  hm_mine:"عملاؤك", hm_all_mine:"عرض الكل ({n})", hm_th_next:"موعد المراجعة التالي", hm_th_team:"فريق المراجعة", hm_undated:"بدون تاريخ", hm_noaudit:"لا توجد مراجعة مفتوحة",
+  fu_all:"الكل ({n})", fu_over:"انتهت صلاحيته ({n})", fu_soon:"يقترب موعد التجديد ({n})", fu_todo:"لم يُستكمل بعد ({n})", fu_show:"عرض", fu_more:"عرض الكل ({n})",
+  fu_note:"تشمل الأشرطة كل العملاء. وفي القوائم أدناه تظهر شركات المجموعة الواحدة في صف واحد.",
+  bd_over:"تجاوز موعده: {n}", bd_soon:"موعده قريب: {n}", lf_missing:"كل البيانات", lf_m_ye:"بدون نهاية سنة مالية", lf_m_industry:"بدون مجال", lf_m_type:"بدون نوع عميل",
   sec_clients:"العملاء", sec_audit:"المراجعة", sec_insights:"التحليلات", sec_compliance:"الامتثال", sec_settings:"الإعدادات",
   tab_groups:"المجموعات", tab_deadlines:"المواعيد", tab_questionnaires:"الاستبيانات", tab_followups:"متابعة KYC والقبول والاستمرار",
   lf_partner:"كل الشركاء", lf_risk:"كل مستويات المخاطر", lf_tier:"كل الفئات", lf_no_tier:"بدون فئة", lf_group:"كل المجموعات", lf_no_group:"خارج أي مجموعة", lf_status:"كل الحالات", lf_clear:"مسح عوامل التصفية",
@@ -1149,7 +1204,7 @@ let authMode='signin';
 let viewClientId=null;
 let viewGroupId=null;
 let viewReviewId=null; let reviewWorking=null; // unsaved questionnaire answers kept across re-renders
-let complianceLanded=false;
+let landed=false;   // the first page has been opened after signing in (a later refresh leaves the person where they are)
 let rankMode='group'; // Client ranking: 'group' rolls entities up into their group, 'entity' ranks each client
 const rankOpen=new Set(); let memberSel=new Set();
 let clientYearFilter=null; // null = current year default; 'all' = show every year
@@ -1306,11 +1361,10 @@ function setupChrome(){
   $('tabAlloc').classList.toggle('hidden',!can('assignClients'));     // audit allocation: equity partners
   $('tabTeam').classList.toggle('hidden',!teamTab());                 // audit team: equity partners, audit heads, managers, HR admins
   const hr=hrOnly();                                                  // the separate HR role has no clients, so it gets only the audit team page
-  ['list','groups','engagements','alerts','followups'].forEach(x=>document.querySelector(`#tabs .tab[data-tab="${x}"]`).classList.toggle('hidden',hr));
+  ['home','list','groups','engagements','alerts','followups'].forEach(x=>document.querySelector(`#tabs .tab[data-tab="${x}"]`).classList.toggle('hidden',hr));
   document.querySelector('.toolbar').classList.toggle('hidden',hr);
   fillSvcFilter();
-  const complianceRole=['compliance','compliance_officer'].includes(state.role);
-  if(complianceRole&&can('doCompliance')&&!complianceLanded){complianceLanded=true;setTab('compliance');} // compliance staff land on their portal
+  if(!landed){landed=true;setTab(startTab());}   // the home page; compliance staff start on their questionnaires, HR-only logins on the audit team page
   $('tabPartners').classList.toggle('hidden',!(can('seeDashboard')||can('assignClients'))); // admin team redistributes here too
   const dash=can('seePortfolioDash');
   $('tabManagers').classList.toggle('hidden',!(dash||can('assignClients')));
@@ -1337,10 +1391,10 @@ function groupOf(c){return c&&c.group_id?groupById(c.group_id):null}
 function groupMembers(gid){return data.clients.filter(c=>c.group_id===gid)}
 function groupChip(g){return g?`<span class="gchip" onclick="event.stopPropagation();openGroup('${g.id}')" title="${esc(g.name)}">${esc(g.group_code)}</span>`:''}
 function groupStatus(members){
-  const lv=members.map(c=>clientStatus(c).level);
+  const ms=members.map(clientStatus), lv=ms.map(x=>x.level);
   const level=lv.includes('red')?'red':lv.includes('yellow')?'yellow':'green';
   const k={red:'st_action',yellow:'st_renewal',green:'st_ready'}[level];
-  return {level,reasons:[t('grp_status',{n:lv.filter(l=>l===level).length,total:members.length,s:t(k)})]};
+  return {level,urgent:ms.some(x=>x.urgent),reasons:[t('grp_status',{n:lv.filter(l=>l===level).length,total:members.length,s:t(k)})]};
 }
 function statusChip(s){s=s||'Open';return `<span class="chip ${s==='Open'?'st-open':'st-closed'}">${t(s==='Closed'?'st_closed':'st_open')}</span>`}
 function staffName(id){if(!id)return '';const s=(data.staff||[]).find(x=>x.id===id)||(data.people||[]).find(x=>x.id===id)||(data.profiles||[]).find(x=>x.id===id);return s?(s.full_name||s.email):t('former_user');}
@@ -1527,28 +1581,33 @@ function updateDueVisibility(){
   const on=isDeadlineService($('eService').value);
   $('eDueWrap').classList.toggle('hidden',!on); $('eDueHint').classList.toggle('hidden',!on);
 }
-// KYC and A&C checks shared by the readiness light and the Alerts tab
+// KYC and A&C checks shared by the readiness light, the follow-up page and the home page.
+// sev: 'over' = past its renewal date (urgent, red) · 'soon' = renewal coming up (yellow)
+//      'todo' = never completed (grey: it fills the progress bars and isn't counted as an alert)
+const SEV={over:0,soon:1,todo:2}, SEV_COL={over:'#d64352',soon:'#e0a81e',todo:'#9aa4b8'};
+function bySev(a,b){return (SEV[a.sev]-SEV[b.sev])||String(a.due||'').localeCompare(String(b.due||''))}
+function worstSev(l){return l.some(x=>x.sev==='over')?'over':l.some(x=>x.sev==='soon')?'soon':'todo'}
 function complianceIssues(c){
   const today=todayISO(), kycDue=clientNextDue(c), acDue=clientAcDue(c), out=[];
-  if(!c.kyc_completed||!c.kyc_last_review) out.push({kind:'kyc',level:'red',text:t('rn_kyc_incomplete'),last:c.kyc_last_review,due:null});
-  else if(kycDue<today) out.push({kind:'kyc',level:'red',text:t('rn_kyc_overdue',{d:fmtDate(kycDue)}),last:c.kyc_last_review,due:kycDue});
-  else if(kycDue<=addMonths(today,kycWarn())) out.push({kind:'kyc',level:'yellow',text:t('rn_renewal_soon',{d:fmtDate(kycDue)}),last:c.kyc_last_review,due:kycDue});
-  if(!c.ac_completed||!c.ac_date) out.push({kind:'ac',level:'red',text:t('rn_ac_incomplete'),last:c.ac_date,due:null});
-  else if(acDue<today) out.push({kind:'ac',level:'red',text:t('rn_ac_overdue',{d:fmtDate(acDue)}),last:c.ac_date,due:acDue});
-  else if(acDue<=addMonths(today,acWarn())) out.push({kind:'ac',level:'yellow',text:t('rn_ac_soon',{d:fmtDate(acDue)}),last:c.ac_date,due:acDue});
+  if(!c.kyc_completed||!c.kyc_last_review) out.push({kind:'kyc',level:'red',sev:'todo',text:t('rn_kyc_incomplete'),last:c.kyc_last_review,due:null});
+  else if(kycDue<today) out.push({kind:'kyc',level:'red',sev:'over',text:t('rn_kyc_overdue',{d:fmtDate(kycDue)}),last:c.kyc_last_review,due:kycDue});
+  else if(kycDue<=addMonths(today,kycWarn())) out.push({kind:'kyc',level:'yellow',sev:'soon',text:t('rn_renewal_soon',{d:fmtDate(kycDue)}),last:c.kyc_last_review,due:kycDue});
+  if(!c.ac_completed||!c.ac_date) out.push({kind:'ac',level:'red',sev:'todo',text:t('rn_ac_incomplete'),last:c.ac_date,due:null});
+  else if(acDue<today) out.push({kind:'ac',level:'red',sev:'over',text:t('rn_ac_overdue',{d:fmtDate(acDue)}),last:c.ac_date,due:acDue});
+  else if(acDue<=addMonths(today,acWarn())) out.push({kind:'ac',level:'yellow',sev:'soon',text:t('rn_ac_soon',{d:fmtDate(acDue)}),last:c.ac_date,due:acDue});
   return out;
 }
 function clientStatus(c){
   const engs=engForClient(c.id); const nextDue=clientNextDue(c); const issues=complianceIssues(c);
-  const reasons=issues.filter(i=>i.level==='red').map(i=>i.text);
+  const reasons=issues.filter(i=>i.level==='red').sort(bySev).map(i=>i.text), urgent=issues.some(i=>i.sev==='over');
   engs.filter(e=>!e.letter_signed).forEach(e=>reasons.push(t('rn_letter_unsigned',{s:e.service_line||'—'})));
-  if(reasons.length) return {level:'red',reasons,nextDue};
+  if(reasons.length) return {level:'red',urgent,reasons,nextDue};   // "Action required": a red light only when something is past its date, otherwise grey
   const soon=issues.filter(i=>i.level==='yellow').map(i=>i.text);
   if(soon.length) return {level:'yellow',reasons:soon,nextDue};
   return {level:'green',reasons:[t('rn_ready')],nextDue};
 }
-function computeAlerts(){
-  const today=todayISO(), soonTo=addDays(today,DUE_SOON_DAYS), q=searchTerm();
+function computeAlerts(all){   // all = ignore the search box (home page and the numbers on the tabs)
+  const today=todayISO(), soonTo=addDays(today,DUE_SOON_DAYS), q=all?'':searchTerm();
   const match=cid=>{if(!q)return true;const c=clientById(cid)||{};return (c.name||'').toLowerCase().includes(q)||String(c.client_code).includes(q);};
   const open=data.engagements.filter(e=>(e.status||'Open')==='Open'&&isDeadlineService(e.service_line)&&match(e.client_id));
   const overdue=open.filter(e=>e.due_date&&e.due_date<today).map(e=>({e,days:daysBetween(e.due_date,today)})).sort((a,b)=>b.days-a.days);
@@ -1556,48 +1615,159 @@ function computeAlerts(){
   const noDue=open.filter(e=>!e.due_date);
   const kyc=[],ac=[];
   data.clients.filter(c=>match(c.id)).forEach(c=>complianceIssues(c).forEach(i=>(i.kind==='kyc'?kyc:ac).push({c,...i})));
-  const bySeverity=(a,b)=>(a.level===b.level?0:a.level==='red'?-1:1)||String(a.due||'').localeCompare(String(b.due||''));
   // Entities in a group collapse into one row per group (KYC/A&C is ticked off per group)
   const rollUp=list=>{const out=[],byG={};
     list.forEach(x=>{const g=groupOf(x.c); if(g)(byG[g.id]=byG[g.id]||{g,items:[]}).items.push(x); else out.push(x);});
-    Object.values(byG).forEach(({g,items})=>{const texts=[...new Set(items.map(i=>i.text))];
-      out.push({group:g,level:items.some(i=>i.level==='red')?'red':'yellow',n:items.length,total:groupMembers(g.id).length,
+    Object.values(byG).forEach(({g,items})=>{const texts=[...new Set(items.sort(bySev).map(i=>i.text))];
+      out.push({group:g,sev:worstSev(items),n:items.length,total:groupMembers(g.id).length,
         text:texts[0]+(texts.length>1?' '+t('plus_more',{n:texts.length-1}):''),
         last:items.map(i=>i.last).filter(Boolean).sort()[0]||null,due:items.map(i=>i.due).filter(Boolean).sort()[0]||null});});
     return out;};
   kyc.splice(0,kyc.length,...rollUp(kyc)); ac.splice(0,ac.length,...rollUp(ac));
-  kyc.sort(bySeverity); ac.sort(bySeverity);
-  const red=overdue.length+kyc.filter(x=>x.level==='red').length+ac.filter(x=>x.level==='red').length;
-  const amber=soon.length+kyc.filter(x=>x.level==='yellow').length+ac.filter(x=>x.level==='yellow').length;
-  return {overdue,soon,noDue,kyc,ac,red,amber};
+  kyc.sort(bySev); ac.sort(bySev);
+  return {overdue,soon,noDue,kyc,ac};
 }
+// how many clients have KYC / A&C in date, out of date or never done (every client counts, also inside a group)
+function complianceProgress(){
+  const p={kyc:{over:0,todo:0},ac:{over:0,todo:0}}, total=data.clients.length;
+  data.clients.forEach(c=>complianceIssues(c).forEach(i=>{if(i.sev!=='soon')p[i.kind][i.sev]++;}));
+  ['kyc','ac'].forEach(k=>{p[k].total=total;p[k].done=total-p[k].over-p[k].todo;});
+  return p;
+}
+function progBox(label,p,go){
+  const w=n=>p.total&&n?Math.max(1,n/p.total*100).toFixed(1):0;
+  return `<button class="hprog" onclick="${go}"><span class="hl">${esc(label)}</span><span class="hbar" aria-hidden="true"><i class="g" style="width:${w(p.done)}%"></i><i class="r" style="width:${w(p.over)}%"></i></span>
+    <span class="hint">${[t('hm_p_done',{d:p.done,t:p.total}),p.over?`<span class="late">${t('hm_p_over',{n:p.over})}</span>`:'',p.todo?t('hm_p_todo',{n:p.todo}):''].filter(Boolean).join(' · ')}</span></button>`;
+}
+let fuShow=''; const fuAll=new Set();   // KYC and A&C follow-up: which rows, and which lists are shown in full
+function setFuShow(v){fuShow=v;fuAll.clear();renderAlerts();}
+function fuFull(k){fuAll.add(k);renderAlerts();}
 function renderAlerts(){
   const el=$('alertsTable'); if(!el)return;
-  const A=computeAlerts();
-  const badge=(id,red,amber)=>{const b=$(id); if(!b)return; b.textContent=red+amber; b.classList.toggle('hidden',!(red+amber)); b.classList.toggle('amber',!red);};
-  const kr=A.kyc.concat(A.ac).filter(x=>x.level==='red').length;
-  badge('alertBadge',A.overdue.length,A.soon.length); badge('followBadge',kr,A.kyc.length+A.ac.length-kr);
-  const dot=l=>`<span class="statusdot" style="background:${{red:'#d64352',yellow:'#e0a81e',grey:'#9aa4b8'}[l]};margin-inline-end:8px;vertical-align:-1px"></span>`;
+  const A=computeAlerts(), all=searchTerm()?computeAlerts(true):A, fuN=(l,v)=>l.filter(x=>x.sev===v).length;
+  // red number = past its date; if nothing is, a yellow number = coming up. Never-completed KYC / A&C isn't counted
+  const badge=(id,red,amber)=>{const b=$(id), n=red||amber; if(!b)return; b.textContent=n; b.title=n?t(red?'bd_over':'bd_soon',{n}):''; b.classList.toggle('hidden',!n); b.classList.toggle('amber',!red);};
+  const comp=all.kyc.concat(all.ac);
+  badge('alertBadge',all.overdue.length,all.soon.length); badge('followBadge',fuN(comp,'over'),fuN(comp,'soon'));
+  const dot=l=>`<span class="statusdot" style="background:${{red:'#d64352',yellow:'#e0a81e',grey:'#9aa4b8'}[l]||SEV_COL[l]};margin-inline-end:8px;vertical-align:-1px"></span>`;
   const clientCell=c=>`<span class="linkname" onclick="openClient('${c.id}')">${esc(c.name||'—')}</span> <span class="code">#${c.client_code}</span>`;
-  const panel=(level,title,count,body)=>`<div class="panel" style="margin-bottom:16px"><h3>${dot(level)}${title} <span class="hint">(${count})</span></h3>${count?body:`<div class="empty">${t('al_none')}</div>`}</div>`;
+  const panel=(level,title,count,body,id)=>`<div class="panel" id="${id}" style="margin-bottom:16px"><h3>${dot(level)}${title} <span class="hint">(${count})</span></h3>${count?body:`<div class="empty">${t('al_none')}</div>`}</div>`;
   const engTable=(list,daysLbl)=>`<table><thead><tr><th>${t('th_client')}</th><th>${t('th_service_line')}</th><th class="num">${t('th_year')}</th><th>${t('th_due')}</th>${daysLbl?`<th class="num">${t(daysLbl)}</th>`:''}<th>${t('eng_partner_short')}</th><th>${t('eng_manager_short')}</th><th></th></tr></thead><tbody>${
     list.map(x=>{const e=x.e||x;const c=clientById(e.client_id)||{};return `<tr><td>${clientCell(c)}</td><td><span class="chip">${esc(e.service_line||'—')}</span></td><td class="num">${esc(e.year||'')}</td><td>${fmtDate(e.due_date)}</td>${daysLbl?`<td class="num">${x.days}</td>`:''}<td>${esc(staffName(e.engagement_partner)||'—')}</td><td>${esc(staffName(e.engagement_manager)||'—')}</td><td class="rowact"><button onclick="openEngModal('${e.client_id}','${e.id}')">${t('edit')}</button></td></tr>`;}).join('')}</tbody></table>`;
   const compTable=list=>`<table><thead><tr><th></th><th>${t('th_client')}</th><th>${t('th_issue')}</th><th>${t('th_last_review')}</th><th>${t('th_next_due')}</th><th></th></tr></thead><tbody>${
     list.map(x=>x.group
-      ?`<tr><td>${dot(x.level)}</td><td><span class="linkname" onclick="openGroup('${x.group.id}')">${esc(x.group.name)}</span> ${groupChip(x.group)}<div class="sub2">${t('n_of_entities',{n:x.n,total:x.total})}</div></td><td>${esc(x.text)}</td><td>${fmtDate(x.last)}</td><td>${fmtDate(x.due)}</td><td class="rowact"><button onclick="openGroup('${x.group.id}')">${t('open_group')}</button></td></tr>`
-      :`<tr><td>${dot(x.level)}</td><td>${clientCell(x.c)}</td><td>${esc(x.text)}</td><td>${fmtDate(x.last)}</td><td>${fmtDate(x.due)}</td><td class="rowact">${can('editClients')?`<button onclick="openClientModal('${x.c.id}')">${t('edit')}</button>`:''}</td></tr>`).join('')}</tbody></table>`;
+      ?`<tr><td>${dot(x.sev)}</td><td><span class="linkname" onclick="openGroup('${x.group.id}')">${esc(x.group.name)}</span> ${groupChip(x.group)}<div class="sub2">${t('n_of_entities',{n:x.n,total:x.total})}</div></td><td>${esc(x.text)}</td><td>${fmtDate(x.last)}</td><td>${fmtDate(x.due)}</td><td class="rowact"><button onclick="openGroup('${x.group.id}')">${t('open_group')}</button></td></tr>`
+      :`<tr><td>${dot(x.sev)}</td><td>${clientCell(x.c)}</td><td>${esc(x.text)}</td><td>${fmtDate(x.last)}</td><td>${fmtDate(x.due)}</td><td class="rowact">${can('editClients')?`<button onclick="openClientModal('${x.c.id}')">${t('edit')}</button>`:''}</td></tr>`).join('')}</tbody></table>`;
   el.innerHTML=
-     panel('red',t('al_eng_overdue'),A.overdue.length,engTable(A.overdue,'th_days_over'))
-    +panel('yellow',t('al_eng_soon',{n:DUE_SOON_DAYS}),A.soon.length,engTable(A.soon,'th_days_left'))
-    +panel('grey',t('al_nodue'),A.noDue.length,engTable(A.noDue,null));
-  $('followupsTable').innerHTML=panel(A.kyc.some(x=>x.level==='red')?'red':'yellow',t('al_kyc'),A.kyc.length,compTable(A.kyc))
-    +panel(A.ac.some(x=>x.level==='red')?'red':'yellow',t('al_ac'),A.ac.length,compTable(A.ac));
+     panel('red',t('al_eng_overdue'),A.overdue.length,engTable(A.overdue,'th_days_over'),'al_over')
+    +panel('yellow',t('al_eng_soon',{n:DUE_SOON_DAYS}),A.soon.length,engTable(A.soon,'th_days_left'),'al_soon')
+    +panel('grey',t('al_nodue'),A.noDue.length,engTable(A.noDue,null),'al_nodue');
+  // KYC and A&C follow-up: progress first, then the lists (most urgent first; the first 25 rows until asked for all)
+  const both=A.kyc.concat(A.ac), P=complianceProgress();
+  const fuPanel=(k,title)=>{const l=A[k].filter(x=>!fuShow||x.sev===fuShow), shown=fuAll.has(k)?l:l.slice(0,25);
+    return panel(worstSev(l),title,l.length,compTable(shown)+(shown.length<l.length?`<div style="padding:12px 16px"><button onclick="fuFull('${k}')">${t('fu_more',{n:l.length})}</button></div>`:''),'fu_'+k);};
+  $('followupsTable').innerHTML=`<div class="hprogs" style="margin-bottom:8px">${progBox(t('hm_p_kyc'),P.kyc,"homeGo('kyc')")}${progBox(t('hm_p_ac'),P.ac,"homeGo('ac')")}</div>
+    <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px"><span class="hint">${t('fu_note')}</span>
+      <label class="rlabel">${t('fu_show')} <select onchange="setFuShow(this.value)">${['','over','soon','todo'].map(v=>`<option value="${v}"${fuShow===v?' selected':''}>${t('fu_'+(v||'all'),{n:v?fuN(both,v):both.length})}</option>`).join('')}</select></label></div>`
+    +fuPanel('kyc',t('al_kyc'))+fuPanel('ac',t('al_ac'));
 }
-function statusDot(st){const col={red:'#d64352',yellow:'#e0a81e',green:'#16b685'}[st.level];return `<span class="statusdot" style="background:${col}" title="${esc(st.reasons.join(' · '))}"></span>`}
+function statusTone(st){return st.level==='red'&&!st.urgent?'grey':st.level}
+function statusDot(st){const col={red:'#d64352',yellow:'#e0a81e',green:'#16b685',grey:'#9aa4b8'}[statusTone(st)];return `<span class="statusdot" style="background:${col}" title="${esc(st.reasons.join(' · '))}"></span>`}
 function statusCell(c){const st=clientStatus(c);return `<div class="statuscell">${statusDot(st)}<span class="rlabel">${esc(st.reasons[0]||'')}</span></div>`}
 
+/* ============ HOME PAGE: what needs this person, progress, then their clients or the nearest deadlines ============ */
+const ALL_CLIENT_ROLES=['partner','finance','office_admin','compliance','compliance_officer'];
+function ownOnly(){return limitedHead()||!ALL_CLIENT_ROLES.includes(state.role)}   // this login opens only its own clients
+function startTab(){return hrOnly()?'team':['compliance','compliance_officer'].includes(state.role)&&can('doCompliance')?'compliance':'home'}
+function dueText(d){const n=daysBetween(todayISO(),d); return n<0?t(n===-1?'hm_late1':'hm_late',{n:-n}):n===0?t('hm_today'):t(n===1?'hm_in1':'hm_in',{n})}
+function dueCls(d){const n=daysBetween(todayISO(),d); return n<0?'late':n<=DUE_SOON_DAYS?'near':'hint'}
+function nextAudit(c){   // the earliest due date among open audits; null = open but no date; undefined = no open audit
+  const l=engForClient(c.id).filter(e=>(e.status||'Open')==='Open'&&isDeadlineService(e.service_line));
+  return l.length?l.map(e=>e.due_date).filter(Boolean).sort()[0]||null:undefined;
+}
+function myHeadIds(){return myPeople().filter(p=>p.audit_signer).map(p=>p.id)}
+function teamFlags(){   // same rules as the filters on the audit team page
+  return {none:c=>!teamIds(c.id).length,left:c=>teamMembers(c.id).some(m=>!m.active),off:c=>teamMembers(c.id).some(m=>m.active&&offTeam(m,c))};
+}
+// only what this person can act on; red = past its date, blue = waiting for them, yellow = coming up, grey = to complete
+function homeCards(A){
+  const out=[], add=(k,n,tone,sub,v)=>{if(n>0)out.push({k,n,tone,sub:sub||'',v})}, fu=s=>A.kyc.concat(A.ac).filter(x=>x.sev===s).length;
+  add('over',A.overdue.length,'red',A.overdue.length?t('hm_oldest',{x:dueText(A.overdue[0].e.due_date)}):'');
+  add('fu_over',fu('over'),'red',t('hm_fu_sub'));
+  if(can('deleteClients'))add('requests',pendingReqs().length,'blue');
+  const rv=s=>(data.reviews||[]).filter(r=>r.status===s);
+  if(can('approveCompliance'))add('signoff',rv('submitted').filter(r=>!reviewMine(r)).length,'blue');
+  if(can('doCompliance'))add('returned',rv('returned').length,'blue');
+  if(can('assignClients')){const s=new Set(auditSigners().map(p=>p.id));
+    add('unassigned',data.clients.filter(c=>!c.audit_excluded&&inAuditScope(c,s)&&!c.partner_person).length,'blue');}
+  if(teamOn()){
+    const heads=myHeadIds(), mine=heads.length?teamScope().filter(c=>heads.includes(c.partner_person)):[], f=teamFlags(), y=t('hm_year',{y:teamYear});
+    ['left','off','none'].forEach(k=>add('team_'+k,mine.filter(f[k]).length,'blue',y));
+    if(canMoveStaff())add('nohead',(data.auditStaff||[]).filter(m=>m.active&&!isHeadId(m.head_person)).length,'blue');
+  }
+  add('soon',A.soon.length,'yellow',A.soon.length?t('hm_next',{x:dueText(A.soon[0].e.due_date)}):'',{n:DUE_SOON_DAYS});
+  add('fu_soon',fu('soon'),'yellow',t('hm_fu_sub'));
+  if(can('requestRemoval')){
+    const own=(data.removalReqs||[]).filter(r=>r.requested_by===state.user.id), from=addDays(todayISO(),-7);
+    const done=own.filter(r=>['approved','rejected'].includes(r.status)&&String(r.decided_at||'').slice(0,10)>=from), ok=done.filter(r=>r.status==='approved').length;
+    add('req_mine',own.filter(r=>r.status==='pending').length,'grey');
+    add('req_done',done.length,'grey',t('hm_req_done_sub',{a:ok,r:done.length-ok}));
+  }
+  add('nodue',A.noDue.length,'grey');
+  if(can('editClients')&&['office_admin','finance'].includes(state.role))Object.keys(MISSING).forEach(k=>add('m_'+k,data.clients.filter(MISSING[k]).length,'grey'));
+  return out;
+}
+// open a page from the home page. The search box and filters are cleared first, so the list matches the number on the box
+function homeGo(k){
+  if(['requests','req_mine','req_done'].includes(k)){openRequests();return}
+  Object.keys(LF).forEach(x=>LF[x]=''); $('svcDept').value=''; $('svcMode').classList.add('hidden'); $('search').value='';
+  let at='', tab='list';
+  if(['over','soon','nodue'].includes(k)){tab='alerts';at='al_'+k;}
+  else if(['fu_over','fu_soon','kyc','ac'].includes(k)){tab='followups';fuShow=k.startsWith('fu_')?k.slice(3):'';fuAll.clear();if(k==='kyc'||k==='ac')at='fu_'+k;}
+  else if(k==='signoff'||k==='returned')tab='compliance';
+  else if(k==='unassigned'){tab='alloc';allocShowAll=false;allocFirst='';allocCell={risk:'',col:'__un'};}
+  else if(k==='nohead')tab='team';
+  else if(k.startsWith('team_')){const h=myHeadIds(); tab='team'; teamF.staff=''; teamF.head=k!=='team_all'&&h.length===1?h[0]:''; teamF.show=k==='team_all'?'':k.slice(5); at='tmClients';}
+  else if(k.startsWith('m_'))LF.missing=k.slice(2);
+  setTab(tab); renderAll();
+  const e=at&&$(at); if(e)e.scrollIntoView({block:'start'}); else window.scrollTo(0,0);
+}
+function onSearch(){   // the home page has no list of its own, so searching there opens the client list
+  if(searchTerm()&&document.querySelector('#tabs .tab.active').dataset.tab==='home')setTab('list');
+  renderAll();
+}
+function renderHome(){
+  const el=$('homePage'); if(!el)return;
+  if(startTab()==='team'){el.innerHTML='';return}   // HR-only logins have no home page
+  const own=ownOnly(), top=`<div class="hhead"><h2>${t('hm_title')}</h2><div class="hint">${t('hm_key')}</div></div>`;
+  if(own&&!data.clients.length&&!can('viewCompliance')&&!teamOn()){el.innerHTML=top+`<div class="panel"><div class="empty">${t('hm_none')}</div></div>`;return}
+  const A=computeAlerts(true), cards=homeCards(A), isNow=x=>x.tone==='red'||x.tone==='blue', now=cards.filter(isNow), later=cards.filter(x=>!isNow(x));
+  const grid=l=>`<div class="hcards">${l.map(x=>`<button class="hcard ${x.tone}" data-k="${x.k}" onclick="homeGo('${x.k}')"><span class="n">${x.n}</span><span><b>${esc(t('hm_'+x.k,x.v))}</b>${x.sub?`<span class="hint">${esc(x.sub)}</span>`:''}</span></button>`).join('')}</div>`;
+  const P=complianceProgress(), scope=teamOn()?teamScope():[], set=scope.filter(c=>teamIds(c.id).length).length;
+  const bars=(data.clients.length?progBox(t('hm_p_kyc'),P.kyc,"homeGo('kyc')")+progBox(t('hm_p_ac'),P.ac,"homeGo('ac')"):'')
+    +(scope.length?progBox(t('hm_p_team',{y:teamYear}),{done:set,over:0,todo:scope.length-set,total:scope.length},"homeGo('team_all')"):'');
+  const link=c=>`<span class="code">#${c.client_code||''}</span> <span class="linkname" onclick="openClient('${c.id}')">${esc(c.name||'—')}</span>`;
+  const due=d=>d?`${fmtDate(d)}<div class="${dueCls(d)}" style="font-size:12px">${dueText(d)}</div>`:'';
+  let list='';
+  if(own){
+    const key=d=>d?'0'+d:d===null?'1':'2', rows=data.clients.map(c=>({c,d:nextAudit(c)})).sort((a,b)=>key(a.d).localeCompare(key(b.d))||(a.c.name||'').localeCompare(b.c.name||'')), showTeam=scope.length>0;
+    if(rows.length)list=`<div class="panel" id="hmList"><h3>${t('hm_mine')} <span class="hint">(${rows.length})</span></h3><div style="overflow-x:auto"><table><thead><tr><th>${t('th_client')}</th><th>${t('hm_th_next')}</th>${showTeam?`<th>${t('hm_th_team')}</th>`:''}</tr></thead><tbody>${
+      rows.slice(0,10).map(({c,d})=>`<tr><td>${link(c)}${groupChip(groupOf(c))}${distLine(c)}</td><td>${due(d)||`<span class="hint">${t(d===null?'hm_undated':'hm_noaudit')}</span>`}</td>${
+        showTeam?`<td>${scope.includes(c)?teamMembers(c.id).map(m=>`<span class="chip${m.active?'':' gone'}">${esc(m.full_name)}${m.active?'':' · '+t('tm_left')}</span>`).join('')||`<span class="hint">${t('tm_none')}</span>`:'<span class="hint">—</span>'}</td>`:''}</tr>`).join('')}</tbody></table></div>${
+      rows.length>10?`<div style="padding:12px 16px"><button onclick="homeGo('list')">${t('hm_all_mine',{n:rows.length})}</button></div>`:''}</div>`;
+  } else {
+    const rows=A.overdue.concat(A.soon).map(x=>x.e);
+    if(rows.length)list=`<div class="panel" id="hmList"><h3>${t('hm_dead',{n:DUE_SOON_DAYS})} <span class="hint">(${rows.length})</span></h3><div style="overflow-x:auto"><table><thead><tr><th>${t('th_client')}</th><th>${t('th_service_line')}</th><th>${t('th_due')}</th><th class="hide-sm">${t('dist_partner')}</th></tr></thead><tbody>${
+      rows.slice(0,6).map(e=>{const c=clientById(e.client_id)||{};return `<tr><td>${link(c)}</td><td><span class="chip">${esc(e.service_line||'—')}</span></td><td>${due(e.due_date)}</td><td class="hide-sm">${esc(personName(c.partner_person)||t('not_assigned'))}</td></tr>`;}).join('')}</tbody></table></div>${
+      rows.length>6?`<div style="padding:12px 16px"><button onclick="homeGo('over')">${t('hm_all_dead',{n:rows.length})}</button></div>`:''}</div>`;
+  }
+  el.innerHTML=top+(now.length?`<div class="hh">${t('hm_now')}</div>${grid(now)}`:`<div class="panel hclear">${t('hm_clear')}</div>`)
+    +(later.length?`<div class="hh">${t('hm_later')}</div>${grid(later)}`:'')
+    +(bars?`<div class="hh">${t('hm_progress')}</div><div class="hprogs">${bars}</div>`:'')+list;
+}
+
 /* ============ RENDER ============ */
-function renderAll(){ renderReqBadge(); if(can('seePortfolioDash')){renderStats();renderClients();} if(can('seePortfolioDash')||can('assignClients'))renderPeople(); renderEng(); renderList(); renderAlerts(); if(can('viewCompliance'))renderCompliance(); if(can('seeDashboard'))renderServices(); if(can('assignClients'))renderAllocation(); if(teamTab())renderTeam(); if(can('manageUsers'))renderUsers(); }
+function renderAll(){ renderReqBadge(); renderHome(); if(can('seePortfolioDash')){renderStats();renderClients();} if(can('seePortfolioDash')||can('assignClients'))renderPeople(); renderEng(); renderList(); renderAlerts(); if(can('viewCompliance'))renderCompliance(); if(can('seeDashboard'))renderServices(); if(can('assignClients'))renderAllocation(); if(teamTab())renderTeam(); if(can('manageUsers'))renderUsers(); }
 
 function renderStats(){
   const el=$('stats'); const clients=data.clients.length;
@@ -1704,7 +1874,9 @@ function clientTierCell(c){const u=tiers().byClient[c.id];return u?tierBadge(u.t
 /* ---- client list: by company or by group, with grouping tools ---- */
 let listView='company', listOpen=new Set(), showSingles=false, showSuggest=true; const listSel=new Set();
 // the client list's own filters (services and the search box also apply); rows load 50 at a time
-const LF={partner:'',risk:'',tier:'',group:'',status:''}; let listLimit=50, listKey='';
+const LF={partner:'',risk:'',tier:'',group:'',status:'',missing:''};
+const MISSING={ye:c=>!c.year_end_month,industry:c=>!(c.industry||'').trim(),type:c=>!(c.client_types||[]).length};   // details the office team fills in
+ let listLimit=50, listKey='';
 function setLF(k,v){LF[k]=v;renderList();}
 function lfOn(){return Object.values(LF).some(Boolean)}
 function clearLF(){Object.keys(LF).forEach(k=>LF[k]='');$('svcDept').value='';$('svcMode').classList.add('hidden');$('search').value='';renderAll();}
@@ -1714,6 +1886,7 @@ function listFilterOk(c){
   if(LF.tier){const u=tiers().byClient[c.id], tr=u&&u.tier; if(LF.tier==='__none'?tr:tr!==LF.tier)return false;}
   if(LF.group&&(LF.group==='__none'?c.group_id:c.group_id!==LF.group))return false;
   if(LF.status&&clientStatus(c).level!==LF.status)return false;
+  if(LF.missing&&!MISSING[LF.missing](c))return false;
   return true;
 }
 function fillListFilters(){
@@ -1727,6 +1900,7 @@ function fillListFilters(){
   fill('tier',can('seeTiers'),t('lf_tier'),['A','B','C'].map(x=>o(x,t('th_tier')+' '+x)).concat(o('__none',t('lf_no_tier'))));
   fill('group',gs.length>0,t('lf_group'),gs.map(g=>o(g.id,g.name)).concat(o('__none',t('lf_no_group'))));
   fill('status',true,t('lf_status'),[['red','st_action'],['yellow','st_renewal'],['green','st_ready']].map(x=>o(x[0],t(x[1]))));
+  fill('missing',can('editClients'),t('lf_missing'),Object.keys(MISSING).map(k=>o(k,t('lf_m_'+k))));
   $('lfClear').classList.toggle('hidden',!(lfOn()||$('svcDept').value||searchTerm()));
 }
 function listToggle(id,on){on?listSel.add(id):listSel.delete(id);renderList();}
@@ -2145,7 +2319,7 @@ function renderClient(){
        ${fact(t('th_ye'),esc(yeLabel(c.year_end_month)||'—'))}${c.first_audit_year?fact(t('th_first_audit'),`<span class="badge fa">${esc(firstAuditLabel(c))}</span>`):''}</div>
      <div class="csecs">${[['overview',t('cs_overview')],['engagements',`${t('cs_eng')} (${eng.length})`],['kyc',t('cs_kyc')],['letters',`${t('cs_letters')} (${eng.filter(e=>e.letter_signed).length}/${eng.length})`]].map(x=>`<button class="${clientSec===x[0]?'active':''}" onclick="setClientSec('${x[0]}')">${x[1]}</button>`).join('')}</div></div>
    ${clientSec==='overview'?`<div class="panel" style="margin-bottom:16px"><h3>${t('onboarding_title')}</h3><div style="padding:16px 20px">
-     <div style="margin-bottom:10px"><span class="badge ${st.level}">${t(badgeLabel)}</span></div>
+     <div style="margin-bottom:10px"><span class="badge ${statusTone(st)}">${t(badgeLabel)}</span></div>
      <div style="font-weight:700;margin:0 0 4px">${t('outstanding')}</div>
      ${st.level==='green'?`<div class="hint">${t('all_clear')}</div>`:`<ul style="margin:4px 0 0;padding-inline-start:18px">${st.reasons.map(r=>'<li class="rlabel" style="font-size:12.5px">'+esc(r)+'</li>').join('')}</ul>`}
    </div></div>
@@ -2208,7 +2382,7 @@ function renderUsers(){
       <div style="font-weight:700;margin-bottom:8px">${t('invite_user')}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <input id="invEmail" type="email" placeholder="name@moore-eg.com" style="min-width:240px">
-        <select id="invRole">${roleOptions('manager')}</select>
+        <select id="invRole" style="max-width:100%">${roleOptions('manager')}</select>
         <button class="primary" onclick="inviteUser()">${t('add_user')}</button>
       </div>
       <div class="hint" style="margin-top:8px">${t('invite_hint')}</div>
@@ -2621,12 +2795,12 @@ function renderCompliance(){
   const todo=[...A.kyc.map(x=>({...x,kind:'kyc'})),...A.ac.map(x=>({...x,kind:'ac'}))].filter(x=>x.group
       ?!(data.reviews||[]).some(r=>open(r)&&r.kind===x.kind&&r.group_id===x.group.id)
       :!openReviewFor(x.c.id,x.kind));
-  const dot=l=>`<span class="statusdot" style="background:${l==='red'?'#d64352':'#e0a81e'};margin-inline-end:6px;vertical-align:-1px"></span>`;
+  const dot=l=>`<span class="statusdot" style="background:${SEV_COL[l]};margin-inline-end:6px;vertical-align:-1px"></span>`;
   const todoRows=todo.slice(0,100).map(x=>{const g=x.group, first=g?groupMembers(g.id).sort((a,b)=>a.client_code-b.client_code)[0]:null;
     const who=g?`<span class="linkname" onclick="openGroup('${g.id}')">${esc(g.name)}</span> ${groupChip(g)} <span class="hint">${t('n_of_entities',{n:x.n,total:x.total})}</span>`
       :`<span class="linkname" onclick="openClient('${x.c.id}')">${esc(x.c.name)}</span> <span class="code">#${x.c.client_code}</span>`;
     const btn=can('doCompliance')&&(g?first:x.c)?`<button class="primary" onclick="startReview('${g?first.id:x.c.id}','${x.kind}',${g?`'${g.id}'`:'null'})">${t('start_btn')}</button>`:'';
-    return `<tr><td>${dot(x.level)}${who}</td><td>${kindLabel(x.kind)}</td><td>${esc(x.text)}</td><td>${fmtDate(x.due)}</td><td class="rowact">${btn}</td></tr>`;}).join('');
+    return `<tr><td>${dot(x.sev)}${who}</td><td>${kindLabel(x.kind)}</td><td>${esc(x.text)}</td><td>${fmtDate(x.due)}</td><td class="rowact">${btn}</td></tr>`;}).join('');
   const card=(lbl,n,sub)=>`<div class="card"><div class="lbl">${lbl}</div><div class="val">${n}</div><div class="sub">${sub||''}</div></div>`;
   const panel=(title,body,extra)=>`<div class="panel" style="margin-bottom:16px"><h3>${title}${extra||''}</h3>${body}</div>`;
   el.innerHTML=`
@@ -3167,7 +3341,7 @@ function renderTeam(){
       <div style="overflow-x:auto"><table><thead><tr><th>${t('tm_mv_date')}</th><th>${t('tm_name')}</th><th>${t('tm_mv_from')}</th><th>${t('tm_mv_into')}</th><th>${t('tm_mv_by')}</th></tr></thead><tbody>${
       mvs.map(r=>`<tr><td>${fmtDate(String(r.moved_at).slice(0,10))}</td><td>${esc(r.staff_name)}</td><td>${esc(r.from_name||t('tm_nohead'))}</td><td>${esc(r.to_name||t('tm_nohead'))}</td><td>${esc(r.moved_by||'—')}</td></tr>`).join('')}</tbody></table></div></details>`:'';
   // clients
-  const has={none:c=>!teamIds(c.id).length,left:c=>teamMembers(c.id).some(m=>!m.active),off:c=>teamMembers(c.id).some(m=>m.active&&offTeam(m,c))};
+  const has=teamFlags();
   const found=new Set(filteredClients().map(c=>c.id)), colOf=c=>allocCol(c,sIds), cols=[...new Set(scope.map(colOf))];
   if(teamF.head&&!cols.includes(teamF.head))teamF.head='';
   const base=scope.filter(c=>found.has(c.id)&&(!teamF.head||colOf(c)===teamF.head)&&(!teamF.staff||teamIds(c.id).includes(teamF.staff)));
@@ -3190,7 +3364,7 @@ function renderTeam(){
     ${auditSigners().length?'':`<div class="panel" style="padding:14px 18px;margin-bottom:14px">${t('no_signers')}</div>`}
     ${bar}${cards?`<div class="tmcards">${cards}</div>`:''}
     ${nLeft?`<label class="rlabel" style="display:block;cursor:pointer;margin:-6px 0 14px"><input type="checkbox" ${teamShowLeft?'checked':''} onchange="teamShowLeft=this.checked;renderTeam()"> ${t('tm_show_left',{n:nLeft})}</label>`:''}
-    ${moves}${!clientsOn?'':`<div class="panel"><h3>${who?`${t('tm_clients_of',{n:esc(who.full_name)})} <a href="#" onclick="pickStaff('${who.id}');return false" class="hint">${t('show_all_cells')}</a>`:t(eq||head?'tm_clients_title':'tm_clients_view')} <span class="hint">(${list.length})</span>
+    ${moves}${!clientsOn?'':`<div class="panel" id="tmClients"><h3>${who?`${t('tm_clients_of',{n:esc(who.full_name)})} <a href="#" onclick="pickStaff('${who.id}');return false" class="hint">${t('show_all_cells')}</a>`:t(eq||head?'tm_clients_title':'tm_clients_view')} <span class="hint">(${list.length})</span>
         <div class="hint" style="font-weight:400;margin-top:3px">${t('tm_summary',{n:staffed,t:scope.length,y:teamYear})}${elsewhere?' · '+t('tm_elsewhere',{n:elsewhere}):''}</div></h3>
       <div class="lfbar">${headSel}${showSel}</div>
       ${list.length?`<div style="overflow-x:auto"><table><thead><tr><th>${t('th_risk')}</th><th>${t('th_client')}</th><th>${t('tm_th',{y:teamYear})}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>${list.length>400?`<div class="hint" style="padding:8px 16px">${t('showing_first',{n:400,total:list.length})}</div>`:''}`:`<div class="empty">${t(scope.length?'tm_no_match':eq||head?'tm_no_clients':'tm_no_clients_mgr')}</div>`}</div>`}`;
@@ -3562,7 +3736,7 @@ function renderGroup(){
       <button class="primary" onclick="groupTick('${kind}')">${t('mark_all_done',{n:members.length})}</button>`:''}
     </div>`;
   const cell=(c,kind)=>{const i=complianceIssues(c).find(x=>x.kind===kind); const d=kind==='kyc'?c.kyc_last_review:c.ac_date;
-    const col=!i?'#1f7a4d':i.level==='red'?'#b23b3b':'#8a5a00';
+    const col=!i?'#1f7a4d':{over:'#b23b3b',soon:'#8a5a00',todo:'#66738c'}[i.sev];
     return `<span style="color:${col};font-weight:600">${i?esc(i.text):'✓ '+fmtDate(d)}</span>`;};
   $('clientView').innerHTML=`
    <button class="backbtn" onclick="closeClient()">${t('back')}</button>
@@ -3665,8 +3839,8 @@ async function saveAssign(){
 }
 
 /* ============ MISC ============ */
-// five sections, each holding its pages as sub-tabs; the role rules in setupChrome() still decide which pages a person sees
-const SECTIONS={clients:['list','groups','partners','managers'],audit:['alloc','team','engagements','alerts'],insights:['clients','services'],compliance:['compliance','followups'],settings:['users']};
+// Home plus five sections, each holding its pages as sub-tabs; the role rules in setupChrome() still decide which pages a person sees
+const SECTIONS={home:['home'],clients:['list','groups','partners','managers'],audit:['alloc','team','engagements','alerts'],insights:['clients','services'],compliance:['compliance','followups'],settings:['users']};
 const secLast={};   // the page last used in each section
 function sectionOf(tb){return Object.keys(SECTIONS).find(k=>SECTIONS[k].includes(tb))||'clients'}
 function tabAllowed(tb){const b=document.querySelector(`#tabs .tab[data-tab="${tb}"]`);return !!b&&!b.classList.contains('hidden')}
@@ -3682,15 +3856,16 @@ function renderNav(){
 function setTab(tb){
   const pane=tb==='groups'?'list':tb;
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tb));
-  ['clients','engagements','list','partners','managers','services','alloc','team','compliance','alerts','followups','users'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==pane));
-  secLast[sectionOf(tb)]=tb; renderNav();
+  ['home','clients','engagements','list','partners','managers','services','alloc','team','compliance','alerts','followups','users'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==pane));
+  document.querySelector('#appView .wrap').classList.toggle('athome',tb==='home');
+  secLast[sectionOf(tb)]=tb; renderNav(); if(tb==='home')renderHome();
   if(pane==='list'){const v=tb==='groups'?'group':'company'; if(v!==listView){listView=v;renderList();}}
   if(viewClientId||viewGroupId||viewReviewId)closeClient();
 }
 function closeModal(id){$(id).classList.remove('show');}
 function goHome(){
   document.querySelectorAll('.overlay.show').forEach(o=>o.classList.remove('show'));
-  setTab(hrOnly()?'team':['compliance','compliance_officer'].includes(state.role)&&can('doCompliance')?'compliance':'list');
+  setTab(startTab());
   window.scrollTo(0,0);
 }
 async function refresh(){await loadAll();renderAll();rerenderDetail();}
