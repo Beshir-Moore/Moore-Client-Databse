@@ -239,7 +239,7 @@
   .authtoggle a{color:var(--brand);cursor:pointer;font-weight:600}
   .authtoggle button{background:none;border:0;padding:2px 4px;color:var(--brand);font:inherit;font-weight:600;cursor:pointer}
   .authtoggle button:hover{text-decoration:underline}
-  .authcard button.primary:disabled{opacity:.55;cursor:default}
+  .authcard button.primary:disabled{opacity:.55;cursor:default}.authcard.msgtop .authmsg{margin:0 0 14px}
   .authcard p.s,.authmsg{overflow-wrap:anywhere}
   .loader{padding:60px;text-align:center;color:var(--muted)}
   .langlink{cursor:pointer;color:var(--brand);font-weight:700;font-size:12px}
@@ -814,6 +814,7 @@ const I18N={
   rs_partner:"Partner", rs_finance:"Finance", rs_office_admin:"Office admin", rs_manager:"Audit manager", rs_none:"No access",
   rs_compliance:"Compliance", rs_compliance_officer:"Compliance officer",
   a_email_pass:"Enter your email and password.", a_signin_failed:"Sign-in failed.", a_account_created:"Account created — signing you in…",
+  su_check:"One more step. If this is a new account, a confirmation email is on its way to this address. Click its link to finish, and check your junk folder too. If you already have an account, go back and sign in.",
   fp_link:"Forgot your password?", fp_back:"Back to sign in", fp_send:"Send reset link", fp_again:"You can send another in a minute",
   fp_sub:"Enter your email and we'll send you a link to choose a new password.",
   fp_sent:"If this email has an account, a reset link is on its way. Check your junk folder too. The link expires, so use it soon.",
@@ -1148,6 +1149,7 @@ const I18N={
   rs_partner:"شريك", rs_finance:"المالية", rs_office_admin:"إداري", rs_manager:"مدير تدقيق", rs_none:"بدون صلاحية",
   rs_compliance:"امتثال", rs_compliance_officer:"مسؤول الامتثال",
   a_email_pass:"أدخل بريدك وكلمة المرور.", a_signin_failed:"فشل تسجيل الدخول.", a_account_created:"تم إنشاء الحساب — جارٍ تسجيل دخولك…",
+  su_check:"بقيت خطوة واحدة. إذا كان الحساب جديدًا، فستصل رسالة تأكيد إلى هذا البريد. اضغط الرابط الموجود فيها لإكمال التسجيل، وتحقّق أيضًا من مجلد البريد غير المرغوب فيه. وإذا كان لديك حساب بالفعل، فارجع وسجّل الدخول.",
   fp_link:"نسيت كلمة المرور؟", fp_back:"العودة إلى تسجيل الدخول", fp_send:"إرسال رابط إعادة التعيين", fp_again:"يمكنك إرسال رابط آخر بعد دقيقة",
   fp_sub:"أدخل بريدك الإلكتروني وسنرسل إليك رابطًا لاختيار كلمة مرور جديدة.",
   fp_sent:"إذا كان لهذا البريد حساب، فسيصل إليه رابط إعادة التعيين. تحقّق أيضًا من مجلد البريد غير المرغوب فيه. صلاحية الرابط محدودة، فاستخدمه قريبًا.",
@@ -1289,7 +1291,7 @@ let state={user:null,role:'none',profile:null,lang:(()=>{try{return localStorage
 let data={clients:[],engagements:[],rates:{},profiles:[],assignments:[],invites:[],policy:{},staff:[],groups:[]};
 let peopleYear=null; // null = current year; 'all' = every year
 const peopleOpen=new Set();
-let authMode='signin';   // signin | signup | forgot (asks for the email) | reset (chooses a new password) | saved
+let authMode='signin';   // signin | signup | check (signed up, must confirm their email) | forgot (asks for the email) | reset (chooses a new password) | saved
 let viewClientId=null;
 let viewGroupId=null;
 let viewReviewId=null; let reviewWorking=null; // unsaved questionnaire answers kept across re-renders
@@ -1513,18 +1515,21 @@ function applyLang(){
 }
 
 /* ============ AUTH ============ */
-let resetEmail='', resetWait=0;   // whose password is being reset; when another reset email can be sent
+let resetEmail='', resetWait=0, newEmail='';   // whose password is being reset; when another reset email can be sent; who just signed up
 function updateAuthTexts(){
   const m=authMode, on=(id,yes)=>$(id).classList.toggle('hidden',!yes), waiting=m==='forgot'&&Date.now()<resetWait;
   on('aEmailF',['signin','signup','forgot'].includes(m)); on('aPassF',m==='signin'||m==='signup'); on('aForgot',m==='signin');
-  on('aNewF',m==='reset'); on('aNew2F',m==='reset'); on('aToggle',m!=='saved');
-  $('aSub').textContent=m==='forgot'?t('fp_sub'):m==='reset'?t('fp_new_sub',{e:resetEmail}):m==='saved'?resetEmail:t('signin_sub');
-  $('aSubmit').textContent=waiting?t('fp_again'):t({signin:'signin',signup:'create_account',forgot:'fp_send',reset:'fp_save',saved:'fp_go'}[m]);
+  on('aNewF',m==='reset'); on('aNew2F',m==='reset'); on('aToggle',m!=='saved'&&m!=='check');
+  $('aSub').textContent=m==='forgot'?t('fp_sub'):m==='reset'?t('fp_new_sub',{e:resetEmail}):m==='saved'?resetEmail:m==='check'?newEmail:t('signin_sub');
+  $('aSubmit').textContent=waiting?t('fp_again'):t({signin:'signin',signup:'create_account',forgot:'fp_send',reset:'fp_save',saved:'fp_go',check:'fp_back'}[m]);
   $('aToggle').innerHTML=m==='signin'
     ? t('new_here')+' <a onclick="toggleMode()">'+t('create_link')+'</a>'
     : m==='signup'? t('have_account')+' <a onclick="toggleMode()">'+t('signin_link')+'</a>'
     : m==='forgot'? '<button type="button" onclick="setAuthMode(\'signin\')">'+t('fp_back')+'</button>'
     : '<button type="button" onclick="cancelReset()">'+t('cancel')+'</button>';
+  $('aMsg').parentElement.classList.toggle('msgtop',m==='check');
+  if(m==='check'){authMsg(t('su_check'),true);$('aSubmit').before($('aMsg'));}   // what to do next comes before the button (also when the language changes)
+  else $('aSubmit').after($('aMsg'));
 }
 function setAuthMode(m){
   authMode=m; $('aMsg').className='authmsg'; $('aMsg').textContent=''; $('aPass').value=$('aNew').value=$('aNew2').value='';
@@ -1536,15 +1541,22 @@ async function doAuth(){
   if(authMode==='forgot')return sendReset();
   if(authMode==='reset')return saveReset();
   if(authMode==='saved'){location.reload();return}
+  if(authMode==='check'){setAuthMode('signin');return}
   const email=$('aEmail').value.trim(),password=$('aPass').value;
+  if($('aSubmit').disabled)return;   // already sending
   if(!email||!password){authMsg(t('a_email_pass'));return}
-  $('aSubmit').disabled=true;
+  const mode=authMode; $('aSubmit').disabled=true;
   try{
-    if(authMode==='signup'){const {error}=await sb.auth.signUp({email,password});if(error)throw error;authMsg(t('a_account_created'),true);}
-    else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;}
-  }catch(e){authMsg(e.message||t('a_signin_failed'));}
+    if(mode==='signup'){
+      // Name this page, or Supabase may send people to the site's root address, where there is no page, after they confirm their email.
+      const {data:made,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
+      if(made.session)authMsg(t('a_account_created'),true);   // only if Supabase doesn't ask people to confirm their email
+      else{newEmail=email;setAuthMode('check');}   // the same answer whether or not the email already has an account
+    }else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;}
+  }catch(e){const k=mode==='signup'?mailProblem(e):'';authMsg(k?t(k):e.message||t('a_signin_failed'));}
   $('aSubmit').disabled=false;
 }
+function mailProblem(e){return e.code==='email_address_not_authorized'?'fp_not_auth':e.status===429?'fp_limit':''}   // why an email couldn't be sent
 async function signOut(){await sb.auth.signOut();location.reload();}
 
 /* ---- forgotten password ---- */
@@ -1561,7 +1573,7 @@ async function sendReset(){
   updateAuthTexts(); $('aSubmit').disabled=!error;
   // the same answer whether or not the email has an account
   if(!error)authMsg(t('fp_sent'),true);
-  else authMsg(t(error.code==='email_address_not_authorized'?'fp_not_auth':error.status===429?'fp_limit':['email_address_invalid','validation_failed'].includes(error.code)?'a_valid_email':'fp_not_sent'));
+  else authMsg(t(mailProblem(error)||(['email_address_invalid','validation_failed'].includes(error.code)?'a_valid_email':'fp_not_sent')));
 }
 // A reset link signs its owner in. In this tab the app stays closed, even after a refresh, until they save a new password or cancel.
 let resetId=(()=>{try{return sessionStorage.getItem('crt_reset')}catch(e){return null}})();
@@ -1616,6 +1628,7 @@ async function boot(session){
     if(resetId&&(!session||session.user.id!==resetId)){setReset(null);if(authMode==='reset')setAuthMode('signin');}
     if(!session){show('authView');if(linkMsg)authMsg(linkMsg);booting=false;return;}
     if(resetId){showReset(session.user.email);booting=false;return;}
+    if(authMode==='check')setAuthMode('signin');   // they've confirmed, perhaps in another tab
     show('loadingView');
     state.user=session.user;
     let {data:prof}=await sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle();
