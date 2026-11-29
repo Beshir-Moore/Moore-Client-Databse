@@ -89,7 +89,7 @@
   .tmbtn.none{color:var(--muted);border-style:dashed}
   .tmcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-bottom:16px;align-items:start}
   .tmcards h3{display:flex;align-items:center;gap:8px;padding:11px 16px}
-  .tmcards h3 button{margin-inline-start:auto;padding:3px 9px;font-size:12px}
+  .tmcards h3 button{margin-inline-start:auto;padding:3px 9px;font-size:12px;flex:none;white-space:nowrap}
   .strow{display:flex;gap:10px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line);font-size:13px}
   .strow:last-child{border-bottom:none}
   .strow.sel{background:var(--brand-soft)}
@@ -804,24 +804,24 @@ const I18N={
   tab_team:"Audit team", tm_th:"Team {y}", tm_btn:"Team {n}", tm_none:"No team", tm_for:"Team for {n}", tm_title:"Team for #{c} {n}",
   tm_year:"Audit year", tm_year_tip:"The year the client's financial year ends in", tm_of:"{n}'s team", tm_nohead:"No audit head", tm_oldhead:"{n} (no longer an audit head)",
   tm_client1:"1 client", tm_clients:"{n} clients", tm_off:"not in this team", tm_n_off:"{n} not in this team", tm_left:"left", tm_n_left:"{n} left – replace",
-  tm_hint_eq:"Audit heads see only their own staff and clients, and pick only from their own team. Managers can only look at the teams of clients they are in charge of. Only equity partners can put someone from another team on a client. To move staff to another head, tick them or a whole team. HR admins can do this too.",
-  tm_hint_head:"Keep your staff list up to date, then set a team for each client allocated to you. You see only your own staff and clients. To move someone to or from another team, ask HR.",
+  tm_hint_eq:"Audit heads see only their own staff and clients, and pick only from their own team. Managers can only look at the teams of clients they are in charge of. Only equity partners can put someone from another team on a client. To move staff to another head, tick them or a whole team. HR admins can do this too, and can add or edit staff in any team.",
+  tm_hint_head:"Keep your staff list up to date (HR can add and edit people too), then set a team for each client allocated to you. You see only your own staff and clients. To move someone to or from another team, ask HR.",
   tm_hint_mgr:"Below are the teams for the clients you are in charge of. The audit heads choose the teams.", tm_clients_view:"Your clients' teams", tm_no_clients_mgr:"You aren't in charge of any audit clients yet.",
-  th_hr:"HR access", hr_tip:"Can move audit staff between heads, on top of their normal role", hr_in_role:"Already included in this role", hr_not_head:"Audit heads can't have HR access",
-  hr_perm_hint:"HR access can be given in two ways. “HR admin” as the role: they see only the Audit team page, with no clients. The “HR access” tick: they keep their normal role and can also move staff between heads.",
-  tm_hint_hr:"Tick people, or a whole team, then choose the audit head to move them to. You see how many clients each person is on, but not which ones. Moving someone doesn't change any client's team: the audit heads are shown who needs replacing. The heads add, edit and remove their own staff.",
+  th_hr:"HR access", hr_tip:"Can add, edit and move audit staff, on top of their normal role", hr_in_role:"Already included in this role", hr_not_head:"Audit heads can't have HR access",
+  hr_perm_hint:"HR access can be given in two ways. “HR admin” as the role: they see only the Audit team page, with no clients. The “HR access” tick: they keep their normal role and can also add, edit and move audit staff.",
+  tm_hint_hr:"To add someone, click + Add on their audit head's team. Click ✎ to correct their details or mark them as left. To move people, tick them, or a whole team, then choose the audit head to move them to. You see how many clients each person is on, but not which ones. Moving someone or marking them as left doesn't change any client's team: the audit heads are shown who needs replacing. The heads can add and edit their own staff too.",
   tm_ask_hr:"To move someone to another team, ask HR.", tm_mv_to:"Move to…", tm_mv_one:"Select {n}", tm_mv_team:"Select everyone: {n}", tm_mv_pick:"Choose which audit head to move them to.", tm_mv_same:"Everyone you selected is already in {h}'s team.",
   tm_confirm_move:"Move {n} to {h}'s team?\n\n{names}\n\nClient teams don't change. Anyone still on a previous head's client is marked “not in this team” there, so they can be replaced.", tm_moved:"Moved to {h}'s team: {n}.",
   tm_moves:"Recent moves between teams", tm_mv_date:"Date", tm_mv_from:"From", tm_mv_into:"To", tm_mv_by:"Moved by",
   tm_rest:"Also on this team", tm_rest_note:"Not in this audit head's team. You can take them off. Once saved, only an equity partner can add them back.",
   head_limited:"Audit head: sees only their own clients, whatever role is chosen here",
-  role_hr_admin:"HR admin (moves audit staff, no clients)", rs_hr_admin:"HR admin",
+  role_hr_admin:"HR admin (manages audit staff, no clients)", rs_hr_admin:"HR admin",
   tm_no_staff:"No staff added yet.", tm_add:"+ Add", tm_no_login:"No login linked yet", tm_pick_tip:"Show this person's clients below",
   tm_show_left:"Show people who have left ({n})", tm_clients_title:"Clients to staff", tm_clients_of:"{n}'s clients", tm_summary:"{n} of {t} clients have a team for {y}",
   tm_elsewhere:"plus {n} you can't open here", tm_f_all:"All clients", tm_f_none:"No team yet", tm_f_left:"Someone has left", tm_f_off:"Someone not in this team",
   tm_no_match:"No clients match.", tm_no_clients:"No audit clients are allocated to you yet.",
   tm_copy:"Copy {y} teams ({n})", tm_confirm_copy:"Copy the {a} team to {b} for {n} client(s) that have no {b} team yet? People who have left or are now in another team are skipped, and teams already set for {b} don't change.", tm_copied:"Teams copied for {n} client(s).",
-  tm_tick_prev:"Tick {y} team ({n})", tm_empty_list:"No staff have been added yet. Audit heads add them on the Audit team page.",
+  tm_tick_prev:"Tick {y} team ({n})", tm_empty_list:"No staff have been added yet. Audit heads or HR add them on the Audit team page.",
   tm_add_staff:"Add audit staff", tm_edit_staff:"Edit audit staff", tm_name:"Full name", tm_grade:"Grade", tm_head:"Team", tm_mark_left:"Mark as left", tm_mark_back:"Back on the team",
   tm_need_head:"Choose which audit head's team they are in.", tm_dup:"{n} is already on the staff list, under {h}{s}. Save anyway?",
   tm_confirm_left:"Mark {n} as left? They can't be added to new teams, but past teams still show them.", tm_left_flag:"They are on {c} for {y}. Those teams will be flagged so someone can replace them.",
@@ -1109,24 +1109,24 @@ const I18N={
   tab_team:"فريق المراجعة", tm_th:"فريق {y}", tm_btn:"الفريق {n}", tm_none:"بدون فريق", tm_for:"فريق {n}", tm_title:"فريق العميل #{c} {n}",
   tm_year:"سنة المراجعة", tm_year_tip:"السنة التي تنتهي فيها السنة المالية للعميل", tm_of:"فريق {n}", tm_nohead:"بدون رئيس مراجعة", tm_oldhead:"{n} (لم يعد من رؤساء المراجعة)",
   tm_client1:"عميل واحد", tm_clients:"عدد العملاء: {n}", tm_off:"ليس من هذا الفريق", tm_n_off:"ليسوا من هذا الفريق: {n}", tm_left:"ترك العمل", tm_n_left:"تركوا العمل: {n} – يلزم البديل",
-  tm_hint_eq:"يرى كل رئيس مراجعة فريقه وعملاءه فقط، ويختار من فريقه فقط. ويمكن للمديرين الاطلاع فقط على فرق العملاء المسؤولين عنهم. لا يمكن إضافة شخص من فريق آخر إلى عميل إلا بواسطة الشركاء أصحاب الحصص. لنقل أفراد إلى رئيس مراجعة آخر، حددهم أو حدد الفريق كله. ويمكن لمسؤول الموارد البشرية القيام بذلك أيضًا.",
-  tm_hint_head:"حدّث قائمة فريقك، ثم حدد فريقًا لكل عميل موزّع عليك. ترى فريقك وعملاءك فقط. لنقل شخص من فريقك أو إليه، تواصل مع الموارد البشرية.",
+  tm_hint_eq:"يرى كل رئيس مراجعة فريقه وعملاءه فقط، ويختار من فريقه فقط. ويمكن للمديرين الاطلاع فقط على فرق العملاء المسؤولين عنهم. لا يمكن إضافة شخص من فريق آخر إلى عميل إلا بواسطة الشركاء أصحاب الحصص. لنقل أفراد إلى رئيس مراجعة آخر، حددهم أو حدد الفريق كله. ويمكن لمسؤول الموارد البشرية القيام بذلك أيضًا، وإضافة الأفراد وتعديل بياناتهم في أي فريق.",
+  tm_hint_head:"حدّث قائمة فريقك (ويمكن للموارد البشرية أيضًا إضافة الأفراد وتعديل بياناتهم)، ثم حدد فريقًا لكل عميل موزّع عليك. ترى فريقك وعملاءك فقط. لنقل شخص من فريقك أو إليه، تواصل مع الموارد البشرية.",
   tm_hint_mgr:"بالأسفل فرق العملاء المسؤول عنهم. يختار رؤساء المراجعة هذه الفرق.", tm_clients_view:"فرق عملائك", tm_no_clients_mgr:"لست مسؤولًا عن أي عميل مراجعة بعد.",
-  th_hr:"صلاحية الموارد البشرية", hr_tip:"يمكنه نقل أفراد المراجعة بين الفرق بالإضافة إلى صلاحيته الأساسية", hr_in_role:"متضمنة بالفعل في هذه الصلاحية", hr_not_head:"لا يمكن منح صلاحية الموارد البشرية لرئيس مراجعة",
-  hr_perm_hint:"يمكن منح صلاحية الموارد البشرية بطريقتين: اختيار صلاحية «مسؤول الموارد البشرية»، فيرى صفحة فريق المراجعة فقط بدون عملاء، أو تحديد مربع «صلاحية الموارد البشرية»، فيحتفظ بصلاحيته الأساسية ويمكنه أيضًا نقل الأفراد بين الفرق.",
-  tm_hint_hr:"حدد أفرادًا أو فريقًا كاملًا، ثم اختر رئيس المراجعة الذي سيُنقلون إليه. يظهر لك عدد عملاء كل شخص دون أسمائهم. النقل لا يغيّر فرق العملاء، ويظهر لرؤساء المراجعة من يلزم استبداله. ويضيف كل رئيس مراجعة أفراد فريقه ويعدّل بياناتهم ويسجل من ترك العمل.",
+  th_hr:"صلاحية الموارد البشرية", hr_tip:"يمكنه إضافة أفراد المراجعة وتعديل بياناتهم ونقلهم بين الفرق بالإضافة إلى صلاحيته الأساسية", hr_in_role:"متضمنة بالفعل في هذه الصلاحية", hr_not_head:"لا يمكن منح صلاحية الموارد البشرية لرئيس مراجعة",
+  hr_perm_hint:"يمكن منح صلاحية الموارد البشرية بطريقتين: اختيار صلاحية «مسؤول الموارد البشرية»، فيرى صفحة فريق المراجعة فقط بدون عملاء، أو تحديد مربع «صلاحية الموارد البشرية»، فيحتفظ بصلاحيته الأساسية ويمكنه أيضًا إضافة الأفراد وتعديل بياناتهم ونقلهم بين الفرق.",
+  tm_hint_hr:"لإضافة شخص، اضغط «+ إضافة» في فريق رئيس المراجعة الذي يتبعه. ولتعديل بيانات شخص أو تسجيل أنه ترك العمل، اضغط ✎ بجانب اسمه. ولنقل أفراد، حدد أفرادًا أو فريقًا كاملًا، ثم اختر رئيس المراجعة الذي سيُنقلون إليه. يظهر لك عدد عملاء كل شخص دون أسمائهم. نقل شخص أو تسجيل أنه ترك العمل لا يغيّر فرق العملاء، ويظهر لرؤساء المراجعة من يلزم استبداله. ويمكن لكل رئيس مراجعة أيضًا إضافة أفراد فريقه وتعديل بياناتهم.",
   tm_ask_hr:"لنقل شخص إلى فريق آخر، تواصل مع الموارد البشرية.", tm_mv_to:"نقل إلى…", tm_mv_one:"تحديد {n}", tm_mv_team:"تحديد الكل: {n}", tm_mv_pick:"اختر رئيس المراجعة الذي سيُنقلون إليه.", tm_mv_same:"كل من حددتهم موجودون بالفعل في فريق {h}.",
   tm_confirm_move:"نقل {n} إلى فريق {h}؟\n\n{names}\n\nلن تتغير فرق العملاء. من بقي على عميل لدى رئيس مراجعة سابق يظهر بجانبه هناك «ليس من هذا الفريق» حتى يتم استبداله.", tm_moved:"تم النقل إلى فريق {h}: {n}.",
   tm_moves:"آخر عمليات النقل بين الفرق", tm_mv_date:"التاريخ", tm_mv_from:"من", tm_mv_into:"إلى", tm_mv_by:"تم بواسطة",
   tm_rest:"موجودون أيضًا في هذا الفريق", tm_rest_note:"ليسوا من فريق رئيس المراجعة. يمكنك إزالتهم، وبعد الحفظ لا يمكن إعادتهم إلا بواسطة أحد الشركاء أصحاب الحصص.",
   head_limited:"رئيس مراجعة: يرى عملاءه فقط، أيًا كانت الصلاحية المختارة هنا",
-  role_hr_admin:"مسؤول الموارد البشرية (ينقل أفراد المراجعة بين الفرق، بدون عملاء)", rs_hr_admin:"الموارد البشرية",
+  role_hr_admin:"مسؤول الموارد البشرية (يدير قوائم أفراد المراجعة، بدون عملاء)", rs_hr_admin:"الموارد البشرية",
   tm_no_staff:"لم تتم إضافة أفراد بعد.", tm_add:"+ إضافة", tm_no_login:"لا يوجد حساب دخول مرتبط بعد", tm_pick_tip:"عرض عملاء هذا الشخص بالأسفل",
   tm_show_left:"عرض من تركوا العمل ({n})", tm_clients_title:"العملاء المطلوب تحديد فرقهم", tm_clients_of:"عملاء {n}", tm_summary:"تم تحديد فريق سنة {y} لعدد {n} من {t} عميل",
   tm_elsewhere:"بالإضافة إلى {n} لا يمكنك فتحها هنا", tm_f_all:"كل العملاء", tm_f_none:"بدون فريق", tm_f_left:"بها من ترك العمل", tm_f_off:"بها من ليس من هذا الفريق",
   tm_no_match:"لا يوجد عملاء مطابقون.", tm_no_clients:"لم يتم توزيع عملاء مراجعة عليك بعد.",
   tm_copy:"نسخ فرق {y} ({n})", tm_confirm_copy:"نسخ فريق {a} إلى {b} لعدد {n} عميل ليس له فريق في {b}؟ لن يُنسخ من تركوا العمل أو انتقلوا إلى فريق آخر، ولن تتغير الفرق المحددة بالفعل لسنة {b}.", tm_copied:"تم نسخ الفرق لعدد {n} عميل.",
-  tm_tick_prev:"اختيار فريق {y} ({n})", tm_empty_list:"لم تتم إضافة أفراد بعد. يضيفهم رؤساء المراجعة من صفحة «فريق المراجعة».",
+  tm_tick_prev:"اختيار فريق {y} ({n})", tm_empty_list:"لم تتم إضافة أفراد بعد. يضيفهم رؤساء المراجعة أو الموارد البشرية من صفحة «فريق المراجعة».",
   tm_add_staff:"إضافة فرد لفريق المراجعة", tm_edit_staff:"تعديل بيانات فرد", tm_name:"الاسم بالكامل", tm_grade:"الدرجة", tm_head:"الفريق", tm_mark_left:"ترك العمل", tm_mark_back:"إعادة إلى الفريق",
   tm_need_head:"اختر رئيس المراجعة الذي يتبعه هذا الشخص.", tm_dup:"{n} موجود بالفعل في القائمة ضمن فريق {h}{s}. هل تريد الحفظ؟",
   tm_confirm_left:"تسجيل أن {n} ترك العمل؟ لن يمكن إضافته إلى فرق جديدة، وسيبقى ظاهرًا في الفرق السابقة.", tm_left_flag:"في سنة {y}: {c}. ستظهر علامة على هذه الفرق لاختيار بديل.",
@@ -3234,7 +3234,7 @@ function teamOn(){return !!data.teamReady&&teamUser()}
 function teamTab(){return teamUser()&&(!!data.teamReady||!!data.teamErr)}
 function canStaff(c){return state.role==='partner'||(state.role!=='none'&&myPeople().some(p=>p.audit_signer&&c.partner_person===p.id))}   // set its team
 function canSeeTeam(c){return canStaff(c)||(isMgr()&&myPeople().some(p=>p.title==='Manager'&&c.incharge_person===p.id))}   // managers look only
-function canEditHead(pid){return state.role==='partner'||isMyHead(pid)}   // add or edit staff in this head's team
+function canEditHead(pid){return state.role==='partner'||isHr()||isMyHead(pid)}   // add or edit staff in this head's team: the head, HR and equity partners
 function canMoveStaff(){return state.role==='partner'||isHr()}            // move people between heads
 function seesHead(pid){return canMoveStaff()||isMyHead(pid)}              // whose staff list I see: every head for equity partners and HR, my own for a head
 function isHeadId(pid){return !!pid&&auditSigners().some(p=>p.id===pid)}
@@ -3424,10 +3424,10 @@ function openStaff(id,headId){
   stEdit=m?m.id:null;
   $('stTitle').textContent=t(m?'tm_edit_staff':'tm_add_staff'); $('stName').value=m?m.full_name:'';
   $('stGrade').innerHTML=(m&&!GRADES.includes(m.grade)?[m.grade]:[]).concat(GRADES).map(g=>`<option value="${esc(g)}"${(m?m.grade:'senior')===g?' selected':''}>${esc(gradeLabel(g))}</option>`).join('');
-  // audit heads can only use their own team; equity partners can choose any
+  // audit heads can only use their own team; HR and equity partners can choose any
   const cur=m?(m.head_person||''):headId, heads=auditSigners().filter(p=>canEditHead(p.id));
   $('stHead').innerHTML=(heads.some(p=>p.id===cur)?'':`<option value="${cur}" selected>${esc(cur?personName(cur):t('tm_nohead'))}</option>`)+heads.map(p=>`<option value="${p.id}"${p.id===cur?' selected':''}>${esc(p.full_name)}</option>`).join('');
-  $('stHead').disabled=$('stHead').options.length<2; $('stHint').classList.toggle('hidden',state.role==='partner');
+  $('stHead').disabled=$('stHead').options.length<2; $('stHint').classList.toggle('hidden',canMoveStaff());
   $('stLeft').classList.toggle('hidden',!m); if(m)$('stLeft').textContent=t(m.active?'tm_mark_left':'tm_mark_back');
   $('ovStaff').classList.add('show'); $('stName').focus();
 }
@@ -3443,7 +3443,7 @@ async function saveStaff(){
   if(!name){alert(t('a_name_required'));return}
   if(!head){alert(t('tm_need_head'));return}
   // heads are only told about their own team; the database refuses a name that is already in someone else's
-  const dup=(data.auditStaff||[]).find(x=>x.id!==stEdit&&x.full_name.toLowerCase()===name.toLowerCase()&&(state.role==='partner'||x.head_person===head));
+  const dup=(data.auditStaff||[]).find(x=>x.id!==stEdit&&x.full_name.toLowerCase()===name.toLowerCase()&&(canMoveStaff()||x.head_person===head));
   if(dup&&!confirm(t('tm_dup',{n:dup.full_name,h:personName(dup.head_person)||t('tm_nohead'),s:dup.active?'':' ('+t('tm_left')+')'})))return;
   const row={full_name:name,grade,head_person:head};
   await writeStaff(m?sb.from('audit_staff').update(row).eq('id',m.id).select('id'):sb.from('audit_staff').insert(row).select('id'));
