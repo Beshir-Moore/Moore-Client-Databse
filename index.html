@@ -191,6 +191,7 @@
   .hprogs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:20px}
   .hprog .hl{display:block;font-weight:700;font-size:13.5px}.hprog .hint{display:block;font-weight:400}
   .hbar{display:flex;height:10px;border-radius:5px;background:#e3e8f1;overflow:hidden;margin:9px 0 7px}
+  .bkres{padding:10px 12px;border-radius:8px;font-size:13px;display:grid;gap:4px;overflow-wrap:anywhere}.bkres.ok{background:#e6f5ee;color:#1d6b4a}.bkres.bad{background:#fdecec;color:#a32f2f}
   .hbar i{display:block;height:100%}.hbar .g{background:#16b685}.hbar .r{background:#d64352}
   .late{color:#b23b3b;font-weight:600}.near{color:#8a5a00;font-weight:600}
   /* client list: one filter bar, header stays visible */
@@ -498,6 +499,13 @@
     <div class="hint" id="stHint" data-i18n="tm_ask_hr">To move someone to another team, ask HR.</div>
   </div>
   <div class="foot"><button id="stLeft" style="margin-inline-end:auto" onclick="toggleStaffLeft()"></button><button onclick="closeModal('ovStaff')" data-i18n="cancel">Cancel</button><button id="stSave" class="primary" onclick="saveStaff()" data-i18n="save">Save</button></div>
+</div></div>
+
+<!-- BACKUP -->
+<div class="overlay" id="ovBackup"><div class="modal" style="max-width:560px">
+  <h3 data-i18n="bk_head">Back up the Client Database</h3>
+  <div class="body" id="bkBody"></div>
+  <div class="foot"><button onclick="closeModal('ovBackup')" data-i18n="bk_close">Close</button><button id="bkGo" class="primary" onclick="bkButton()"></button></div>
 </div></div>
 
 <!-- REMOVE FROM AUDIT LIST MODAL -->
@@ -878,6 +886,31 @@ const I18N={
   tm_confirm_left:"Mark {n} as left? They can't be added to new teams, but past teams still show them.", tm_left_flag:"They are on {c} for {y}. Those teams will be flagged so someone can replace them.",
   tm_no_right:"you don't have permission to change this person.", tm_load_err:"Could not load the audit teams: ", tm_retry:"Try again",
   gr_manager:"Manager", gr_assistant:"Assistant manager", gr_supervisor:"Supervisor", gr_senior:"Senior", gr_semi:"Semi-senior", gr_junior:"Junior", gr_trainee:"Trainee",
+  gr_director:"Director", gr_senior_exp:"Experienced senior", gr_assoc_exp:"Experienced associate", gr_assoc:"Associate",
+  hm_backup:"Back up the Client Database", hm_backup_due:"Days since the last backup",
+  bk_title:"Backup", bk_hint:"Save a copy of all uploaded files and app records to a restricted firm folder. Do this once a week. After the first time, only new files are copied.",
+  bk_open:"Back up", bk_last:"Last backup: {d}", bk_never:"No backup yet", bk_head:"Back up the Client Database", bk_close:"Close",
+  bk_start:"Choose a folder and start", bk_stop:"Stop", bk_stopping:"Stopping…",
+  bk_what:"This saves every uploaded file (engagement letters, KYC documents and logos) and all the app's records. It never deletes anything from your backup folder.",
+  bk_where:"Choose a restricted firm folder and use the same one each time. The backup holds confidential client and staff data, so don't use your Desktop, a personal OneDrive or a USB drive.",
+  bk_not:"It doesn't include login passwords, and it can't restore the whole app on its own.",
+  bk_browser:"To make a backup, use Chrome or Edge on a computer.",
+  bk_keep:"Keep this tab open and the computer awake. You can close this window and keep using the app.",
+  bk_s_start:"Getting ready…", bk_s_records:"Reading records: {n} of {total}", bk_s_list:"Finding the uploaded files…",
+  bk_s_files:"Checking and saving files: {n} of {total} ({mb} of {tmb} MB)",
+  bk_done:"Backup complete.", bk_done_files:"Files: {total} ({mb} MB). Copied now: {fresh}. Already saved: {kept}.",
+  bk_done_recs:"Records: {rows}, from {n} tables.", bk_done_dir:"Folder: {f}",
+  bk_gone:"Files named in the records but not in the app's storage: {n}. They're listed in missing-files.csv.",
+  bk_nodate:"The backup is fine, but its date couldn't be saved in the app, so the reminder may still appear.",
+  bk_bad:"This backup isn't complete.", bk_e_stop:"You stopped it.", bk_e_who:"Your sign-in ended or changed. Sign in again first.",
+  bk_e_role:"Only an active equity partner can make a backup.", bk_e_net:"The database couldn't be reached. Check your internet connection.",
+  bk_e_recs:"The records in “{x}” couldn't be read in full.", bk_e_list:"The list of uploaded files couldn't be read in full.",
+  bk_e_files:"Files that couldn't be saved: {n}. They're listed in not-saved.csv.",
+  bk_e_many:"Several files in a row couldn't be downloaded. Check your internet connection.",
+  bk_e_folder:"The folder couldn't be used ({x}). Check that it's still there, has enough space and lets you save files.",
+  bk_e_other:"Something went wrong: {x}", bk_retry:"Run it again with the same folder. Files that are already saved won't be copied again.",
+  bk_sum_ok:"COMPLETE", bk_sum_bad:"NOT COMPLETE",
+  bk_readme:"CONFIDENTIAL: this folder holds client and staff data from the Client Database. Keep it restricted and don't share it.\n\nfiles: every uploaded file. Files stay here even if they are later deleted in the app.\nrecords: one dated folder for each backup. Only rely on a folder whose summary.txt says COMPLETE.\n\nTo find a file: in the newest complete dated folder, open files.csv, search for the client and look under “Saved as”.\nThe .csv files open in Excel. all-records.json is the exact copy of the records.\n\nNot included: login passwords. This backup can't restore the whole app on its own.\nDon't rename or move anything in here, or files may be copied again.",
   hm_title:"What needs you", hm_key:"Click a box to open its list. Red means past its date, yellow means coming up, blue is waiting for you.",
   hm_now:"Now", hm_later:"Coming up and to complete", hm_clear:"✓ Nothing urgent or waiting for you right now.", hm_progress:"Progress",
   hm_none:"No clients are linked to you yet. If that looks wrong, ask an equity partner.",
@@ -1213,6 +1246,31 @@ const I18N={
   tm_confirm_left:"تسجيل أن {n} ترك العمل؟ لن يمكن إضافته إلى فرق جديدة، وسيبقى ظاهرًا في الفرق السابقة.", tm_left_flag:"في سنة {y}: {c}. ستظهر علامة على هذه الفرق لاختيار بديل.",
   tm_no_right:"ليس لديك صلاحية تعديل بيانات هذا الشخص.", tm_load_err:"تعذّر تحميل فرق المراجعة: ", tm_retry:"إعادة المحاولة",
   gr_manager:"مدير", gr_assistant:"مساعد مدير", gr_supervisor:"مشرف", gr_senior:"مراجع أول", gr_semi:"مراجع", gr_junior:"مراجع مبتدئ", gr_trainee:"متدرب",
+  gr_director:"مدير أول", gr_senior_exp:"مراجع أول ذو خبرة", gr_assoc_exp:"مساعد مراجع ذو خبرة", gr_assoc:"مساعد مراجع",
+  hm_backup:"إنشاء نسخة احتياطية من قاعدة بيانات العملاء", hm_backup_due:"عدد الأيام منذ آخر نسخة احتياطية",
+  bk_title:"النسخ الاحتياطي", bk_hint:"احفظ نسخة من جميع الملفات المرفوعة وسجلات التطبيق في مجلد محدود الوصول تابع للمكتب. افعل ذلك مرة كل أسبوع. وبعد المرة الأولى تُنسخ الملفات الجديدة فقط.",
+  bk_open:"إنشاء نسخة احتياطية", bk_last:"آخر نسخة احتياطية: {d}", bk_never:"لا توجد نسخة احتياطية بعد", bk_head:"إنشاء نسخة احتياطية من قاعدة بيانات العملاء", bk_close:"إغلاق",
+  bk_start:"اختيار مجلد والبدء", bk_stop:"إيقاف", bk_stopping:"جارٍ الإيقاف…",
+  bk_what:"تُحفظ هنا جميع الملفات المرفوعة (خطابات الارتباط ومستندات KYC والشعارات) وجميع سجلات التطبيق. ولا يُحذف أي شيء من مجلد النسخ الاحتياطي.",
+  bk_where:"اختر مجلدًا محدود الوصول تابعًا للمكتب، واستخدم المجلد نفسه كل مرة. تحتوي النسخة على بيانات سرية للعملاء والموظفين، فلا تستخدم سطح المكتب أو حساب OneDrive شخصيًا أو ذاكرة USB.",
+  bk_not:"لا تشمل النسخة كلمات مرور الحسابات، ولا يمكنها وحدها استعادة التطبيق بالكامل.",
+  bk_browser:"لإنشاء نسخة احتياطية، استخدم Chrome أو Edge على جهاز كمبيوتر.",
+  bk_keep:"أبقِ علامة التبويب هذه مفتوحة والجهاز قيد التشغيل. يمكنك إغلاق هذه النافذة ومتابعة استخدام التطبيق.",
+  bk_s_start:"جارٍ التحضير…", bk_s_records:"جارٍ قراءة السجلات: {n} من {total}", bk_s_list:"جارٍ البحث عن الملفات المرفوعة…",
+  bk_s_files:"جارٍ فحص الملفات وحفظها: {n} من {total} ({mb} من {tmb} ميجابايت)",
+  bk_done:"اكتملت النسخة الاحتياطية.", bk_done_files:"الملفات: {total} ({mb} ميجابايت). نُسخ الآن: {fresh}. محفوظ من قبل: {kept}.",
+  bk_done_recs:"عدد السجلات: {rows}، وعدد الجداول: {n}.", bk_done_dir:"المجلد: {f}",
+  bk_gone:"ملفات مذكورة في السجلات وغير موجودة في مساحة تخزين التطبيق: {n}. ستجدها في missing-files.csv.",
+  bk_nodate:"النسخة الاحتياطية سليمة، لكن تعذّر حفظ تاريخها في التطبيق، لذلك قد يستمر ظهور التذكير.",
+  bk_bad:"هذه النسخة الاحتياطية غير مكتملة.", bk_e_stop:"تم إيقافها بناءً على طلبك.", bk_e_who:"انتهى تسجيل دخولك أو تغيّر. سجّل الدخول مرة أخرى أولًا.",
+  bk_e_role:"لا يمكن إنشاء نسخة احتياطية إلا لشريك مساهم حسابه نشط.", bk_e_net:"تعذّر الاتصال بقاعدة البيانات. تحقّق من اتصالك بالإنترنت.",
+  bk_e_recs:"تعذّرت قراءة سجلات «{x}» بالكامل.", bk_e_list:"تعذّرت قراءة قائمة الملفات المرفوعة بالكامل.",
+  bk_e_files:"ملفات تعذّر حفظها: {n}. ستجدها في not-saved.csv.",
+  bk_e_many:"تعذّر تنزيل عدة ملفات متتالية. تحقّق من اتصالك بالإنترنت.",
+  bk_e_folder:"تعذّر استخدام المجلد ({x}). تأكد من أنه ما زال موجودًا وبه مساحة كافية ويسمح لك بحفظ الملفات.",
+  bk_e_other:"حدث خطأ: {x}", bk_retry:"أعد التشغيل باستخدام المجلد نفسه. لن تُنسخ الملفات المحفوظة مرة أخرى.",
+  bk_sum_ok:"مكتملة", bk_sum_bad:"غير مكتملة",
+  bk_readme:"سري: يحتوي هذا المجلد على بيانات العملاء والموظفين من قاعدة بيانات العملاء. أبقِه محدود الوصول ولا تشاركه.\n\nfiles: جميع الملفات المرفوعة. تبقى الملفات هنا حتى إذا حُذفت لاحقًا من التطبيق.\nrecords: مجلد مؤرخ لكل نسخة احتياطية. لا تعتمد إلا على مجلد يذكر ملف summary.txt الموجود فيه أن النسخة مكتملة (COMPLETE).\n\nللعثور على ملف: في أحدث مجلد مؤرخ مكتمل، افتح files.csv وابحث عن العميل، ثم انظر إلى عمود Saved as.\nتُفتح ملفات .csv باستخدام Excel. أما all-records.json فهو النسخة المطابقة تمامًا للسجلات.\n\nغير مشمول: كلمات مرور الحسابات. ولا يمكن لهذه النسخة وحدها استعادة التطبيق بالكامل.\nلا تغيّر اسم أي شيء هنا ولا تنقله، وإلا فقد تُنسخ الملفات مرة أخرى.",
   hm_title:"ما يحتاج إليك", hm_key:"اضغط على أي مربع لفتح قائمته. الأحمر: تجاوز موعده، الأصفر: موعده قريب، الأزرق: بانتظارك.",
   hm_now:"الآن", hm_later:"قريبًا وما يجب استكماله", hm_clear:"✓ لا يوجد شيء عاجل أو بانتظارك الآن.", hm_progress:"التقدم",
   hm_none:"لا يوجد عملاء مرتبطون بك بعد. إذا بدا ذلك غير صحيح فاسأل أحد الشركاء أصحاب الحصص.",
@@ -1311,6 +1369,7 @@ const CAP={
   deleteClients:['partner'],        // delete / merge a client straight away (also enforced in the database)
   requestRemoval:['office_admin'],  // ask for a delete / merge; any equity partner approves it (🗑 Approvals)
   seeRemovalRequests:['partner','office_admin'],
+  backup:['partner'],               // save a copy of every file and record to a folder
   seeDeleteLog:['partner'],         // Settings → Deleted & merged clients
 };
 // KYC questionnaire permissions are per person (Settings tick-boxes), not per role
@@ -2031,6 +2090,8 @@ function homeCards(A){
     ['left','off','none'].forEach(k=>add('team_'+k,mine.filter(f[k]).length,'blue',y));
     if(canMoveStaff())add('nohead',(data.auditStaff||[]).filter(m=>m.active&&!isHeadId(m.head_person)).length,'blue');
   }
+  if(can('backup')){const d=bkAge();   // days since the last backup
+    if(d===null)out.push({k:'backup',n:'!',tone:'blue',sub:t('bk_never')}); else add('backup_due',d>=BK_DAYS?d:0,'red',bkLastText());}
   add('soon',A.soon.length,'yellow',A.soon.length?t('hm_next',{x:dueText(A.soon[0].e.due_date)}):'',{n:DUE_SOON_DAYS});
   add('fu_soon',fu('soon'),'yellow',t('hm_fu_sub'));
   if(can('requestRemoval')){
@@ -2046,6 +2107,7 @@ function homeCards(A){
 // open a page from the home page. The search box and filters are cleared first, so the list matches the number on the box
 function homeGo(k){
   if(['requests','req_mine','req_done'].includes(k)){openRequests();return}
+  if(k==='backup'||k==='backup_due'){openBackup();return}
   Object.keys(LF).forEach(x=>LF[x]=''); $('svcDept').value=''; $('svcMode').classList.add('hidden'); $('search').value='';
   let at='', tab='list';
   if(['over','soon','nodue'].includes(k)){tab='alerts';at='al_'+k;}
@@ -2757,6 +2819,11 @@ function renderUsers(){
         <span class="hint" id="gradeMsg"></span>
       </div>
     </div>
+    ${can('backup')?`<div style="border-top:1px solid var(--line);padding:16px 18px" id="bkPanel">
+      <div style="font-weight:700;margin-bottom:4px">${t('bk_title')}</div>
+      <div class="hint" style="margin-bottom:8px">${t('bk_hint')}</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="primary" onclick="openBackup()">${t('bk_open')}</button><span class="hint" id="bkLast">${bkLastText()}</span></div>
+    </div>`:''}
     ${deletedLogPanel()}`;
 }
 async function saveGrading(){
@@ -3584,12 +3651,213 @@ let allocFirst='';
 function allocFirstOk(c){return !allocFirst||(allocFirst==='any'?!!c.first_audit_year:+c.first_audit_year===+allocFirst)}
 function setAllocFirst(v){allocFirst=v;allocCell=null;renderAllocation();}   // renderAllocation drops selections no longer shown
 
+/* ---- backup: an equity partner saves every uploaded file and every record to a folder they choose (Chrome or Edge on a computer).
+   Nothing in that folder is ever deleted. A stored file always gets the same name there, so later backups copy only new files.
+   The database hides rows people may not see without an error, so only an equity partner's login gives a full copy: this is checked
+   at the start and again before the backup is called complete.
+   When a table or a file store is added to the database, ADD IT HERE TOO. ---- */
+const BK_TABLES={app_settings:'key',audit_alloc_notices:'id',audit_staff:'id',audit_staff_moves:'id',audit_teams:'client_id,audit_year,staff_id',
+  client_delete_requests:'id',client_groups:'id',client_managers:'client_id,user_id',clients:'id',compliance_documents:'id',compliance_reviews:'id',
+  deleted_clients:'id',deleted_users:'id',engagements:'id',invited_roles:'email',people:'id',profiles:'id',rates:'currency'};   // table: its key, used to read it in a fixed order
+const BK_STORES=['engagement-letters','kyc-documents','client-logos'];
+const BK_DIR='Client Database backup', BK_README='READ ME - Client Database backup.txt', BK_DAYS=7;
+let bk=null, bkPicking=false, bkResult=null;   // the backup that is running; a folder is being chosen; how the last backup ended
+const bkMB=n=>(n/1048576).toFixed(1), bk2=n=>String(n).padStart(2,'0');
+function bkLast(){const d=new Date((data.policy||{}).last_backup||'');return isNaN(d)?null:d}
+function bkAge(){const d=bkLast();return d?Math.max(0,Math.floor((Date.now()-d)/864e5)):null}
+function bkLastText(){const d=bkLast();return d?t('bk_last',{d:fmtDate(d.getFullYear()+'-'+bk2(d.getMonth()+1)+'-'+bk2(d.getDate()))}):t('bk_never')}
+function bkErr(key,v,why){return Object.assign(new Error(key),{bk:key,v:v||{},why})}
+function bkBad(e){return {ok:false,lines:()=>[t('bk_bad'),t(e.bk,e.v),e.bk==='bk_e_role'?'':t('bk_retry')].filter(Boolean)}}
+function bkLeave(e){e.preventDefault();e.returnValue=''}   // the browser asks before closing the tab
+function openBackup(){if(!can('backup'))return; bkRender(); $('ovBackup').classList.add('show');}
+function bkRender(){
+  const works=typeof window.showDirectoryPicker==='function', go=$('bkGo');
+  $('bkBody').innerHTML=bk?`<div id="bkStep"></div><div class="hbar" aria-hidden="true"><i class="g" id="bkBar"></i></div><div class="hint">${t('bk_keep')}</div>`
+    :(bkResult?`<div class="bkres ${bkResult.ok?'ok':'bad'}" id="bkRes" role="alert">${bkResult.lines().map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:'')
+     +`<div>${t('bk_what')}</div><div><b>${t('bk_where')}</b></div><div class="hint">${t('bk_not')}</div>`
+     +(works?'':`<div class="bkres bad">${t('bk_browser')}</div>`)+`<div class="hint">${bkLastText()}</div>`;
+  go.textContent=t(bk?(bk.stop?'bk_stopping':'bk_stop'):'bk_start'); go.className=bk?'':'primary';
+  go.disabled=bk?bk.stop:!works||bkPicking;
+  bkSay();
+}
+function bkSay(key,v,pct){   // the step it is on
+  if(!bk)return;
+  if(key){bk.key=key;bk.v=v;bk.pct=pct;}
+  const a=$('bkStep'), b=$('bkBar'); if(a&&b){a.textContent=t(bk.key,bk.v);b.style.width=bk.pct+'%';}
+}
+async function bkButton(){
+  if(bk){bk.stop=true;bk.ctl.abort();bkRender();return}
+  if(bkPicking||!can('backup'))return;
+  bkPicking=true; bkResult=null; bkRender();
+  let dir=null;
+  try{dir=await window.showDirectoryPicker({id:'client-backup',mode:'readwrite'});}
+  catch(e){if(e.name!=='AbortError')bkResult=bkBad(bkErr('bk_e_folder',{x:e.message}));}   // AbortError = they closed the folder window
+  bkPicking=false;
+  if(!dir){bkRender();return}
+  const R=bk={uid:state.user.id,stop:false,ctl:new AbortController(),key:'bk_s_start',v:{},pct:0,out:null};
+  window.addEventListener('beforeunload',bkLeave); bkRender();
+  let awake=null, res; try{awake=await navigator.wakeLock.request('screen');}catch(_){}
+  try{res=await bkRun(R,dir);}
+  catch(e){
+    res=bkBad(e.bk?e:bkErr('bk_e_other',{x:e.message||String(e)}));
+    if(R.out)try{await bkWrite(R.out,'summary.txt',bkSummary(false,res.lines()));}catch(_){}
+  }
+  bk=null; bkResult=res; window.removeEventListener('beforeunload',bkLeave); try{if(awake)await awake.release();}catch(_){}
+  bkRender(); $('ovBackup').classList.toggle('show',can('backup'));
+  renderHome(); if($('bkLast'))$('bkLast').textContent=bkLastText();
+}
+async function bkCheck(R,role){   // still the same person (and still an equity partner)? Anyone else would be given fewer records, without an error
+  if(R.stop)throw bkErr('bk_e_stop');
+  const {data:x}=await sb.auth.getSession(), u=x&&x.session&&x.session.user;
+  if(!u||u.id!==R.uid)throw bkErr('bk_e_who');
+  if(!role)return;
+  const r=await bkTry(R,()=>sb.from('profiles').select('role,active').eq('id',R.uid)), p=(r.data||[])[0];
+  if(r.error)throw bkErr('bk_e_net');
+  if(!p||!p.active||p.role!=='partner')throw bkErr('bk_e_role');
+}
+async function bkTry(R,ask){   // up to three tries
+  for(let i=1;;i++){
+    await bkCheck(R);
+    const r=await ask();
+    if(R.stop)throw bkErr('bk_e_stop');
+    if(!r.error||i===3)return r;
+    await new Promise(ok=>setTimeout(ok,i*700));
+  }
+}
+async function bkPool(n,list,job){   // n at a time. After a failure nothing new starts, and it waits for what is still running
+  const q=list.slice(); let bad=null;
+  await Promise.all(Array.from({length:n},async()=>{while(q.length&&!bad){try{await job(q.shift())}catch(e){bad=bad||e}}}));
+  if(bad)throw bad;
+}
+async function bkTable(R,name,key){   // every row, checked against the database's own count
+  for(let i=1;;i++){
+    const rows=[]; let total=null;
+    for(;;){
+      const from=rows.length, r=await bkTry(R,()=>{
+        let q=sb.from(name).select('*',from?{}:{count:'exact'}); key.split(',').forEach(k=>{q=q.order(k)}); return q.range(from,from+999);});
+      if(r.error)throw bkErr('bk_e_recs',{x:name});
+      if(!from)total=r.count;
+      rows.push(...r.data);
+      if(r.data.length<1000)break;
+    }
+    if(rows.length===total&&new Set(rows.map(x=>JSON.stringify(key.split(',').map(k=>x[k])))).size===total)return rows;
+    if(i===3)throw bkErr('bk_e_recs',{x:name});   // someone may have saved a change while it was being read, so it is read again
+  }
+}
+async function bkList(R,store){   // every file in a store, folder by folder
+  const out=[]; let level=[''];
+  while(level.length){
+    const next=[];
+    await bkPool(6,level,async dir=>{
+      for(let from=0;;from+=1000){
+        const r=await bkTry(R,()=>sb.storage.from(store).list(dir,{limit:1000,offset:from,sortBy:{column:'name',order:'asc'}}));
+        if(r.error)throw bkErr('bk_e_list');
+        for(const x of r.data){
+          const path=dir?dir+'/'+x.name:x.name;
+          if(x.id===null)next.push(path);
+          else if(x.name!=='.emptyFolderPlaceholder')out.push({store,path,size:x.metadata&&typeof x.metadata.size==='number'?x.metadata.size:null,at:x.updated_at||x.created_at||''});
+        }
+        if(r.data.length<1000)break;
+      }
+    });
+    level=next;
+  }
+  return out;
+}
+async function bkPlace(f){   // where it goes: always the same for the same file. Short, because Windows limits the length of a whole path
+  const sum=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(f.store+'/'+f.path+'|'+f.at));
+  const code=[...new Uint8Array(sum)].slice(0,6).map(x=>x.toString(16).padStart(2,'0')).join('');
+  const parts=f.path.split('/'), last=parts.pop().replace(/^\d{13}_/,''), dot=last.lastIndexOf('.'), tidy=(x,n)=>Array.from(x.replace(/[<>:"\/\\|?*~\x00-\x1f\x7f]/g,'_')).slice(0,n).join('');
+  let name=code+'_'+(dot>0?tidy(last.slice(0,dot),50)+tidy(last.slice(dot),10):tidy(last,50));
+  name=name.replace(/[. ]+$/,''); if(/\.(lnk|local|scf|url)$/i.test(name))name+='_';   // Chrome refuses these endings
+  return {folder:tidy(parts[0]||'other',8).replace(/[. ]/g,'_'),name};
+}
+/* ---- reading and writing in the chosen folder ---- */
+async function bkDisk(job){try{return await job()}catch(e){throw bkErr('bk_e_folder',{x:e.message||e.name},e.name)}}
+function bkSub(dir,name){return bkDisk(()=>dir.getDirectoryHandle(name,{create:true}))}
+function bkSize(dir,name){return bkDisk(async()=>{   // -1 = not there
+  try{return (await (await dir.getFileHandle(name)).getFile()).size}catch(e){if(e.name==='NotFoundError')return -1;throw e}})}
+function bkWrite(dir,name,what){return bkDisk(async()=>{
+  const h=await dir.getFileHandle(name,{create:true}), w=await h.createWritable();
+  try{await w.write(what);await w.close();}catch(e){try{await w.abort()}catch(_){} throw e}
+})}
+function bkSummary(ok,lines){const k=ok?'bk_sum_ok':'bk_sum_bad';return [I18N.en[k]+' / '+I18N.ar[k],''].concat(lines).join('\r\n')+'\r\n'}
+async function bkRun(R,dir){
+  await bkCheck(R,true);
+  // the folder it made before can be chosen directly, as well as the folder that holds it
+  const root=dir.name===BK_DIR||await bkSize(dir,BK_README)>=0?dir:await bkSub(dir,BK_DIR);
+  await bkWrite(root,BK_README,(I18N.en.bk_readme+'\n\n'+I18N.ar.bk_readme+'\n').replace(/\n/g,'\r\n'));
+  const d=new Date(), recs=await bkSub(root,'records');
+  const out=await bkSub(recs,`${d.getFullYear()}-${bk2(d.getMonth()+1)}-${bk2(d.getDate())} ${bk2(d.getHours())}.${bk2(d.getMinutes())}.${bk2(d.getSeconds())}`);
+  await bkWrite(out,'summary.txt',bkSummary(false,[])); R.out=out;   // says "not complete" until everything is saved and checked
+
+  // 1. records
+  const names=Object.keys(BK_TABLES), T={}; let rows=0;
+  for(let i=0;i<names.length;i++){
+    bkSay('bk_s_records',{n:i+1,total:names.length},i/names.length*10);
+    T[names[i]]=await bkTable(R,names[i],BK_TABLES[names[i]]); rows+=T[names[i]].length;
+  }
+  // 2. the list of files, and the record each one belongs to
+  bkSay('bk_s_list',{},10);
+  const files=[]; for(const x of BK_STORES)files.push(...await bkList(R,x));
+  for(const f of files)Object.assign(f,await bkPlace(f));
+  const C={}, use={}, link=(store,path,cid,what,name)=>{if(path)use[store+'/'+path]={cid,what,name}};
+  T.clients.forEach(c=>{C[c.id]=c;link('client-logos',c.logo_file,c.id,'Logo',c.logo_file_name)});
+  T.engagements.forEach(e=>link('engagement-letters',e.letter_file,e.client_id,[e.service_line,e.year].filter(Boolean).join(' '),e.letter_file_name));
+  T.compliance_documents.forEach(x=>link('kyc-documents',x.file_path,x.client_id,x.doc_type,x.file_name));
+  const have=new Set(files.map(f=>f.store+'/'+f.path)), gone=Object.keys(use).filter(k=>!have.has(k));
+  const info=(key,path)=>{const u=use[key]||{}, c=C[u.cid||path.split('/')[0]]||{};return [c.client_code||'',c.name||'',u.what||'',u.name||path.split('/').pop()]};
+  const HEAD=['Client no.','Client','For','Original file name'], SAVED=f=>'files/'+f.store+'/'+f.folder+'/'+f.name;
+  const listed=l=>csvText([HEAD.concat('Size (bytes)','Uploaded','Saved as','Stored in the app as')].concat(l.map(f=>info(f.store+'/'+f.path,f.path).concat(f.size,f.at,SAVED(f),f.store+'/'+f.path))));
+  await bkCheck(R);
+  await bkWrite(out,'all-records.json',JSON.stringify({made_at:d.toISOString(),tables:T},null,1));
+  for(const n of names)if(T[n].length){
+    const cols=Object.keys(T[n][0]);
+    await bkWrite(out,n+'.csv',csvText([cols].concat(T[n].map(r=>cols.map(c=>r[c]&&typeof r[c]==='object'?JSON.stringify(r[c]):r[c])))));
+  }
+  await bkWrite(out,'files.csv',listed(files));
+  if(gone.length)await bkWrite(out,'missing-files.csv',csvText([HEAD.concat('Stored in the app as')].concat(gone.map(k=>info(k,k.slice(k.indexOf('/')+1)).concat(k)))));
+
+  // 3. files: skip the ones already saved at the right size, and check each new one after saving it
+  const all=files.reduce((a,f)=>a+(f.size||0),0), bad=[]; let n=0, bytes=0, fresh=0, kept=0, row=0;
+  const step=()=>bkSay('bk_s_files',{n,total:files.length,mb:bkMB(bytes),tmb:bkMB(all)},10+(all?bytes/all:1)*90);
+  step();
+  const store={}, top=await bkSub(root,'files'); for(const x of BK_STORES)store[x]=await bkSub(top,x);
+  await bkPool(3,files,async f=>{
+    await bkCheck(R);
+    const to=await bkSub(store[f.store],f.folder), size=await bkSize(to,f.name);
+    if(size>=0&&(f.size===null?size>0:size===f.size))kept++;
+    else{
+      const r=await bkTry(R,()=>sb.storage.from(f.store).download(f.path,undefined,{cache:'no-store',signal:R.ctl.signal}));
+      if(r.error||!r.data||(f.size!==null&&r.data.size!==f.size)){bad.push(f);if(++row>=5)throw bkErr('bk_e_many');}
+      else{
+        row=0;
+        try{await bkWrite(to,f.name,r.data);if(await bkSize(to,f.name)===r.data.size)fresh++;else bad.push(f);}
+        catch(e){if(!['AbortError','TypeError'].includes(e.why))throw e;bad.push(f);}   // the browser won't save this one file; anything else is a problem with the folder
+      }
+    }
+    n++; bytes+=f.size||0; step();
+  });
+  if(bad.length){await bkWrite(out,'not-saved.csv',listed(bad));throw bkErr('bk_e_files',{n:bad.length});}
+
+  // 4. done: check who is signed in once more, then say it's complete
+  await bkCheck(R,true);
+  const where=dir.name+(root===dir?'':' / '+BK_DIR);
+  let dated=true;
+  const lines=()=>[t('bk_done'),t('bk_done_files',{total:files.length,mb:bkMB(all),fresh,kept}),t('bk_done_recs',{rows,n:names.length}),t('bk_done_dir',{f:where}),
+    gone.length?t('bk_gone',{n:gone.length}):'',dated?'':t('bk_nodate')].filter(Boolean);
+  await bkWrite(out,'summary.txt',bkSummary(true,lines().concat('',names.map(x=>x+': '+T[x].length))));
+  const at=new Date().toISOString(), r=await sb.from('app_settings').upsert([{key:'last_backup',value:at}]);
+  if(r.error)dated=false; else (data.policy=data.policy||{}).last_backup=at;
+  return {ok:true,lines};
+}
+
 /* ---- audit team: staff under each audit head, and a team per client for each audit year ----
    Equity partners can do everything here. Audit heads (active "Audit signer" people with a login) see and edit only their own staff,
    and staff only the clients allocated to them, with their own people. Managers can only look at the teams of clients they are in
    charge of. HR access moves staff between heads: either the separate HR admin role (no clients) or a tick-box on someone who
    keeps their normal role. The database enforces the same rules (audit-team.sql). Until that script has been run, this page and the Team buttons stay hidden. */
-const GRADES=['manager','assistant','supervisor','senior','semi','junior','trainee'];
+const GRADES=['director','manager','assistant','supervisor','senior_exp','senior','semi','assoc_exp','assoc','junior','trainee'];   // highest first
 let teamYear=null, teamLoadNo=0, teamShowLeft=false, teamShowMoves=false, moveTo='';
 const moveSel=new Set();   // people ticked to move to another head
 const teamF={show:'',head:'',staff:''};   // filters on the audit team page
@@ -3858,9 +4126,9 @@ function csvCell(v){
   let s=String(v); if(/^[=+\-@\t\r]/.test(s))s="'"+s;
   return /[",;\r\n]/.test(s)||/^\s|\s$/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
 }
+function csvText(rows){return '\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')}   // BOM so Excel reads Arabic names correctly
 function downloadCsv(name,rows){
-  const csv='﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');   // BOM so Excel reads Arabic names correctly
-  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const url=URL.createObjectURL(new Blob([csvText(rows)],{type:'text/csv;charset=utf-8'}));
   const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
