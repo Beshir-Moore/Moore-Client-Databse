@@ -139,13 +139,14 @@
   @media(max-width:900px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
   .overlay{position:fixed;inset:0;background:rgba(20,28,50,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
   .overlay.show{display:flex}
-  .modal{background:var(--panel);border-radius:16px;width:100%;max-width:480px;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:92vh;overflow:auto}
+  .modal{background:var(--panel);border-radius:16px;width:100%;max-width:480px;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:92vh;overflow:auto;overflow-wrap:break-word}
   .modal h3{margin:0;padding:18px 20px;border-bottom:1px solid var(--line);font-size:16px}
-  .modal .body{padding:18px 20px;display:grid;gap:12px}
+  .modal .body{padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
   .modal .field{display:flex;flex-direction:column;gap:5px}
   .modal .field label{font-size:12px;color:var(--muted);font-weight:600}
   .modal .foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
-  .modal .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .modal .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .modal .memberrow span:not(.hint){min-width:0}
   .hint{font-size:12px;color:var(--muted)}
   .ctbox{display:flex;flex-wrap:wrap;gap:6px}
   .ctbox label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:5px 11px;font-size:12.5px;cursor:pointer;font-weight:500}
