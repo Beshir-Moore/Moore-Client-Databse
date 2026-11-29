@@ -234,7 +234,12 @@
   /* RTL */
   [dir=rtl] th,[dir=rtl] td{text-align:right}
   [dir=rtl] td.num,[dir=rtl] th.num{text-align:left}
-  [dir=rtl] input,[dir=rtl] textarea{direction:ltr;text-align:left}
+  [dir=rtl] input:not([dir]),[dir=rtl] textarea:not([dir]){direction:ltr;text-align:left}
+  .trtop{display:flex;flex-direction:column;gap:5px;margin-bottom:5px}.trtop textarea{background:var(--brand-soft)}
+  .trlab{font-size:12px;color:var(--muted);font-weight:600}
+  .trbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;scroll-margin-bottom:90px}.trbar button{padding:4px 10px;font-size:12px}.qgrid .trbar{margin-top:5px}
+  .trbar .trgo{color:var(--brand-dark);border-color:var(--brand);background:var(--brand-soft)}.trbar .trwarn{background:#fdf3e0;color:#8a5a00;font-weight:700;padding:4px 8px;border-radius:8px}
+  .aro{margin-top:4px;font-size:12px;font-weight:400}.aro summary{cursor:pointer;color:var(--brand-dark);width:max-content}.aro div{text-align:right;color:var(--ink);padding:4px 0}
   [dir=rtl] .authtoggle{text-align:center}
 </style>
 </head>
@@ -842,6 +847,16 @@ const I18N={
   hm_dead:"Audit deadlines: late, or due in the next {n} days", hm_all_dead:"Show all ({n})",
   hm_mine:"Your clients", hm_all_mine:"Show all ({n})", hm_th_next:"Next audit deadline", hm_th_team:"Audit team", hm_undated:"No date set", hm_noaudit:"No open audit",
   fu_all:"All ({n})", fu_over:"Out of date ({n})", fu_soon:"Renewal coming up ({n})", fu_todo:"Not done yet ({n})", fu_show:"Show", fu_more:"Show all {n}",
+  tr_btn:"Translate to English", tr_again:"Translate again", tr_drop:"Remove Arabic", tr_stop:"Stop", tr_ar:"Arabic original",
+  tr_en:"English, shown in the app. Check the meaning, names, numbers and dates.", tr_busy:"Translating…", tr_done:"Translated. Check the English before you save.",
+  tr_check:"Translated, but some numbers, dates or audit terms may be wrong. Compare the English with the Arabic before you save.",
+  tr_tip:"Clear, formal Arabic translates best.",
+  tr_prep:"Getting the translator ready: {p}%. The first time can take a few minutes.", tr_stale:"You changed the Arabic. Click “Translate again” to update the English.",
+  tr_fail:"Couldn't translate. Your text hasn't changed. Check your internet connection and try again, or save it as it is.",
+  tr_no:"This browser can't translate Arabic. To translate it, use the latest Chrome on a computer.",
+  tr_replace:"Replace the English with a new translation? Any changes you made to the English will be lost.", tr_drop_q:"Remove the Arabic text? The English stays.",
+  tr_wait:"The translation hasn't finished. Save the text as it is, without waiting?",
+  tr_left:"Some text is still in Arabic. Save it without translating?\n\nTo translate it first, click Cancel, then “Translate to English”.",
   fu_note:"The bars count every client. In the lists below, companies in the same group share one row.",
   bd_over:"{n} past their date", bd_soon:"{n} coming up", lf_missing:"Any details", lf_m_ye:"No year-end", lf_m_industry:"No industry", lf_m_type:"No client type",
   sec_clients:"Clients", sec_audit:"Audit", sec_insights:"Insights", sec_compliance:"Compliance", sec_settings:"Settings",
@@ -1147,6 +1162,16 @@ const I18N={
   hm_dead:"مواعيد المراجعة: المتأخرة أو المستحقة خلال {n} يومًا", hm_all_dead:"عرض الكل ({n})",
   hm_mine:"عملاؤك", hm_all_mine:"عرض الكل ({n})", hm_th_next:"موعد المراجعة التالي", hm_th_team:"فريق المراجعة", hm_undated:"بدون تاريخ", hm_noaudit:"لا توجد مراجعة مفتوحة",
   fu_all:"الكل ({n})", fu_over:"انتهت صلاحيته ({n})", fu_soon:"يقترب موعد التجديد ({n})", fu_todo:"لم يُستكمل بعد ({n})", fu_show:"عرض", fu_more:"عرض الكل ({n})",
+  tr_btn:"ترجمة إلى الإنجليزية", tr_again:"إعادة الترجمة", tr_drop:"حذف النص العربي", tr_stop:"إيقاف", tr_ar:"النص العربي الأصلي",
+  tr_en:"النص الإنجليزي الذي يظهر في التطبيق. راجع المعنى والأسماء والأرقام والتواريخ.", tr_busy:"جارٍ الترجمة…", tr_done:"تمت الترجمة. راجع النص الإنجليزي قبل الحفظ.",
+  tr_check:"تمت الترجمة، لكن قد توجد أخطاء في بعض الأرقام أو التواريخ أو مصطلحات المراجعة. قارن النص الإنجليزي بالنص العربي قبل الحفظ.",
+  tr_tip:"تكون الترجمة أفضل عند الكتابة بعربية فصحى واضحة.",
+  tr_prep:"جارٍ تجهيز المترجم: {p}%. قد يستغرق ذلك بضع دقائق في المرة الأولى.", tr_stale:"لقد عدّلت النص العربي. اضغط «إعادة الترجمة» لتحديث النص الإنجليزي.",
+  tr_fail:"تعذّرت الترجمة، ولم يتغير النص. تحقق من اتصال الإنترنت وحاول مرة أخرى، أو احفظ النص كما هو.",
+  tr_no:"لا يمكن لهذا المتصفح ترجمة النص العربي. للترجمة، استخدم أحدث إصدار من Chrome على جهاز كمبيوتر.",
+  tr_replace:"هل تريد استبدال النص الإنجليزي بترجمة جديدة؟ ستفقد أي تعديلات أجريتها على النص الإنجليزي.", tr_drop_q:"هل تريد حذف النص العربي؟ سيبقى النص الإنجليزي كما هو.",
+  tr_wait:"لم تنتهِ الترجمة بعد. هل تريد حفظ النص كما هو دون انتظار؟",
+  tr_left:"لا يزال بعض النص بالعربية. هل تريد حفظه دون ترجمة؟\n\nلترجمته أولًا، اضغط «إلغاء»، ثم «ترجمة إلى الإنجليزية».",
   fu_note:"تشمل الأشرطة كل العملاء. وفي القوائم أدناه تظهر شركات المجموعة الواحدة في صف واحد.",
   bd_over:"تجاوز موعده: {n}", bd_soon:"موعده قريب: {n}", lf_missing:"كل البيانات", lf_m_ye:"بدون نهاية سنة مالية", lf_m_industry:"بدون مجال", lf_m_type:"بدون نوع عميل",
   sec_clients:"العملاء", sec_audit:"المراجعة", sec_insights:"التحليلات", sec_compliance:"الامتثال", sec_settings:"الإعدادات",
@@ -1255,6 +1280,154 @@ function fillYears(sel,selected){
 function money(n){return (state.lang==='ar'?'ج.م ':'EGP ')+(Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:0})}
 function moneyCcy(n,c){return (c||'EGP')+' '+(Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:0})}
 function rateFor(ccy){if(!ccy||ccy==='EGP')return 1;return Number(data.rates[ccy])||1}
+/* ============ ARABIC TO ENGLISH ============
+   People can type in Arabic and have their own browser translate it (the Translator API in Chrome and Edge on computers),
+   so the text isn't sent to a translation service. Browsers without it keep the boxes but have no Translate button.
+   The Arabic is saved in the same text as its English, as "⟦Arabic original: …⟧". That way the same access rules, locks,
+   merges and history cover both. Show this text with biText() or enText(), never raw. Fill a box with trSet(), read it with trVal(). */
+const AR_LETTER=/\p{Script=Arabic}/u, AR_ANY=/[\p{Script=Arabic}\u0660-\u0669\u06F0-\u06F9]/u, AR_BLOCK=/\n?⟦Arabic original: ([^⟦⟧]*)⟧/g;
+function enText(v){return String(v==null?'':v).replace(AR_BLOCK,'').trim()}
+function arText(v){return [...String(v==null?'':v).matchAll(AR_BLOCK)].map(m=>m[1].trim()).filter(Boolean).join('\n')}
+function joinAr(en,ar){[en,ar]=[en,ar].map(x=>x.replace(/[⟦⟧]/g,'').trim());return en&&ar?`${en}\n⟦Arabic original: ${ar}⟧`:en||ar}
+function arHtml(v){const ar=arText(v);return ar?`<details class="aro"><summary>${esc(t('tr_ar'))}</summary><div dir="rtl" lang="ar">${esc(ar).replace(/\n/g,'<br>')}</div></details>`:''}
+function biText(v,br){const en=esc(enText(v));return (br?en.replace(/\n/g,'<br>'):en)+arHtml(v)}
+let trOk=false, trMaker=null;
+async function trCheck(){
+  try{trOk='Translator' in self&&(await Translator.availability({sourceLanguage:'ar',targetLanguage:'en'}))!=='unavailable'}catch(e){trOk=false}
+  document.querySelectorAll('.trl').forEach(trShow);
+}
+const TR_WAIT={check:2000,start:10000,total:300000};   // milliseconds
+async function trReady(){   // after a failed start: wait while the browser finishes installing the language pack
+  const end=Date.now()+TR_WAIT.total; let idle=Date.now()+TR_WAIT.start;
+  for(;;){
+    const a=await Translator.availability({sourceLanguage:'ar',targetLanguage:'en'});
+    if(a==='available')return true;
+    if(a==='downloading')idle=Date.now()+TR_WAIT.start;
+    if(a==='unavailable'||Date.now()>Math.min(idle,end))return false;
+    await new Promise(r=>setTimeout(r,TR_WAIT.check));
+  }
+}
+function trGet(){   // call this straight after a click: the first use on a computer downloads the language pack
+  if(!trMaker){
+    const make=async()=>Translator.create({sourceLanguage:'ar',targetLanguage:'en',monitor(m){m.addEventListener('downloadprogress',e=>
+      document.querySelectorAll('.trl').forEach(el=>{if(el.tr.busy===1){el.tr.note=t('tr_prep',{p:Math.round(e.loaded*100)});trShow(el)}}))}});
+    trMaker=(async()=>{   // Chrome can report an error on first use although the pack installs, so try up to 3 times
+      for(let n=1;;n++){try{return await make()}catch(e){if(n===3||(e&&e.name==='NotAllowedError')||!await trReady())throw e}}
+    })();
+    trMaker.catch(()=>{});
+  }
+  return trMaker;
+}
+const trDigits=s=>s.replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0).replace(/\u066B/g,'.').replace(/\u066C/g,',');
+// Chrome's translator swaps the day and month in dates like 5/3/2025, so they are sent with the month as a word.
+// The day comes first, as in Egypt (or year/month/day). Impossible dates are left alone. The saved Arabic never changes.
+const AR_MONTHS='يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split(' ');
+const EN_MONTHS='January February March April May June July August September October November December'.split(' ');
+function trDates(s,months){
+  const word=(m,y,mo,d)=>{
+    [y,mo,d]=[+y,+mo,+d]; const x=new Date(Date.UTC(y,mo-1,d)); if(x.getUTCMonth()!==mo-1||x.getUTCDate()!==d)return m;
+    months.push(EN_MONTHS[mo-1]); return `${d} ${AR_MONTHS[mo-1]} ${y}`;
+  };
+  return s.replace(/(?<![\d\/.\-])(\d{1,2})([\/.\-])(\d{1,2})\2((?:19|20)\d\d)(?!\d|[\/.\-]\d)/g,(m,d,_,mo,y)=>word(m,y,mo,d))
+    .replace(/(?<![\d\/.\-])((?:19|20)\d\d)([\/.\-])(\d{1,2})\2(\d{1,2})(?!\d|[\/.\-]\d)/g,(m,y,_,mo,d)=>word(m,y,mo,d))
+    .replace(/(?<![\d\/.\-])(\d{1,2})\/(\d{1,2})\/(\d\d)(?!\d|[\/.\-]\d)/g,(m,d,mo,y)=>word(m,'20'+y,mo,d));
+}
+// Audit terms Chrome's translator gets wrong or drops: [Arabic, what is sent instead]. ~ = with ال, _ = with or without ال.
+// The order matters. Test any new row on the real translator first: some replacements come out garbled.
+const TR_TERMS=[
+  ['توقيع خطاب ~[اإ]رتباط','توقيع على the engagement letter'],['خطابات _[اإ]رتباط','engagement letters'],
+  ['خطاب ~[اإ]رتباط','the engagement letter'],['خطاب [اإ]رتباط','engagement letter'],
+  ['~ر[أا][يى] غير _متحفظ','the unqualified opinion'],['ر[أا][يى]ا? غير متحفظا?','an unqualified opinion'],
+  ['~ر[أا][يى] ~متحفظ','the qualified opinion'],['ر[أا][يى]ا? متحفظا?','a qualified opinion'],
+  ['~ر[أا][يى] ~(?:عكس[يى]|معاكس)','the adverse opinion'],['ر[أا][يى]ا? (?:عكس[يى]|معاكس)ا?','an adverse opinion'],
+  ['_امتناع عن [إا]بداء _ر[أا][يى]','عدم إبداء رأي'],
+  ['مراجع[ةه] _قوائم _مالي[ةه]','the audit of the financial statements'],['_فحص _محدود','limited review'],
+  ['ميزان _مراجع[ةه]','the trial balance'],['_قيود _تسوي(?:[ةه]|ات)','adjusting entries'],
+  ['_مستفيد(?:ين|ون) _(?:حقيق|نهائ)ي(?:ين|ون)','beneficial owners'],
+  ['~مستفيد ~(?:حقيق|نهائ)[يى]','the beneficial owner'],['مستفيد (?:حقيق|نهائ)[يى]','beneficial owner'],
+  ['_مفوض(?:ين|ون) بالتوقيع','authorised signatories'],['~مفوض بالتوقيع','the authorised signatory'],['مفوض بالتوقيع','authorised signatory'],
+  ['_[أا]همي[ةه] _نسبي[ةه]','materiality'],['[أا]دل[ةه] _مراجع[ةه]','audit evidence'],
+  ['_تحريفات _جوهري[ةه]','material misstatements'],['_تحريف _جوهر[يى]','material misstatement'],
+  ['~[أا]رباح ~مرحل[ةه]','الأرباح المحتجزة'],['[أا]رباح مرحل[ةه]','أرباح محتجزة'],
+  ['~خسائر ~مرحل[ةه]','الخسائر المتراكمة'],['خسائر مرحل[ةه]','خسائر متراكمة'],
+  ['~مصادقات','التأكيدات'],['مصادقات','تأكيدات'],['مصادق[ةه] البنك','تأكيد البنك'],
+  ['~مساهم(?:ين|ون)','حملة الأسهم'],['مساهم(?:ين|ون)','حملة أسهم']
+].map(([ar,to])=>[new RegExp('(?<![\\p{L}\\p{M}])([وف]?[بلك]?)(?:'+ar.replace(/[~_]/g,c=>'(?:ال|(?<=ل)ل)'+(c==='_'?'?':'')).replace(/ /g,'\\s+')+')(?![\\p{L}\\p{M}])','gu'),to]);
+function trTerms(s,terms){   // terms = the English put into the Arabic (without a, an or the), to look for in the answer
+  s=s.replace(/[\u064B-\u0652\u0640]/g,'');
+  for(const [re,to] of TR_TERMS)s=s.replace(re,(m,pre)=>{
+    const en=to.match(/[a-z][a-z ]*/); if(en)terms.push(en[0].replace(/^(?:the|an?) /,''));
+    return /^[a-z]/.test(to)?(pre?pre+' ':'')+to:(pre+to).replace(/^([وف]?ل)ال/,'$1ل');
+  });
+  return s;
+}
+const trWord=w=>new RegExp('(?:\\b(?:the|an?) )?\\b'+w+'s?\\b','gi');
+const trNums=s=>(s.match(/\d+(?:[.,:\/\-]\d+)*/g)||[]).map(n=>n.replace(/,(?=\d{3}(?!\d))/g,'')).sort().join(' ');
+async function trLines(text,tr,info={}){   // line by line, so line breaks and lines already in English stay as they are
+  const out=[], say=async s=>{const r=String(await tr.translate(s)||'').trim(); if(!r)throw new Error('empty translation'); return r};
+  for(const line of text.split('\n')){
+    const x=trDigits(line); if(!AR_LETTER.test(x)){out.push(x);continue}
+    const months=[], terms=[], dated=trDates(x.trim(),months); let r=await say(trTerms(dated,terms));
+    if(terms.some(w=>(r.match(trWord(w))||[]).length<terms.filter(y=>y===w).length)){r=await say(dated);info.check=true}   // a term was lost or garbled: use the plain translation and warn
+    else for(const w of new Set(terms)){const was=r;r=r.replace(trWord(w),(m,at)=>{m=m.toLowerCase();return /(?:^|[.!?]\s+)$/.test(was.slice(0,at))?m[0].toUpperCase()+m.slice(1):m})}
+    if(months.some(w=>!r.includes(w))||trNums(r)!==trNums(dated))info.check=true;
+    out.push(r);
+  }
+  return out.join('\n');
+}
+function trBuild(el){
+  const mk=h=>{const d=document.createElement('div');d.innerHTML=h;return d.firstChild}, lab=k=>`<div class="trlab" data-i18n="${k}">${esc(t(k))}</div>`,
+        btn=k=>`<button type="button" data-i18n="${k}">${esc(t(k))}</button>`,
+        top=mk(`<div class="trtop hidden">${lab('tr_ar')}<textarea rows="2" dir="rtl" lang="ar"></textarea><div class="trbar">${btn('tr_again')}${btn('tr_drop')}</div>${lab('tr_en')}</div>`),
+        bar=mk(`<div class="trbar hidden">${btn('tr_btn')}${btn('tr_stop')}<span class="hint" role="status"></span></div>`);
+  el.before(top); el.after(bar); el.dir='auto'; el.classList.add('trl');
+  const [again,drop]=top.querySelectorAll('button'), [go,stop]=bar.querySelectorAll('button');
+  const x=el.tr={top,bar,again,drop,go,stop,ar:top.querySelector('textarea'),msg:bar.querySelector('span')};
+  go.className='trgo'; go.onclick=()=>trRun(el,false); again.onclick=()=>trRun(el,true);
+  stop.onclick=()=>{x.tok={};x.busy=0;x.note='';trShow(el)};
+  drop.onclick=()=>{if(!confirm(t('tr_drop_q')))return;x.ar.value=x.done='';x.open=false;x.note='';trShow(el)};
+  el.addEventListener('input',()=>{x.note='';trShow(el)});
+  x.ar.addEventListener('input',()=>{x.note=trOk&&x.ar.value.trim()&&x.ar.value.trim()!==x.done?t('tr_stale'):'';trShow(el)});
+}
+function trShow(el){
+  const x=el.tr, note=x.note||(!AR_LETTER.test(el.value)?'':t(trOk?'tr_tip':'tr_no'));
+  x.top.classList.toggle('hidden',!x.open); x.ar.setAttribute('aria-label',t('tr_ar'));
+  x.go.classList.toggle('hidden',!trOk||!!x.busy||!AR_ANY.test(el.value)); x.again.classList.toggle('hidden',!trOk||!AR_ANY.test(x.ar.value));
+  x.stop.classList.toggle('hidden',!x.busy); x.again.disabled=x.drop.disabled=el.readOnly=x.ar.readOnly=!!x.busy;
+  if(x.msg.textContent!==note)x.msg.textContent=note; x.msg.classList.toggle("trwarn",!!note&&note===t("tr_check"));
+  x.bar.classList.toggle('hidden',!note&&x.go.classList.contains('hidden')&&!x.busy);
+}
+function trSet(el,v){   // fill a box. A new x.tok drops any translation still running for what was in it before
+  if(!el.tr)trBuild(el);
+  const x=el.tr; Object.assign(x,{tok:{},busy:0,note:'',mt:null});
+  el.value=enText(v); x.ar.value=x.done=arText(v); x.open=!!x.done; trShow(el);
+}
+function trVal(el){return el.tr?joinAr(el.value,el.tr.open?el.tr.ar.value:''):el.value.trim()}
+async function trRun(el,again){
+  const x=el.tr, src=(again?x.ar:el).value.trim(); if(x.busy||!trOk||!AR_ANY.test(src))return;
+  const get=trGet();
+  if(again&&el.value.trim()&&el.value!==x.mt&&!confirm(t('tr_replace')))return;
+  const tok=x.tok, info={}; let out=null;
+  x.busy=1; x.note=t('tr_prep',{p:0}); trShow(el);
+  try{const tr=await get; if(x.tok===tok){x.busy=2;x.note=t('tr_busy');trShow(el);out=await trLines(src,tr,info)}}catch(e){trMaker=null;console.warn('Translation failed:',e&&e.name)}
+  if(x.tok!==tok)return;
+  x.busy=0;
+  if(out==null)x.note=t('tr_fail');
+  else{
+    x.mt=out;
+    if(!again){   // keep the Arabic lines; if some lines were already English, add to any Arabic kept earlier
+      const rows=src.split('\n').filter(r=>r.trim()), ar=rows.filter(r=>AR_ANY.test(r)), mixed=ar.length<rows.length;
+      x.ar.value=(mixed&&x.open&&x.ar.value.trim()?x.ar.value.trim()+'\n':'')+ar.join('\n'); if(mixed)x.mt=null;
+    }
+    el.value=out; x.done=x.ar.value.trim(); x.open=true; x.note=t(info.check?'tr_check':'tr_done');
+  }
+  trShow(el); if(out!=null)x.bar.scrollIntoView({block:"nearest"});   // show the English that needs checking
+}
+function trHold(root,draft){   // checked before saving: true = don't save yet
+  const boxes=[...$(root).querySelectorAll('.trl')].filter(el=>el.offsetParent), n=(s,re)=>(s.match(re)||[]).length;
+  if(boxes.some(el=>el.tr.busy))return !confirm(t('tr_wait'));
+  return !draft&&trOk&&boxes.some(el=>el.value.split('\n').some(l=>n(l,/\p{Script=Arabic}/gu)>n(l,/\p{Script=Latin}/gu)))&&!confirm(t('tr_left'));
+}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const $=id=>document.getElementById(id);
 function show(id){['authView','pendingView','loadingView','appView'].forEach(v=>$(v).classList.toggle('hidden',v!==id))}
@@ -1271,7 +1444,7 @@ function applyLang(){
   document.querySelectorAll('[data-i18n-title]').forEach(el=>{el.setAttribute('title',t(el.getAttribute('data-i18n-title')));});
   document.querySelectorAll('.langbtn,.langlink').forEach(b=>b.textContent=ar?'English':'العربية');
   updateAuthTexts();
-  if(!$('appView').classList.contains('hidden')){ setupChrome(); renderAll(); rerenderDetail(); }
+  if(!$('appView').classList.contains('hidden')){ stashAnswers(); setupChrome(); renderAll(); rerenderDetail(); }
 }
 
 /* ============ AUTH ============ */
@@ -2045,7 +2218,7 @@ function formerPanel(){
   const edit=can('editClients');
   return `<div style="border-top:1px solid var(--line);margin-top:14px;padding:12px 16px 4px"><span class="linkname" onclick="showFormer=!showFormer;renderList()">${showFormer?'▾':'▸'} ${t('former_title')}</span> <span class="hint">(${all.length}) — ${t('former_hint')}</span></div>
     ${showFormer?(list.length?`<div style="overflow-x:auto"><table><thead><tr><th>${t('th_code')}</th><th>${t('th_client')}</th><th>${t('dist_partner')}</th><th>${t('th_former_since')}</th><th></th></tr></thead><tbody>${list.map(c=>`<tr style="opacity:.8">
-      <td class="code">${c.client_code}</td><td><span class="linkname" onclick="openClient('${c.id}')">${esc(c.name)}</span> <span class="badge">${t('former_badge')}</span>${c.audit_excluded_note?`<div class="sub2">${esc(c.audit_excluded_note)}</div>`:''}</td>
+      <td class="code">${c.client_code}</td><td><span class="linkname" onclick="openClient('${c.id}')">${esc(c.name)}</span> <span class="badge">${t('former_badge')}</span>${c.audit_excluded_note?`<div class="sub2">${biText(c.audit_excluded_note)}</div>`:''}</td>
       <td>${esc(personName(c.partner_person)||'—')}</td>
       <td class="hint">${c.former_at?fmtDate(String(c.former_at).slice(0,10)):''}${c.former_by?`<div>${esc(c.former_by)}</div>`:''}</td>
       <td class="rowact">${edit?`<button onclick="setFormer('${c.id}',false)">${t('reactivate')}</button>`:''}${canRemove()?` <button class="del" onclick="openDelClient('${c.id}')">${t('dc_btn')}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${t('no_clients')}</div>`):''}`;
@@ -2090,7 +2263,7 @@ function openDelClient(id){
   $('dcInfo').innerHTML=`<div><b><span class="code">#${c.client_code}</span> ${esc(c.name)}</b>${c.former?` <span class="badge">${t('former_badge')}</span>`:''}</div>
     <div class="hint">${esc([personName(c.partner_person),c.contract_currency||'EGP',dcSummary(c)].filter(Boolean).join(' · '))}</div>`;
   document.querySelector('input[name=dcMode][value=merge]').checked=true;
-  $('dcSearch').value=''; $('dcConfirm').value=''; $('dcKeep').innerHTML=''; $('dcReason').value='';
+  $('dcSearch').value=''; $('dcConfirm').value=''; $('dcKeep').innerHTML=''; trSet($('dcReason'),'');
   $('dcCodeLbl').textContent=t('dc_type_code',{code:c.client_code});
   $('dcReasonBox').classList.toggle('hidden',direct);
   const note=pend?t('rq_already',{e:pend.requested_by_email||'',d:fmtDate(String(pend.requested_at).slice(0,10))}):direct?'':t('dc_req_intro');
@@ -2139,9 +2312,10 @@ async function doDelClient(){
   const c=clientById(dcId); if(!c||!canRemove())return;
   const btn=$('btnDelClient');
   if(!can('deleteClients')){   // office admin: send the request to the equity partners
-    const act=dcMode(), k=act==='merge'&&$('dcKeep').value?clientById($('dcKeep').value):null, reason=$('dcReason').value.trim();
+    const act=dcMode(), k=act==='merge'&&$('dcKeep').value?clientById($('dcKeep').value):null, reason=trVal($('dcReason'));
     if(act==='merge'&&!k){alert(t('dc_pick_keep'));return}
     if(!reason){alert(t('rq_reason_needed'));$('dcReason').focus();return}
+    if(trHold('ovDelClient'))return;
     btn.disabled=true; const {error}=await sb.rpc('request_client_removal',{target:c.id,act,keep:k?k.id:null,note:reason}); btn.disabled=false;
     if(error){alert(t('a_could_not_save')+error.message);return}
     closeModal('ovDelClient'); closeModal('ovClient'); await refresh();
@@ -2205,7 +2379,7 @@ function renderReqBadge(){
 function reqClientBanner(c){
   const r=pendingReqFor(c.id); if(!r)return '';
   return `<div class="panel" style="margin-bottom:12px;padding:10px 16px;border-inline-start:4px solid #d33;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-    <span>🗑 <b>${esc(t('rq_client_banner',{what:reqWhat(r)}))}</b><div class="hint">${esc(t('rq_reason'))}: ${esc(r.reason||'—')} · ${esc(reqWho(r))}</div></span>
+    <span>🗑 <b>${esc(t('rq_client_banner',{what:reqWhat(r)}))}</b><div class="hint">${esc(t('rq_reason'))}: ${esc(enText(r.reason)||'—')} · ${esc(reqWho(r))}${arHtml(r.reason)}</div></span>
     <span style="display:flex;gap:6px">${reqButtons(r)}</span></div>`;
 }
 function openRequests(){renderRequests();$('ovRequests').classList.add('show');}
@@ -2217,11 +2391,11 @@ function renderRequests(){
       <div><b>${c?`<span class="linkname" onclick="closeModal('ovRequests');openClient('${c.id}')"><span class="code">#${r.client_code}</span> ${esc(c.name)}</span>`:`<span class="code">#${r.client_code}</span> ${esc(r.client_name||'')}`}</b>
         — <span style="${r.action==='delete'?'color:#b23b3b;font-weight:600':''}">${esc(reqWhat(r))}</span></div>
       <div class="hint">${c?esc(dcSummary(c)):t('rq_gone')}</div>
-      <div style="margin-top:4px">${esc(t('rq_reason'))}: ${esc(r.reason||'—')}</div>
+      <div style="margin-top:4px">${esc(t('rq_reason'))}: ${r.reason?biText(r.reason):'—'}</div>
       <div class="hint">${esc(reqWho(r))}</div></div>
       <div style="display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap">${reqButtons(r)}</div></div>`;};
   const row=r=>`<tr><td class="hint">${fmtDate(String(r.decided_at||r.requested_at).slice(0,10))}</td>
-    <td><span class="code">#${r.client_code}</span> ${esc(r.client_name||'')}</td><td>${esc(reqWhat(r))}<div class="hint">${esc(r.reason||'')}</div></td>
+    <td><span class="code">#${r.client_code}</span> ${esc(r.client_name||'')}</td><td>${esc(reqWhat(r))}<div class="hint">${biText(r.reason)}</div></td>
     <td><span class="badge ${st[r.status][0]}">${t(st[r.status][1])}</span>${r.decision_note?`<div class="hint">${esc(r.decision_note)}</div>`:''}</td>
     <td class="hint">${esc(r.requested_by_email||'')}${r.decided_by_email?`<div>${esc(t('rq_decided',{e:r.decided_by_email}))}</div>`:''}</td></tr>`;
   $('rqTitle').textContent=t('rq_title');
@@ -2265,7 +2439,7 @@ async function emailApprovers(r){
   const {data:em}=await sb.rpc('approver_emails');
   const to=(em||[]).map(x=>typeof x==='string'?x:Object.values(x||{})[0]).filter(Boolean);
   const cl=`#${r.client_code} ${r.client_name||''}`;
-  const body=t('rq_mail_body',{c:cl,what:reqWhat(r),reason:r.reason||'—',url:location.origin+location.pathname,me:(state.user&&state.user.email)||''});
+  const body=t('rq_mail_body',{c:cl,what:reqWhat(r),reason:enText(r.reason)||'—',url:location.origin+location.pathname,me:(state.user&&state.user.email)||''});
   const a=document.createElement('a');
   a.href=`mailto:${to.join(',')}?subject=${encodeURIComponent(t('rq_mail_subj',{c:cl}))}&body=${encodeURIComponent(body)}`;
   document.body.appendChild(a); a.click(); a.remove();
@@ -2307,7 +2481,7 @@ function renderClient(){
    <div class="panel" style="margin-bottom:16px"><div style="padding:18px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
      <div style="display:flex;gap:14px;align-items:flex-start">${c.logo_file?`<img id="clientLogoImg" class="clogo" alt="${esc(c.name)}">`:''}<div><h2 style="margin:0;font-size:20px"><span class="code">#${c.client_code}</span> ${esc(c.name)}${groupOf(c)?`<span style="font-size:13px"> ${groupChip(groupOf(c))} <span class="hint">${esc(groupOf(c).name)}</span></span>`:''}</h2>
        <div class="sub2">${[c.industry,ctStr(c.client_types),c.legal_structure,contract].filter(Boolean).map(esc).join(' · ')}</div>
-       ${c.notes?`<div class="sub2" style="margin-top:6px">${esc(c.notes)}</div>`:''}
+       ${c.notes?`<div class="sub2" style="margin-top:6px">${biText(c.notes)}</div>`:''}
        ${c.logo_file?`<div class="sub2" style="margin-top:6px"><a href="#" onclick="downloadLogo('${c.id}');return false">${t('download_logo')}</a></div>`:''}</div></div>
      <div style="display:flex;gap:8px;align-items:flex-start">${canRemove()?`<button class="del" onclick="openDelClient('${c.id}')">${t('dc_btn')}</button>`:''}${can('editClients')?`<button onclick="openClientModal('${c.id}')">${t('edit_client')}</button>`:''}
        <button class="primary" onclick="openEngModal('${c.id}',null)">${t('add_eng')}</button></div>
@@ -2366,7 +2540,7 @@ function engRows(list,ccy,rate,fin){
       <td>${dueCell(e)}</td>
       ${fin?`<td class="num money">${money((+e.revenue||0)*rate)}${fx?`<div class="sub2">${moneyCcy(e.revenue,ccy)}</div>`:''}</td>`:''}
       <td>${statusChip(e.status)}</td>
-      <td>${esc(e.description||'')}</td>
+      <td>${biText(e.description)}</td>
       <td class="rowact"><button onclick="openEngModal('${e.client_id}','${e.id}')">${t('edit')}</button>
       <button onclick="toggleStatus('${e.id}')">${(e.status||'Open')==='Open'?t('close_btn'):t('reopen')}</button>
       <button class="del" onclick="delEngagement('${e.id}')">${t('del')}</button></td></tr>`).join('')}</tbody></table>`;
@@ -2505,7 +2679,7 @@ function openClientModal(id){
   const manual=can('manualCompliance'); // compliance staff complete KYC/A&C only through an approved questionnaire
   ['cKyc','cKycDate','cAc','cAcDate'].forEach(id=>$(id).disabled=!manual);
   $('cKycRow').title=$('cAcRow').title=manual?'':t('via_questionnaire');
-  $('cNotes').value=c?c.notes||'':''; $('ovClient').dataset.id=id||'';
+  trSet($('cNotes'),c?c.notes:''); $('ovClient').dataset.id=id||'';
   $('cLogo').value=''; // clear any previous selection
   const lcur=$('cLogoCurrent');
   if(c&&c.logo_file){lcur.innerHTML=`<img id="cLogoPreview" class="clogo" alt="" style="width:48px;height:48px;vertical-align:middle"> ${esc(c.logo_file_name||'')} · <a href="#" style="color:#c0392b" onclick="removeLogo('${c.id}','${esc(c.logo_file)}');return false">${t('remove_file')}</a>`;fillLogo($('cLogoPreview'),c.logo_file);}
@@ -2515,6 +2689,7 @@ function openClientModal(id){
   $('ovClient').classList.add('show');
 }
 async function saveClient(){
+  if(trHold('ovClient'))return;
   const id=$('ovClient').dataset.id;
   const ctypes=[...document.querySelectorAll('#cTypeBox input:checked')].map(cb=>cb.value);
   const payload={name:$('cName').value.trim(),industry:$('cIndustry').value.trim()||null,
@@ -2526,7 +2701,7 @@ async function saveClient(){
     ac_completed:$('cAc').value==='yes', ac_date:$('cAcDate').value||null,
     group_id:$('cGroup').value||null,
     ...(can('assignClients')?{partner_person:$('cPartnerP').value||null,incharge_person:$('cInchargeP').value||null}:{}),
-    notes:$('cNotes').value.trim()||null};
+    notes:trVal($('cNotes'))||null};
   if(!payload.name){alert(t('a_client_required'));return}
   const logo=$('cLogo').files&&$('cLogo').files[0];
   if(logo){
@@ -2599,7 +2774,7 @@ function openEngModal(clientId,engId){
   $('ePartner').disabled=$('eManager').disabled=!canAssign;
   $('ePartner').title=$('eManager').title=canAssign?'':t('assign_only_admin');
   $('eLetter').value=(e&&e.letter_signed)?'yes':'no'; $('eLetterDate').value=e?e.letter_signed_date||'':'';
-  $('eDesc').value=e?e.description||'':'';
+  trSet($('eDesc'),e?e.description:'');
   $('eFile').value=''; // clear any previous selection
   const cur=$('eFileCurrent');
   if(e&&e.letter_file){cur.innerHTML=`📎 <a href="#" onclick="openLetter('${esc(e.letter_file)}');return false">${esc(e.letter_file_name||t('view_file'))}</a> · <a href="#" style="color:#c0392b" onclick="removeLetter('${e.id}','${esc(e.letter_file)}');return false">${t('remove_file')}</a>`;}
@@ -2615,13 +2790,14 @@ function updateEngFx(){
   $('eEgpHint').textContent=ccy==='EGP'?'':t('approx_egp',{v:money(v*rate),ccy,rate:Math.round(rate*100)/100});
 }
 async function saveEngagement(){
+  if(trHold('ovEng'))return;
   const id=$('ovEng').dataset.id, clientId=$('eClientId').value;
   const payload={client_id:clientId,service_line:$('eService').value.trim(),year:parseInt($('eYear').value)||null,
     status:$('eStatus').value,billing_frequency:$('eFreq').value||null,
     ...(can('assignClients')?{engagement_partner:$('ePartner').value||null,engagement_manager:$('eManager').value||null}:{}),
     due_date:isDeadlineService($('eService').value)?($('eDue').value||null):null, // deadlines only for audit-type work
     letter_signed:$('eLetter').value==='yes',letter_signed_date:$('eLetterDate').value||null,
-    description:$('eDesc').value.trim()||null};
+    description:trVal($('eDesc'))||null};
   if(can('seeFinancials')) payload.revenue=parseFloat($('eRevenue').value)||0;
   if(!payload.service_line||!payload.year){alert(t('a_eng_required'));return}
   const file=$('eFile').files&&$('eFile').files[0];
@@ -2686,6 +2862,7 @@ async function saveRates(){
 /* ---- compliance portal: questionnaires ---- */
 // Form definitions drive the questionnaire. PLACEHOLDERS until Moore Egypt's own KYC and A&C forms are loaded.
 // Field types: text, textarea, date, number, select, yesno (details:true adds an explanation box), table (repeating rows).
+// Translate button: every textarea except names:true (people and company names), plus text with tr:true.
 // "client" maps an answer onto the client record when the questionnaire is approved.
 const YN_DETAILS={type:'yesno',details:true};
 const FORM_DEFS={
@@ -2695,7 +2872,7 @@ const FORM_DEFS={
       {key:'trade_name',label:'Trade / brand name',type:'text'},
       {key:'legal_form',label:'Legal form',type:'select',options:['SAE','LLC','Partnership','Branch','Rep Office'],client:'legal_structure'},
       {key:'industry',label:'Industry / sector',type:'select',options:INDUSTRIES,client:'industry'},
-      {key:'jurisdiction',label:'Jurisdiction of incorporation',type:'text',required:true},
+      {key:'jurisdiction',label:'Jurisdiction of incorporation',type:'text',tr:true,required:true},
       {key:'incorporation_date',label:'Date of incorporation',type:'date'},
       {key:'registration_no',label:'Commercial registration number',type:'text',required:true},
       {key:'tax_id',label:'Tax ID number',type:'text',required:true},
@@ -2703,21 +2880,21 @@ const FORM_DEFS={
       {key:'business_address',label:'Business address (if different)',type:'textarea'}]},
     {title:'Contact person',fields:[
       {key:'contact_name',label:'Full name',type:'text',required:true},
-      {key:'contact_capacity',label:'Capacity / position',type:'text'},
+      {key:'contact_capacity',label:'Capacity / position',type:'text',tr:true},
       {key:'contact_email',label:'Email address',type:'text'},
       {key:'contact_phone',label:'Contact number',type:'text'}]},
     {title:'Financial profile',fields:[
       {key:'activities',label:'Detailed description of activities',type:'textarea',required:true},
-      {key:'countries',label:'Countries of business activity',type:'text'},
-      {key:'affiliates',label:'Affiliated entities (direct or indirect control)',type:'textarea'},
+      {key:'countries',label:'Countries of business activity',type:'text',tr:true},
+      {key:'affiliates',label:'Affiliated entities (direct or indirect control)',type:'textarea',names:true},
       {key:'source_of_capital',label:'Source(s) of capital invested',type:'textarea',required:true},
-      {key:'bank_country',label:'Country of bank account the client will pay from',type:'text'},
+      {key:'bank_country',label:'Country of bank account the client will pay from',type:'text',tr:true},
       {key:'turnover',label:'Latest (or expected) annual turnover',type:'text'}]},
     {title:'Directors & signatories',fields:[
       {key:'directors',label:'Board of directors',type:'table',required:true,columns:[
         {key:'name',label:'Full name'},{key:'id_no',label:'Passport / ID no.'},{key:'nationality',label:'Nationality'},
         {key:'capacity',label:'Capacity',type:'select',options:['Executive','Non-executive','Secretary']}]},
-      {key:'signatories',label:'Authorised signatories',type:'textarea'}]},
+      {key:'signatories',label:'Authorised signatories',type:'textarea',names:true}]},
     {title:'Shareholders & beneficial owners',fields:[
       {key:'shareholders',label:'Shareholders',type:'table',required:true,columns:[
         {key:'name',label:'Name'},{key:'type',label:'Type',type:'select',options:['Individual','Legal entity']},
@@ -2841,15 +3018,15 @@ async function startReview(clientId,kind,groupId){
 function openReview(id){viewReviewId=id;viewClientId=null;viewGroupId=null;reviewWorking=null;
   document.querySelectorAll('.overlay.show').forEach(o=>o.classList.remove('show'));
   $('mainView').classList.add('hidden');$('clientView').classList.remove('hidden');renderReview();window.scrollTo(0,0);}
-function fmtAnswer(f,v){if(v==null||v==='')return '—';if(f.type==='date')return fmtDate(v);if(f.type==='yesno')return v==='Yes'?t('yes'):v==='No'?t('no'):esc(v);return esc(v).replace(/\n/g,'<br>');}
+function fmtAnswer(f,v){if(v==null||v==='')return '—';if(f.type==='date')return fmtDate(v);if(f.type==='yesno')return v==='Yes'?t('yes'):v==='No'?t('no'):esc(v);return biText(v,true);}
 function qInput(key,f,v,ed){
   v=v==null?'':v;
   if(!ed)return `<div class="qval">${fmtAnswer(f,v)}</div>`;
-  if(f.type==='textarea')return `<textarea data-q="${key}" rows="3">${esc(v)}</textarea>`;
+  if(f.type==='textarea')return `<textarea data-q="${key}" rows="3"${f.names?'':' data-tr'}>${esc(v)}</textarea>`;
   if(f.type==='date'||f.type==='number')return `<input type="${f.type}" data-q="${key}" value="${esc(v)}">`;
   if(f.type==='select')return `<select data-q="${key}"><option value="">${t('opt_select')}</option>${f.options.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
   if(f.type==='yesno')return `<span class="yn"><label><input type="radio" name="yn_${key}" data-q="${key}" value="Yes"${v==='Yes'?' checked':''}> ${t('yes')}</label> <label><input type="radio" name="yn_${key}" data-q="${key}" value="No"${v==='No'?' checked':''}> ${t('no')}</label></span>`;
-  return `<input data-q="${key}" value="${esc(v)}">`;
+  return f.tr?`<textarea data-q="${key}" rows="1" data-tr>${esc(v)}</textarea>`:`<input data-q="${key}" value="${esc(v)}">`;
 }
 function qTable(f,rows,ed){
   rows=Array.isArray(rows)?rows:[]; if(ed&&!rows.length)rows=[{}];
@@ -2863,7 +3040,7 @@ function qTable(f,rows,ed){
 function collectAnswers(keepEmptyRows){
   const a={}, root=$('reviewForm'); if(!root)return a;
   root.querySelectorAll('[data-q]').forEach(el=>{const k=el.dataset.q;
-    if(el.type==='radio'){if(!(k in a))a[k]='';if(el.checked)a[k]=el.value;} else a[k]=el.value;});
+    if(el.type==='radio'){if(!(k in a))a[k]='';if(el.checked)a[k]=el.value;} else a[k]=el.tr?trVal(el):el.value;});
   root.querySelectorAll('[data-qt]').forEach(tb=>{
     const rows=[...tb.querySelectorAll('tbody tr')].map(tr=>{const r={};tr.querySelectorAll('[data-qc]').forEach(el=>r[el.dataset.qc]=el.value);return r;});
     a[tb.dataset.qt]=keepEmptyRows?rows:rows.filter(r=>Object.values(r).some(v=>String(v).trim()));});
@@ -2887,7 +3064,7 @@ function renderReview(){
   const sections=def.sections.map(s=>`<div class="panel" style="margin-bottom:14px"><h3>${esc(s.title)}</h3><div class="qgrid">${
     s.fields.map(f=>{const lab=`<label>${esc(f.label)}${f.required?' <span style="color:#d64352">*</span>':''}</label>`;
       if(f.type==='table')return `${lab}<div>${qTable(f,a[f.key],ed)}</div>`;
-      const extra=f.details?`<div style="margin-top:6px">${ed?`<textarea data-q="${f.key}_details" rows="2" placeholder="${esc(t('details_ph'))}">${esc(a[f.key+'_details']||'')}</textarea>`:(a[f.key+'_details']?`<div class="qval hint">${esc(a[f.key+'_details'])}</div>`:'')}</div>`:'';
+      const extra=f.details?`<div style="margin-top:6px">${ed?`<textarea data-q="${f.key}_details" rows="2" data-tr placeholder="${esc(t('details_ph'))}">${esc(a[f.key+'_details']||'')}</textarea>`:(a[f.key+'_details']?`<div class="qval hint">${biText(a[f.key+'_details'],true)}</div>`:'')}</div>`:'';
       return `${lab}<div>${qInput(f.key,f,a[f.key],ed)}${extra}</div>`;}).join('')}</div></div>`).join('');
   const docRows=docs.length?`<table><thead><tr><th>${t('doc_type')}</th><th>${t('th_file')}</th><th>${t('q_uploaded_by')}</th><th></th></tr></thead><tbody>${
     docs.map(d=>`<tr><td>${esc(d.doc_type||'—')}</td><td>📎 <a href="#" onclick="openKycDoc('${esc(d.file_path)}');return false">${esc(d.file_name||t('view_file'))}</a></td>
@@ -2902,7 +3079,7 @@ function renderReview(){
   else if(canApprove) actions=`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
       <label class="rlabel" style="display:flex;flex-direction:column;gap:4px">${t('completion_date')}<input type="date" id="rvDate" value="${todayISO()}"></label>
       <button class="primary" onclick="approveReview()">${t('approve_btn')}</button>
-      <label class="rlabel" style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:220px">${t('return_comment')}<input id="rvComment" placeholder="${esc(t('return_ph'))}"></label>
+      <div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:220px"><label class="rlabel" for="rvComment">${t('return_comment')}</label><textarea id="rvComment" rows="1" data-tr placeholder="${esc(t('return_ph'))}"></textarea></div>
       <button onclick="returnReview()">${t('return_btn')}</button></div>`;
   else if(r.status==='submitted') actions=`<div class="hint">${reviewMine(r)&&can('approveCompliance')?t('cannot_self_approve'):t('awaiting_officer')}</div>`;
   $('clientView').innerHTML=`
@@ -2914,15 +3091,16 @@ function renderReview(){
        ${String(r.form_version||'').startsWith('placeholder')?`<div class="hint" style="margin-top:6px;color:#8a5a00">${t('placeholder_note')}</div>`:''}</div>
      <div class="hint" style="text-align:end">${who(t('q_prepared_by'),r.prepared_by,r.created_at)}${who(t('q_submitted_by'),r.submitted_by,r.submitted_at)}${who(r.status==='returned'?t('q_returned_by'):t('q_approved_by'),r.reviewed_by,r.reviewed_at)}${r.completion_date?`<div>${t('completion_date')}: <b>${fmtDate(r.completion_date)}</b></div>`:''}</div>
    </div>
-   ${r.status==='returned'&&r.review_comment?`<div style="margin:0 20px 16px;padding:10px 14px;border-radius:10px;background:#fde9e9;color:#b23b3b"><b>${t('returned_note')}</b> ${esc(r.review_comment)}</div>`:''}</div>
+   ${r.status==='returned'&&r.review_comment?`<div style="margin:0 20px 16px;padding:10px 14px;border-radius:10px;background:#fde9e9;color:#b23b3b"><b>${t('returned_note')}</b> ${biText(r.review_comment,true)}</div>`:''}</div>
    <div id="reviewForm" data-editable="${ed?1:0}">${sections}</div>
    <div class="panel" style="margin-bottom:14px"><h3>${t('supporting_docs')} <span class="hint">(${docs.length})</span></h3>${docRows}${upload}</div>
    ${actions?`<div class="panel" style="margin-bottom:24px"><div style="padding:14px 18px">${actions}<div class="hint" id="rvMsg" style="margin-top:6px"></div></div></div>`:''}`;
+  $('clientView').querySelectorAll('[data-tr]').forEach(el=>trSet(el,el.value));
 }
 async function saveReview(submit){
   const r=reviewById(viewReviewId), a=collectAnswers(false);
-  if(submit){const miss=missingRequired(r.kind,a); if(miss.length){alert(t('a_missing_required')+'\n• '+miss.join('\n• '));return}
-    if(!confirm(t('a_confirm_submit')))return;}
+  if(submit){const miss=missingRequired(r.kind,a); if(miss.length){alert(t('a_missing_required')+'\n• '+miss.join('\n• '));return}}
+  if(trHold('clientView',!submit)||(submit&&!confirm(t('a_confirm_submit'))))return;
   const patch={answers:a}; if(submit)patch.status='submitted';
   const {error}=await sb.from('compliance_reviews').update(patch).eq('id',r.id);
   if(error){alert(t('a_could_not_save')+error.message);return}
@@ -2948,7 +3126,8 @@ async function approveReview(){
   await refresh(); if($('rvMsg'))$('rvMsg').textContent=t('approved_ok');
 }
 async function returnReview(){
-  const cm=$('rvComment').value.trim(); if(!cm){alert(t('a_comment_required'));return}
+  const cm=trVal($('rvComment')); if(!cm){alert(t('a_comment_required'));return}
+  if(trHold('clientView'))return;
   const {error}=await sb.from('compliance_reviews').update({status:'returned',review_comment:cm}).eq('id',viewReviewId);
   if(error){alert(t('a_could_not_save')+error.message);return}
   await refresh();
@@ -3056,7 +3235,7 @@ function clientRisk(c){
 }
 const RISK_CLS={High:'red',Medium:'yellow',Low:'green'};
 function riskBadge(c){const r=clientRisk(c);
-  const tip=(r.factors.length?r.factors.join(' · '):t('rf_none'))+(r.override?` | ${t('risk_overridden',{a:t('risk_'+r.auto.toLowerCase())})}: ${c.risk_override_reason||''}`:'');
+  const tip=(r.factors.length?r.factors.join(' · '):t('rf_none'))+(r.override?` | ${t('risk_overridden',{a:t('risk_'+r.auto.toLowerCase())})}: ${enText(c.risk_override_reason)}`:'');
   return `<span class="badge ${RISK_CLS[r.level]}" title="${esc(tip)}">${t('risk_'+r.level.toLowerCase())}${r.override?' ✎':''}</span>`;}
 
 /* ---- audit allocation (equity partners) ---- */
@@ -3133,7 +3312,7 @@ function renderAllocation(){
   const removedPanel=removedList.length?`<div class="panel" style="margin-top:16px"><h3><span class="linkname" onclick="allocShowRemoved=!allocShowRemoved;renderAllocation()">${allocShowRemoved?'▾':'▸'} ${t('alloc_removed_title')}</span> <span class="hint">(${removedList.length})</span></h3>
       ${allocShowRemoved?`<div style="overflow-x:auto"><table><thead><tr><th>${t('th_code')}</th><th>${t('th_client')}</th><th>${t('ar_reason')}</th><th>${t('th_removed')}</th><th></th></tr></thead><tbody>${removedList.map(c=>`<tr>
         <td class="code">${c.client_code}</td><td><span class="linkname" onclick="openClient('${c.id}')">${esc(c.name)}</span></td>
-        <td>${esc(t('ar_r_'+(c.audit_excluded_reason||'other')))}${c.audit_excluded_note?`<div class="sub2">${esc(c.audit_excluded_note)}</div>`:''}</td>
+        <td>${esc(t('ar_r_'+(c.audit_excluded_reason||'other')))}${c.audit_excluded_note?`<div class="sub2">${biText(c.audit_excluded_note)}</div>`:''}</td>
         <td class="hint">${c.audit_excluded_at?fmtDate(String(c.audit_excluded_at).slice(0,10)):''}${c.audit_excluded_by?`<div>${esc(c.audit_excluded_by)}</div>`:''}</td>
         <td class="rowact"><button onclick="restoreAudit('${c.id}')">${t('ar_restore')}</button></td></tr>`).join('')}</tbody></table></div>`:''}</div>`:'';
   el.innerHTML=`
@@ -3169,11 +3348,12 @@ function openAuditRemove(ids){
   $('arWho').textContent=ids.length===1?((clientById(ids[0])||{}).name||''):t('n_selected',{n:ids.length});
   $('arReason').innerHTML=['not_audit','former','lost','other'].map(k=>`<option value="${k}">${esc(t('ar_r_'+k))}</option>`).join('');
   $('arReason').onchange=()=>{$('arFormerHint').style.display=$('arReason').value==='former'?'':'none'};
-  $('arNote').value=''; $('arFormerHint').style.display='none'; $('ovAuditRemove').classList.add('show');
+  trSet($('arNote'),''); $('arFormerHint').style.display='none'; $('ovAuditRemove').classList.add('show');
 }
 async function saveAuditRemove(){
-  const reason=$('arReason').value, note=$('arNote').value.trim();
+  const reason=$('arReason').value, note=trVal($('arNote'));
   if(reason==='other'&&!note){alert(t('a_ar_note'));return}
+  if(trHold('ovAuditRemove'))return;
   const now=new Date().toISOString(), by=(state.user&&state.user.email)||null;
   const {error}=await sb.from('clients').update({audit_excluded:true,audit_excluded_reason:reason,audit_excluded_note:note||null,
     audit_excluded_at:now,audit_excluded_by:by,
@@ -3507,12 +3687,12 @@ function doAllocExport(){
   const head=[t('th_code'),t('th_client'),t('l_group'),t('l_industry'),t('th_risk'),t('csv_risk_basis'),t('csv_listed'),t('csv_fra'),t('csv_pie'),
     t('th_ye'),t('csv_first_audit'),t('th_signing_partner'),t('csv_status'),t('dist_incharge'),t('csv_audit_engs'),...(fin?[t('th_audit_rev')]:[]),t('csv_currency'),...(withRemoved?[t('csv_removed_why')]:[])];
   const rows=list.map(c=>{const r=risk[c.id], g=groupOf(c), ae=audits(c);
-    const basis=r.override?`${t('risk_overridden',{a:t('risk_'+r.auto.toLowerCase())})}${c.risk_override_reason?': '+c.risk_override_reason:''}`:(r.factors.join('; ')||t('rf_none'));
+    const basis=r.override?`${t('risk_overridden',{a:t('risk_'+r.auto.toLowerCase())})}${c.risk_override_reason?': '+enText(c.risk_override_reason):''}`:(r.factors.join('; ')||t('rf_none'));
     const status=c.audit_excluded?t('csv_st_removed'):!c.partner_person?t('not_assigned'):s.sIds.has(c.partner_person)?t('csv_st_alloc'):t('alloc_other');
     return [c.client_code,c.name,g?`${g.group_code} — ${g.name}`:'',c.industry||'',t('risk_'+r.level.toLowerCase()),basis,
       has(c,'Listed'),has(c,'FRA Regulated'),has(c,'PIE'),yeLabel(c.year_end_month),firstAuditLabel(c),personName(c.partner_person)||'',status,
       personName(c.incharge_person)||'',ae.length,...(fin?[Math.round(ae.reduce((x,e)=>x+toEGP(e),0))]:[]),c.contract_currency||'EGP',
-      ...(withRemoved?[c.audit_excluded?[t('ar_r_'+(c.audit_excluded_reason||'other')),c.audit_excluded_note||''].filter(Boolean).join(': '):'']:[])];});
+      ...(withRemoved?[c.audit_excluded?[t('ar_r_'+(c.audit_excluded_reason||'other')),enText(c.audit_excluded_note)].filter(Boolean).join(': '):'']:[])];});
   const d=new Date(), ymd=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const tag={all:'all',allocated:'allocated',un:'not-assigned',view:'filtered'}[scope]||'all';
   downloadCsv(`audit-allocation-${tag}${withRemoved?'-incl-removed':''}-${ymd}.csv`,[head,...rows]);
@@ -3551,7 +3731,7 @@ function addedFrom(c,r){const h=prevHolder(c.id,r.p.id,r.since); if(h)return h;
   return (r.since&&c.created_at&&new Date(c.created_at)>new Date(r.since))?t('prev_new'):t('prev_unalloc');}
 function removedWhy(c,r){
   if(c.former)return t('rm_former');
-  if(c.audit_excluded)return t('ar_r_'+(c.audit_excluded_reason||'other'))+(c.audit_excluded_note?' — '+c.audit_excluded_note:'');
+  if(c.audit_excluded)return t('ar_r_'+(c.audit_excluded_reason||'other'))+(c.audit_excluded_note?' — '+enText(c.audit_excluded_note):'');
   if(c.partner_person&&c.partner_person!==r.p.id)return t('rm_moved',{p:personName(c.partner_person)});
   if(!c.partner_person)return t('rm_unalloc');
   return t('ar_r_not_audit');
@@ -3709,12 +3889,13 @@ function openRiskOverride(id){
   $('riskTitle').textContent=t('risk_override_title',{name:c.name});
   $('riskAuto').innerHTML=`${t('risk_auto_is')} <span class="badge ${RISK_CLS[r.auto]}">${t('risk_'+r.auto.toLowerCase())}</span> <span class="hint">${esc(r.factors.join(' · ')||t('rf_none'))}</span>`;
   $('riskLevel').innerHTML=`<option value="">${t('risk_use_auto')}</option>`+['High','Medium','Low'].map(x=>`<option value="${x}"${c.risk_override===x?' selected':''}>${t('risk_'+x.toLowerCase())}</option>`).join('');
-  $('riskReason').value=c.risk_override_reason||'';
+  trSet($('riskReason'),c.risk_override_reason);
   $('ovRisk').classList.add('show');
 }
 async function saveRiskOverride(){
-  const id=$('ovRisk').dataset.id, lvl=$('riskLevel').value||null, reason=$('riskReason').value.trim()||null;
+  const id=$('ovRisk').dataset.id, lvl=$('riskLevel').value||null, reason=trVal($('riskReason'))||null;
   if(lvl&&!reason){alert(t('a_risk_reason'));return}
+  if(lvl&&trHold('ovRisk'))return;
   const {error}=await sb.from('clients').update({risk_override:lvl,risk_override_reason:lvl?reason:null}).eq('id',id);
   if(error){alert(t('a_could_not_save')+error.message);return}
   closeModal('ovRisk'); await refresh();
@@ -3743,7 +3924,7 @@ function renderGroup(){
    <div class="panel" style="margin-bottom:16px"><div style="padding:18px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
      <div><h2 style="margin:0;font-size:20px"><span class="code">${esc(g.group_code)}</span> ${esc(g.name)}</h2>
        <div class="sub2">${t('group_word')} · ${t('n_entities',{n:members.length})}</div>
-       ${g.notes?`<div class="sub2" style="margin-top:6px">${esc(g.notes)}</div>`:''}</div>
+       ${g.notes?`<div class="sub2" style="margin-top:6px">${biText(g.notes)}</div>`:''}</div>
      ${edit?`<div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="openGroupModal('${g.id}')">${t('edit_group')}</button>
        <button class="primary" onclick="openMembers()">${t('manage_members')}</button>
        <button class="del" onclick="deleteGroup('${g.id}')">${t('del')}</button></div>`:''}
@@ -3774,14 +3955,15 @@ async function groupTick(kind){
 function openGroupModal(id){
   const g=id?groupById(id):null;
   $('groupModalTitle').textContent=g?t('edit_group'):t('new_group_title');
-  $('gCode').value=g?g.group_code:nextGroupCode(); $('gName').value=g?g.name:''; $('gNotes').value=g?g.notes||'':'';
+  $('gCode').value=g?g.group_code:nextGroupCode(); $('gName').value=g?g.name:''; trSet($('gNotes'),g?g.notes:'');
   $('ovGroup').dataset.id=id||''; $('ovGroup').classList.add('show');
 }
 async function saveGroup(){
   const id=$('ovGroup').dataset.id, code=$('gCode').value.trim(), name=$('gName').value.trim();
   if(!code||!name){alert(t('a_group_required'));return}
   if((data.groups||[]).some(x=>x.id!==id&&(x.group_code||'').toLowerCase()===code.toLowerCase())){alert(t('a_group_dup',{c:code}));return}
-  const payload={group_code:code,name,notes:$('gNotes').value.trim()||null};
+  if(trHold('ovGroup'))return;
+  const payload={group_code:code,name,notes:trVal($('gNotes'))||null};
   let newId=id, error;
   if(id){({error}=await sb.from('client_groups').update(payload).eq('id',id));}
   else{const r=await sb.from('client_groups').insert(payload).select('id').single(); error=r.error; if(r.data)newId=r.data.id;}
@@ -3879,6 +4061,7 @@ const LOGO_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA6YAAACgCAYAAAAfM3
 document.querySelectorAll('.moorelogo').forEach(el=>{el.innerHTML='<img src="'+LOGO_IMG+'" alt="Moore Egypt">';});
 
 /* start */
+trCheck();
 applyLang();
 boot();
 </script>
