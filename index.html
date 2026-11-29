@@ -72,13 +72,39 @@
   .rmx .rhead:hover{outline:2px solid var(--brand);outline-offset:-2px}
   .rmx th.rhead:hover{color:var(--brand)}
   .rmx .rtot td{border-top:2px solid var(--line)}
-  .rflags{font-size:11px;color:#b23b3b;font-weight:700}.rflags span{margin:0 3px}
+  .rflags{font-size:11px;color:#004c6c;font-weight:700}.rflags span{margin:0 3px}
   .rqpill{display:inline-block;min-width:18px;padding:0 6px;border-radius:10px;background:#d33;color:#fff;font-size:11px;font-weight:700;margin-inline-start:6px;text-align:center}
   .rqcard{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
   .flag{display:inline-block;padding:1px 7px;margin-inline-end:4px;border:1px solid var(--line);border-radius:10px;font-size:11px;color:var(--muted);cursor:pointer}
-  .flag.on{background:#b23b3b;border-color:#b23b3b;color:#fff;font-weight:700}
-  .sgn{padding:3px 7px;margin-inline-end:3px;font-size:11px;font-weight:700;min-width:34px}
-  .sgn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .flag.on{background:#004c6c;border-color:#004c6c;color:#fff;font-weight:700} /* red is kept for 'needs action' */
+  /* slim allocation rows */
+  .alsel{padding:5px 6px;font-size:12.5px;max-width:190px}
+  .morebtn{padding:3px 10px!important;font-size:15px!important;line-height:1.2}
+  .morebtn[aria-expanded=true]{background:var(--brand-soft);border-color:var(--brand)}
+  .morerow td{background:#fafbff;padding-top:8px;padding-bottom:12px}
+  .morebox{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}
+  .morebox button{padding:4px 9px;font-size:12px}
+  /* audit team */
+  .tmbtn{padding:5px 10px;font-size:12px;white-space:nowrap}
+  .tmbtn.none{color:var(--muted);border-style:dashed}
+  .tmcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-bottom:16px;align-items:start}
+  .tmcards h3{display:flex;align-items:center;gap:8px;padding:11px 16px}
+  .tmcards h3 button{margin-inline-start:auto;padding:3px 9px;font-size:12px}
+  .strow{display:flex;gap:10px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line);font-size:13px}
+  .strow:last-child{border-bottom:none}
+  .strow.sel{background:var(--brand-soft)}
+  .strow .ld{margin-inline-start:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+  .ldbar{display:block;width:64px;height:5px;border-radius:3px;background:var(--chip);margin-top:3px;overflow:hidden}
+  .ldbar i{display:block;height:100%;background:var(--brand)}
+  .chip.gone{background:#fde9e9;color:#b23b3b}
+  .pkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 26px}
+  .pkhd{font-size:13px;font-weight:700;padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+  .pk{display:flex;gap:8px;align-items:center;padding:6px 0;font-size:13px;cursor:pointer}
+  .pk .ld{margin-inline-start:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+  .pk .bw{display:none}.pk input:checked~.bw{display:inline-block}
+  .tmcards h3 input,.strow input{flex:none;width:auto;margin:0}
+  .tmmoves{padding:0}.tmmoves summary{cursor:pointer;padding:13px 18px;font-weight:700;font-size:14px}
+  #ovTeam .foot{position:sticky;bottom:0;background:var(--panel)} /* Save stays in view above a long staff list */
   .yesel{padding:3px 4px;font-size:12px;width:auto}
   .npreview{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff;max-height:420px;overflow:auto}
   .movebar{position:sticky;top:0;z-index:5;margin-bottom:12px;border:1px solid var(--brand);background:var(--brand-soft)}
@@ -132,6 +158,46 @@
   .badge.red{background:#fde9e9;color:#b23b3b}.badge.yellow{background:#fdf3e0;color:#8a5a00}.badge.green{background:#e6f6ee;color:#1f7a4d}
   .badge.fa{background:#efe9fb;color:#5b3fa8;font-size:11px;padding:2px 8px;white-space:nowrap}
   .hidden{display:none!important}
+  /* navigation: sections on top, the section's pages underneath */
+  .offsec{display:none!important}
+  .secs{display:flex;gap:8px;flex-wrap:wrap}
+  .sec{padding:10px 20px;font-size:14px;font-weight:700}
+  .sec.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .sec .si{display:none}
+  .sec[data-sec=settings]{display:none}
+  .secs+.tabs{margin-top:10px}
+  .tabs.single{display:none}
+  /* client list: one filter bar, header stays visible */
+  .lfbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 16px}
+  .lfbar select{padding:7px 9px;font-size:12.5px;max-width:190px}
+  .lfbar select.on{border-color:var(--brand);background:var(--brand-soft);font-weight:700}
+  .lfbar #lfSvc{display:inline-flex;gap:8px}
+  .panel.stick{overflow:clip}
+  #listTable>table>thead th{position:sticky;top:0;background:var(--panel);z-index:2;box-shadow:inset 0 -1px 0 var(--line)}
+  #listTable.hasbar>table>thead th{top:62px}
+  /* client page: summary strip stays visible */
+  .cstrip{position:sticky;top:0;z-index:6;margin-bottom:16px;padding:10px 18px 0}
+  .cstrip .facts{display:flex;gap:8px 26px;flex-wrap:wrap;align-items:flex-end;padding-bottom:8px}
+  .cstrip .f{font-size:13px;font-weight:600}
+  .cstrip .f>span.l{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+  .csecs{display:flex;gap:4px;border-top:1px solid var(--line);margin:0 -18px;padding:0 10px;overflow-x:auto}
+  .csecs button{border:none;background:none;border-bottom:2px solid transparent;border-radius:0;padding:9px 12px;color:var(--muted);white-space:nowrap}
+  .csecs button.active{color:var(--brand);border-bottom-color:var(--brand)}
+  @media(max-width:700px){
+    .wrap{padding:14px 12px 96px}
+    header{padding:10px 12px}
+    .secs{position:fixed;bottom:0;left:0;right:0;z-index:40;gap:0;flex-wrap:nowrap;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+    .sec,.sec[data-sec=settings]{display:block;flex:1 1 0;min-width:0;border:none;border-radius:0;background:none;padding:8px 2px;font-size:10.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .sec.active{background:var(--brand-soft);color:var(--brand)}
+    .sec .si{display:block;font-size:19px;line-height:22px}
+    .secs+.tabs{margin-top:0}
+    .tabs{flex-wrap:nowrap;overflow-x:auto}.tab{white-space:nowrap}
+    .panel,.panel.stick{overflow-x:auto}
+    .cstrip{overflow:visible}
+    .cstrip .facts{gap:6px 16px}
+    .hide-sm{display:none}
+    #btnUsers{display:none}
+  }
   .authwrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(130deg,#00aeef,#004c6c)}
   .authcard{background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);width:100%;max-width:400px;padding:30px}
   .authlogo{margin:4px 0 16px}.authlogo img{height:42px}
@@ -189,43 +255,56 @@
   <header>
     <div class="brand" onclick="goHome()" style="cursor:pointer" data-i18n-title="go_home" title="Home"><span class="moorelogo"></span><span class="appname" data-i18n="app_title">Client Revenue Tracker</span></div>
     <div class="who"><span id="whoEmail"></span><span class="rolechip" id="whoRole"></span>
+      <button id="btnUsers" class="hidden" onclick="setTab('users')" data-i18n="settings">⚙ Settings</button>
       <button class="langbtn" onclick="toggleLang()">العربية</button>
       <button onclick="signOut()" data-i18n="signout">Sign out</button></div>
   </header>
   <div class="wrap">
+    <nav class="secs" id="secs">
+      <button class="sec active" data-sec="clients" onclick="openSection('clients')"><span class="si">👥</span><span data-i18n="sec_clients">Clients</span></button>
+      <button class="sec" data-sec="audit" onclick="openSection('audit')"><span class="si">📋</span><span data-i18n="sec_audit">Audit</span></button>
+      <button class="sec" data-sec="insights" onclick="openSection('insights')"><span class="si">📊</span><span data-i18n="sec_insights">Insights</span></button>
+      <button class="sec" data-sec="compliance" onclick="openSection('compliance')"><span class="si">✅</span><span data-i18n="sec_compliance">Compliance</span></button>
+      <button class="sec" data-sec="settings" onclick="openSection('settings')"><span class="si">⚙</span><span data-i18n="sec_settings">Settings</span></button>
+    </nav>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="list" onclick="setTab('list')" data-i18n="tab_list">Client list</button>
+      <button class="tab" data-tab="groups" onclick="setTab('groups')" data-i18n="tab_groups">Groups</button>
+      <button class="tab hidden" data-tab="partners" onclick="setTab('partners')" id="tabPartners" data-i18n="tab_by_partner">Clients by partner</button>
+      <button class="tab hidden" data-tab="managers" onclick="setTab('managers')" id="tabManagers" data-i18n="tab_by_manager">Clients by manager</button>
+      <button class="tab hidden" data-tab="alloc" onclick="setTab('alloc')" id="tabAlloc" data-i18n="tab_alloc">Audit allocation</button>
+      <button class="tab hidden" data-tab="team" onclick="setTab('team')" id="tabTeam" data-i18n="tab_team">Audit team</button>
+      <button class="tab" data-tab="engagements" onclick="setTab('engagements')" data-i18n="tab_eng">All engagements</button>
+      <button class="tab" data-tab="alerts" onclick="setTab('alerts')" id="tabAlerts"><span data-i18n="tab_deadlines">Deadlines</span><span id="alertBadge" class="abadge hidden"></span></button>
+      <button class="tab" data-tab="clients" onclick="setTab('clients')" id="tabClients">Client ranking</button>
+      <button class="tab hidden" data-tab="services" onclick="setTab('services')" id="tabServices" data-i18n="tab_services">Services</button>
+      <button class="tab hidden" data-tab="compliance" onclick="setTab('compliance')" id="tabCompliance"><span data-i18n="tab_questionnaires">Questionnaires</span><span id="compBadge" class="abadge amber hidden"></span></button>
+      <button class="tab" data-tab="followups" onclick="setTab('followups')"><span data-i18n="tab_followups">KYC and A&amp;C follow-up</span><span id="followBadge" class="abadge hidden"></span></button>
+      <button class="tab" data-tab="users" onclick="setTab('users')" id="tabUsers" data-i18n="settings">⚙ Settings</button>
+    </div>
     <div class="stats" id="stats"></div>
     <div class="toolbar">
       <button class="primary" id="btnAddClient" onclick="openClientModal(null)" data-i18n="add_client">+ Add client</button>
       <button id="btnAddGroup" onclick="openGroupModal(null)" data-i18n="new_group">+ New group</button>
       <button id="btnRates" onclick="openRates()" data-i18n="exchange_rates">💱 Exchange rates</button>
       <button id="btnRequests" class="hidden" onclick="openRequests()"></button>
-      <button id="btnUsers" onclick="setTab('users')" class="ghost" data-i18n="settings">⚙ Settings</button>
       <div class="spacer"></div>
-      <select id="svcDept" onchange="onSvcFilter()" title="Filter clients by the services they use"><option value="">All services</option></select>
-      <select id="svcMode" class="hidden" onchange="renderAll()"><option value="using">Using</option></select>
+      <span id="tbSvc" style="display:inline-flex;gap:10px"><select id="svcDept" onchange="onSvcFilter()" title="Filter clients by the services they use"><option value="">All services</option></select><select id="svcMode" class="hidden" onchange="renderAll()"><option value="using">Using</option></select></span>
       <input class="search" id="search" data-i18n-ph="search_ph" placeholder="Search client or service…" oninput="renderAll()">
-    </div>
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-tab="list" onclick="setTab('list')" data-i18n="tab_list">Client list</button>
-      <button class="tab hidden" data-tab="partners" onclick="setTab('partners')" id="tabPartners" data-i18n="tab_by_partner">Clients by partner</button>
-      <button class="tab hidden" data-tab="managers" onclick="setTab('managers')" id="tabManagers" data-i18n="tab_by_manager">Clients by manager</button>
-      <button class="tab" data-tab="engagements" onclick="setTab('engagements')" data-i18n="tab_eng">All engagements</button>
-      <button class="tab" data-tab="clients" onclick="setTab('clients')" id="tabClients">Client ranking</button>
-      <button class="tab hidden" data-tab="services" onclick="setTab('services')" id="tabServices" data-i18n="tab_services">Services</button>
-      <button class="tab hidden" data-tab="alloc" onclick="setTab('alloc')" id="tabAlloc" data-i18n="tab_alloc">Audit allocation</button>
-      <button class="tab hidden" data-tab="compliance" onclick="setTab('compliance')" id="tabCompliance"><span data-i18n="tab_compliance">Compliance</span><span id="compBadge" class="abadge amber hidden"></span></button>
-      <button class="tab" data-tab="alerts" onclick="setTab('alerts')" id="tabAlerts"><span data-i18n="tab_alerts">Alerts</span><span id="alertBadge" class="abadge hidden"></span></button>
-      <button class="tab" data-tab="users" onclick="setTab('users')" id="tabUsers" data-i18n="settings">⚙ Settings</button>
     </div>
     <div id="mainView">
       <div id="reqBanner" class="hidden"></div>
       <div id="tab-clients" class="hidden"><div class="panel"><h3 id="clientsTitle">Clients — ranked by revenue (EGP)</h3><div id="clientsTable"></div></div></div>
       <div id="tab-engagements" class="hidden"><div class="panel"><h3 data-i18n="tab_eng">All engagements</h3><div id="engTable"></div></div></div>
-      <div id="tab-list"><div class="panel"><h3 data-i18n="tab_list">Client list</h3><div id="listTable"></div></div></div>
+      <div id="tab-list"><div class="panel stick"><h3 id="listTitle">Client list</h3>
+        <div class="lfbar" id="listFilters"><select id="lf_partner" onchange="setLF('partner',this.value)"></select><select id="lf_risk" onchange="setLF('risk',this.value)"></select><select id="lf_tier" onchange="setLF('tier',this.value)"></select><span id="lfSvc"></span><select id="lf_group" onchange="setLF('group',this.value)"></select><select id="lf_status" onchange="setLF('status',this.value)"></select><button id="lfClear" class="hidden" onclick="clearLF()" data-i18n="lf_clear">Clear filters</button></div>
+        <div id="listTable"></div></div></div>
       <div id="tab-services" class="hidden"><div id="servicesTable"></div></div>
       <div id="tab-alloc" class="hidden"><div id="allocTable"></div></div>
+      <div id="tab-team" class="hidden"><div id="teamTable"></div></div>
       <div id="tab-compliance" class="hidden"><div id="complianceTable"></div></div>
       <div id="tab-alerts" class="hidden"><div id="alertsTable"></div></div>
+      <div id="tab-followups" class="hidden"><div id="followupsTable"></div></div>
       <div id="tab-partners" class="hidden"><div id="partnersTable"></div></div>
       <div id="tab-managers" class="hidden"><div id="managersTable"></div></div>
       <div id="tab-users" class="hidden"><div class="panel"><h3 data-i18n="settings_title">Settings — users &amp; access</h3><div id="usersTable"></div></div></div>
@@ -353,6 +432,23 @@
   <h3 data-i18n="notify_title">Notify partners &amp; directors of their audit clients</h3>
   <div class="body" id="notifyBody"></div>
   <div class="foot"><button onclick="emailAllNotices()" data-i18n="email_all">✉ One email to all</button><button onclick="closeModal('ovNotify')" data-i18n="close">Close</button></div>
+</div></div>
+
+<!-- AUDIT TEAM: pick a client's team, add / edit staff -->
+<div class="overlay" id="ovTeam"><div class="modal" style="max-width:800px">
+  <h3 id="tmTitle">Team</h3>
+  <div class="body"><div id="tmTop"></div><div class="pkgrid" id="tmGrid"></div></div>
+  <div class="foot"><span id="tmCount" class="hint" style="margin-inline-end:auto;align-self:center"></span><button onclick="closeModal('ovTeam')" data-i18n="cancel">Cancel</button><button id="tmSave" class="primary" onclick="saveTeam()" data-i18n="save">Save</button></div>
+</div></div>
+<div class="overlay" id="ovStaff"><div class="modal">
+  <h3 id="stTitle">Audit staff</h3>
+  <div class="body">
+    <div class="field"><label for="stName" data-i18n="tm_name">Full name</label><input id="stName" maxlength="120"></div>
+    <div class="row2"><div class="field"><label for="stGrade" data-i18n="tm_grade">Grade</label><select id="stGrade"></select></div>
+    <div class="field"><label for="stHead" data-i18n="tm_head">Team</label><select id="stHead"></select></div></div>
+    <div class="hint" id="stHint" data-i18n="tm_ask_hr">To move someone to another team, ask HR.</div>
+  </div>
+  <div class="foot"><button id="stLeft" style="margin-inline-end:auto" onclick="toggleStaffLeft()"></button><button onclick="closeModal('ovStaff')" data-i18n="cancel">Cancel</button><button id="stSave" class="primary" onclick="saveStaff()" data-i18n="save">Save</button></div>
 </div></div>
 
 <!-- REMOVE FROM AUDIT LIST MODAL -->
@@ -575,7 +671,7 @@ const I18N={
   rf_kyc_high:"KYC risk rating High", rf_kyc_med:"KYC risk rating Medium", rf_ac_high:"A&C engagement risk High", rf_ac_med:"A&C engagement risk Medium", rf_none:"No risk factors recorded",
   risk_high:"High", risk_medium:"Medium", risk_low:"Low", risk_overridden:"Overridden (automatic: {a})", th_risk:"Risk",
   alloc_other:"Other partners", flag_listed_s:"Listed", th_flags:"Listed / FRA / PIE", th_audit_rev:"Audit revenue (EGP)", th_signing_partner:"Allocated to",
-  alloc_hint:"Allocate audit clients to the signing partners. Click a box in the matrix to list those clients; click initials to allocate one client (click them again to unallocate), or tick several and allocate together. Use ✕ to take a client off this page.",
+  alloc_hint:"Allocate audit clients to the signing partners. Click a box in the matrix to list those clients; choose a partner to allocate one client, or tick several and allocate together. Use ⋯ to change year-end, first audit year, Listed / FRA / PIE or risk, or to take a client off this page.",
   alloc_remove_btn:"✕ Remove", alloc_remove_sel:"✕ Remove from audit list", ar_title:"Remove from the audit list", ar_reason:"Reason", ar_note:"Note (optional)",
   ar_hint:"The client stays in the database with its partner and engagements — it is only taken off the Audit allocation page. You can restore it any time from “Removed from audit list” at the bottom of the page.",
   ar_confirm:"Remove", ar_r_not_audit:"Not an audit client (other services only)", ar_r_former:"No longer a client", ar_r_lost:"Audit lost / declined", ar_r_other:"Other (please explain)",
@@ -635,7 +731,7 @@ const I18N={
   a_confirm_former:"Mark {name} as a former client? It will leave the client list and all totals.",
   a_confirm_reactivate:"Reactivate {name} as a current client? It returns to the client list and totals (and to the audit allocation page if it was removed as “No longer a client”).",
   ar_former_hint:"“No longer a client” also marks the client as a former client across the app: it leaves the client list and all totals. Reactivate it from Client list → Former clients.",
-  risk_matrix:"Risk matrix", risk_matrix_hint:"— audits by risk level and partner (red counts = listed / FRA regulated; purple “1st” = first-time audits). Click a box, a partner's name, “Not assigned” or a risk level to list those clients; click again to show all.",
+  risk_matrix:"Risk matrix", risk_matrix_hint:"— audits by risk level and partner (dark blue counts = listed / FRA regulated; purple “1st” = first-time audits). Click a box, a partner's name, “Not assigned” or a risk level to list those clients; click again to show all.",
   alloc_col_title:"{p} — all risk levels", alloc_row_title:"{r} risk — all partners",
   alloc_col_tip:"Show only {p}'s clients (click again to show all)", alloc_row_tip:"Show only this risk level (click again to show all)",
   risk_method:"Risk is calculated automatically: Listed +3, FRA regulated +3, PIE +2, transnational +1, financial-sector industry +1, KYC risk rating High +3 / Medium +1, A&C engagement risk High +2 / Medium +1. 3+ points = High, 1–2 = Medium, 0 = Low. Equity partners can override any client (✎). Click Listed / FRA / PIE on a client to set its classification.",
@@ -683,6 +779,38 @@ const I18N={
   dlog_when:"Date", dlog_what:"What happened", dlog_eng:"Engagements", dlog_by:"By",
   dlog_merged:"Merged into {to}", dlog_deleted:"Deleted", dlog_empty:"Nothing has been deleted or merged yet.",
   close:"Close",
+  ye_missing:"Year-end not set", more_for:"More actions for {n}", more_tip:"Year-end, first audit, Listed / FRA / PIE, risk, remove", risk_change:"Change risk…", alloc_for:"Partner for {n}",
+  tab_team:"Audit team", tm_th:"Team {y}", tm_btn:"Team {n}", tm_none:"No team", tm_for:"Team for {n}", tm_title:"Team for #{c} {n}",
+  tm_year:"Audit year", tm_year_tip:"The year the client's financial year ends in", tm_of:"{n}'s team", tm_nohead:"No audit head", tm_oldhead:"{n} (no longer an audit head)",
+  tm_client1:"1 client", tm_clients:"{n} clients", tm_off:"not in this team", tm_n_off:"{n} not in this team", tm_left:"left", tm_n_left:"{n} left – replace",
+  tm_hint_eq:"Audit heads see only their own staff and clients, and pick only from their own team. Managers can only look at the teams of clients they are in charge of. Only equity partners can put someone from another team on a client. To move staff to another head, tick them or a whole team. HR admins can do this too.",
+  tm_hint_head:"Keep your staff list up to date, then set a team for each client allocated to you. You see only your own staff and clients. To move someone to or from another team, ask HR.",
+  tm_hint_mgr:"Below are the teams for the clients you are in charge of. The audit heads choose the teams.", tm_clients_view:"Your clients' teams", tm_no_clients_mgr:"You aren't in charge of any audit clients yet.",
+  th_hr:"HR access", hr_tip:"Can move audit staff between heads, on top of their normal role", hr_in_role:"Already included in this role", hr_not_head:"Audit heads can't have HR access",
+  hr_perm_hint:"HR access can be given in two ways. “HR admin” as the role: they see only the Audit team page, with no clients. The “HR access” tick: they keep their normal role and can also move staff between heads.",
+  tm_hint_hr:"Tick people, or a whole team, then choose the audit head to move them to. You see how many clients each person is on, but not which ones. Moving someone doesn't change any client's team: the audit heads are shown who needs replacing. The heads add, edit and remove their own staff.",
+  tm_ask_hr:"To move someone to another team, ask HR.", tm_mv_to:"Move to…", tm_mv_one:"Select {n}", tm_mv_team:"Select everyone: {n}", tm_mv_pick:"Choose which audit head to move them to.", tm_mv_same:"Everyone you selected is already in {h}'s team.",
+  tm_confirm_move:"Move {n} to {h}'s team?\n\n{names}\n\nClient teams don't change. Anyone still on a previous head's client is marked “not in this team” there, so they can be replaced.", tm_moved:"Moved to {h}'s team: {n}.",
+  tm_moves:"Recent moves between teams", tm_mv_date:"Date", tm_mv_from:"From", tm_mv_into:"To", tm_mv_by:"Moved by",
+  tm_rest:"Also on this team", tm_rest_note:"Not in this audit head's team. You can take them off. Once saved, only an equity partner can add them back.",
+  head_limited:"Audit head: sees only their own clients, whatever role is chosen here",
+  role_hr_admin:"HR admin (moves audit staff, no clients)", rs_hr_admin:"HR admin",
+  tm_no_staff:"No staff added yet.", tm_add:"+ Add", tm_no_login:"No login linked yet", tm_pick_tip:"Show this person's clients below",
+  tm_show_left:"Show people who have left ({n})", tm_clients_title:"Clients to staff", tm_clients_of:"{n}'s clients", tm_summary:"{n} of {t} clients have a team for {y}",
+  tm_elsewhere:"plus {n} you can't open here", tm_f_all:"All clients", tm_f_none:"No team yet", tm_f_left:"Someone has left", tm_f_off:"Someone not in this team",
+  tm_no_match:"No clients match.", tm_no_clients:"No audit clients are allocated to you yet.",
+  tm_copy:"Copy {y} teams ({n})", tm_confirm_copy:"Copy the {a} team to {b} for {n} client(s) that have no {b} team yet? People who have left or are now in another team are skipped, and teams already set for {b} don't change.", tm_copied:"Teams copied for {n} client(s).",
+  tm_tick_prev:"Tick {y} team ({n})", tm_empty_list:"No staff have been added yet. Audit heads add them on the Audit team page.",
+  tm_add_staff:"Add audit staff", tm_edit_staff:"Edit audit staff", tm_name:"Full name", tm_grade:"Grade", tm_head:"Team", tm_mark_left:"Mark as left", tm_mark_back:"Back on the team",
+  tm_need_head:"Choose which audit head's team they are in.", tm_dup:"{n} is already on the staff list, under {h}{s}. Save anyway?",
+  tm_confirm_left:"Mark {n} as left? They can't be added to new teams, but past teams still show them.", tm_left_flag:"They are on {c} for {y}. Those teams will be flagged so someone can replace them.",
+  tm_no_right:"you don't have permission to change this person.", tm_load_err:"Could not load the audit teams: ", tm_retry:"Try again",
+  gr_manager:"Manager", gr_assistant:"Assistant manager", gr_supervisor:"Supervisor", gr_senior:"Senior", gr_semi:"Semi-senior", gr_junior:"Junior", gr_trainee:"Trainee",
+  sec_clients:"Clients", sec_audit:"Audit", sec_insights:"Insights", sec_compliance:"Compliance", sec_settings:"Settings",
+  tab_groups:"Groups", tab_deadlines:"Deadlines", tab_questionnaires:"Questionnaires", tab_followups:"KYC and A&C follow-up",
+  lf_partner:"All partners", lf_risk:"Any risk", lf_tier:"Any tier", lf_no_tier:"No tier", lf_group:"All groups", lf_no_group:"Not in a group", lf_status:"Any status", lf_clear:"Clear filters",
+  list_showing:"Showing {n} of {t}", list_more:"Show {n} more", list_all:"Show all {n}",
+  cs_overview:"Overview", cs_eng:"Engagements", cs_kyc:"KYC and A&C", cs_letters:"Signed letters",
   dc_title_req:"Request to delete or merge client",
   dc_req_intro:"Your request goes to the equity partners. Nothing is deleted or merged until one of them approves it.",
   l_rq_reason:"Reason for the request *", rq_reason_ph:"e.g. Duplicate of #123, or name misspelt",
@@ -831,7 +959,7 @@ const I18N={
   rf_kyc_high:"تصنيف مخاطر KYC مرتفع", rf_kyc_med:"تصنيف مخاطر KYC متوسط", rf_ac_high:"مخاطر التكليف مرتفعة", rf_ac_med:"مخاطر التكليف متوسطة", rf_none:"لا توجد عوامل مخاطر مسجلة",
   risk_high:"مرتفع", risk_medium:"متوسط", risk_low:"منخفض", risk_overridden:"معدّل يدويًا (تلقائيًا: {a})", th_risk:"المخاطر",
   alloc_other:"شركاء آخرون", flag_listed_s:"مُدرجة", th_flags:"مُدرجة / الهيئة / مصلحة عامة", th_audit_rev:"إيراد المراجعة (ج.م)", th_signing_partner:"موزّع على",
-  alloc_hint:"وزّع عملاء المراجعة على الشركاء الموقّعين. اضغط على خانة في المصفوفة لعرض عملائها، واضغط على الأحرف الأولى لتوزيع عميل (واضغط مرة أخرى لإلغاء التوزيع)، أو حدد عدة عملاء ووزّعهم معًا. استخدم ✕ لإزالة عميل من هذه الصفحة.",
+  alloc_hint:"وزّع عملاء المراجعة على الشركاء الموقّعين. اضغط على خانة في المصفوفة لعرض عملائها، واختر الشريك من القائمة لتوزيع عميل، أو حدد عدة عملاء ووزّعهم معًا. استخدم ⋯ لتعديل نهاية السنة أو سنة أول مراجعة أو مُدرجة / الهيئة / مصلحة عامة أو المخاطر، أو لإزالة عميل من هذه الصفحة.",
   alloc_remove_btn:"✕ إزالة", alloc_remove_sel:"✕ إزالة من قائمة المراجعة", ar_title:"إزالة من قائمة المراجعة", ar_reason:"السبب", ar_note:"ملاحظة (اختياري)",
   ar_hint:"يبقى العميل في قاعدة البيانات مع الشريك والارتباطات — تتم إزالته فقط من صفحة توزيع المراجعة. يمكنك استعادته في أي وقت من «المُزالون من قائمة المراجعة» أسفل الصفحة.",
   ar_confirm:"إزالة", ar_r_not_audit:"ليس عميل مراجعة (خدمات أخرى فقط)", ar_r_former:"لم يعد عميلًا", ar_r_lost:"فقدان / رفض المراجعة", ar_r_other:"أخرى (يرجى التوضيح)",
@@ -891,7 +1019,7 @@ const I18N={
   a_confirm_former:"تحديد {name} كعميل سابق؟ سيُزال من قائمة العملاء وجميع الإجماليات.",
   a_confirm_reactivate:"إعادة تفعيل {name} كعميل حالي؟ سيعود إلى قائمة العملاء والإجماليات (وإلى صفحة توزيع المراجعة إن كان قد أُزيل بسبب «لم يعد عميلًا»).",
   ar_former_hint:"اختيار «لم يعد عميلًا» يحدد العميل أيضًا كعميل سابق في التطبيق كله: يُزال من قائمة العملاء وجميع الإجماليات. يمكن إعادة تفعيله من قائمة العملاء ← العملاء السابقون.",
-  risk_matrix:"مصفوفة المخاطر", risk_matrix_hint:"— المراجعات حسب مستوى المخاطر والشريك (الأرقام الحمراء = مُدرجة / خاضعة للهيئة؛ «أول» بالبنفسجي = مراجعات لأول مرة). اضغط على خانة أو اسم شريك أو «غير موزّع» أو مستوى مخاطر لعرض عملائه، واضغط مرة أخرى لعرض الكل.",
+  risk_matrix:"مصفوفة المخاطر", risk_matrix_hint:"— المراجعات حسب مستوى المخاطر والشريك (الأرقام بالأزرق الداكن = مُدرجة / خاضعة للهيئة؛ «أول» بالبنفسجي = مراجعات لأول مرة). اضغط على خانة أو اسم شريك أو «غير موزّع» أو مستوى مخاطر لعرض عملائه، واضغط مرة أخرى لعرض الكل.",
   alloc_col_title:"{p} — جميع مستويات المخاطر", alloc_row_title:"مخاطر {r} — جميع الشركاء",
   alloc_col_tip:"عرض عملاء {p} فقط (اضغط مرة أخرى لعرض الكل)", alloc_row_tip:"عرض هذا المستوى فقط (اضغط مرة أخرى لعرض الكل)",
   risk_method:"تُحسب المخاطر تلقائيًا: مُدرجة +3، خاضعة للهيئة +3، مصلحة عامة +2، عابرة للحدود +1، قطاع مالي +1، تصنيف KYC مرتفع +3 / متوسط +1، مخاطر التكليف مرتفعة +2 / متوسطة +1. 3 نقاط فأكثر = مرتفع، 1–2 = متوسط، صفر = منخفض. يمكن للشركاء المساهمين تعديل أي عميل (✎).",
@@ -939,6 +1067,38 @@ const I18N={
   dlog_when:"التاريخ", dlog_what:"الإجراء", dlog_eng:"التكليفات", dlog_by:"بواسطة",
   dlog_merged:"دُمج في {to}", dlog_deleted:"حُذف", dlog_empty:"لم يُحذف أو يُدمج أي عميل بعد.",
   close:"إغلاق",
+  ye_missing:"نهاية السنة غير محددة", more_for:"إجراءات أخرى: {n}", more_tip:"نهاية السنة، أول مراجعة، مُدرجة / الهيئة / مصلحة عامة، المخاطر، الإزالة", risk_change:"تغيير المخاطر…", alloc_for:"الشريك: {n}",
+  tab_team:"فريق المراجعة", tm_th:"فريق {y}", tm_btn:"الفريق {n}", tm_none:"بدون فريق", tm_for:"فريق {n}", tm_title:"فريق العميل #{c} {n}",
+  tm_year:"سنة المراجعة", tm_year_tip:"السنة التي تنتهي فيها السنة المالية للعميل", tm_of:"فريق {n}", tm_nohead:"بدون رئيس مراجعة", tm_oldhead:"{n} (لم يعد من رؤساء المراجعة)",
+  tm_client1:"عميل واحد", tm_clients:"عدد العملاء: {n}", tm_off:"ليس من هذا الفريق", tm_n_off:"ليسوا من هذا الفريق: {n}", tm_left:"ترك العمل", tm_n_left:"تركوا العمل: {n} – يلزم البديل",
+  tm_hint_eq:"يرى كل رئيس مراجعة فريقه وعملاءه فقط، ويختار من فريقه فقط. ويمكن للمديرين الاطلاع فقط على فرق العملاء المسؤولين عنهم. لا يمكن إضافة شخص من فريق آخر إلى عميل إلا بواسطة الشركاء أصحاب الحصص. لنقل أفراد إلى رئيس مراجعة آخر، حددهم أو حدد الفريق كله. ويمكن لمسؤول الموارد البشرية القيام بذلك أيضًا.",
+  tm_hint_head:"حدّث قائمة فريقك، ثم حدد فريقًا لكل عميل موزّع عليك. ترى فريقك وعملاءك فقط. لنقل شخص من فريقك أو إليه، تواصل مع الموارد البشرية.",
+  tm_hint_mgr:"بالأسفل فرق العملاء المسؤول عنهم. يختار رؤساء المراجعة هذه الفرق.", tm_clients_view:"فرق عملائك", tm_no_clients_mgr:"لست مسؤولًا عن أي عميل مراجعة بعد.",
+  th_hr:"صلاحية الموارد البشرية", hr_tip:"يمكنه نقل أفراد المراجعة بين الفرق بالإضافة إلى صلاحيته الأساسية", hr_in_role:"متضمنة بالفعل في هذه الصلاحية", hr_not_head:"لا يمكن منح صلاحية الموارد البشرية لرئيس مراجعة",
+  hr_perm_hint:"يمكن منح صلاحية الموارد البشرية بطريقتين: اختيار صلاحية «مسؤول الموارد البشرية»، فيرى صفحة فريق المراجعة فقط بدون عملاء، أو تحديد مربع «صلاحية الموارد البشرية»، فيحتفظ بصلاحيته الأساسية ويمكنه أيضًا نقل الأفراد بين الفرق.",
+  tm_hint_hr:"حدد أفرادًا أو فريقًا كاملًا، ثم اختر رئيس المراجعة الذي سيُنقلون إليه. يظهر لك عدد عملاء كل شخص دون أسمائهم. النقل لا يغيّر فرق العملاء، ويظهر لرؤساء المراجعة من يلزم استبداله. ويضيف كل رئيس مراجعة أفراد فريقه ويعدّل بياناتهم ويسجل من ترك العمل.",
+  tm_ask_hr:"لنقل شخص إلى فريق آخر، تواصل مع الموارد البشرية.", tm_mv_to:"نقل إلى…", tm_mv_one:"تحديد {n}", tm_mv_team:"تحديد الكل: {n}", tm_mv_pick:"اختر رئيس المراجعة الذي سيُنقلون إليه.", tm_mv_same:"كل من حددتهم موجودون بالفعل في فريق {h}.",
+  tm_confirm_move:"نقل {n} إلى فريق {h}؟\n\n{names}\n\nلن تتغير فرق العملاء. من بقي على عميل لدى رئيس مراجعة سابق يظهر بجانبه هناك «ليس من هذا الفريق» حتى يتم استبداله.", tm_moved:"تم النقل إلى فريق {h}: {n}.",
+  tm_moves:"آخر عمليات النقل بين الفرق", tm_mv_date:"التاريخ", tm_mv_from:"من", tm_mv_into:"إلى", tm_mv_by:"تم بواسطة",
+  tm_rest:"موجودون أيضًا في هذا الفريق", tm_rest_note:"ليسوا من فريق رئيس المراجعة. يمكنك إزالتهم، وبعد الحفظ لا يمكن إعادتهم إلا بواسطة أحد الشركاء أصحاب الحصص.",
+  head_limited:"رئيس مراجعة: يرى عملاءه فقط، أيًا كانت الصلاحية المختارة هنا",
+  role_hr_admin:"مسؤول الموارد البشرية (ينقل أفراد المراجعة بين الفرق، بدون عملاء)", rs_hr_admin:"الموارد البشرية",
+  tm_no_staff:"لم تتم إضافة أفراد بعد.", tm_add:"+ إضافة", tm_no_login:"لا يوجد حساب دخول مرتبط بعد", tm_pick_tip:"عرض عملاء هذا الشخص بالأسفل",
+  tm_show_left:"عرض من تركوا العمل ({n})", tm_clients_title:"العملاء المطلوب تحديد فرقهم", tm_clients_of:"عملاء {n}", tm_summary:"تم تحديد فريق سنة {y} لعدد {n} من {t} عميل",
+  tm_elsewhere:"بالإضافة إلى {n} لا يمكنك فتحها هنا", tm_f_all:"كل العملاء", tm_f_none:"بدون فريق", tm_f_left:"بها من ترك العمل", tm_f_off:"بها من ليس من هذا الفريق",
+  tm_no_match:"لا يوجد عملاء مطابقون.", tm_no_clients:"لم يتم توزيع عملاء مراجعة عليك بعد.",
+  tm_copy:"نسخ فرق {y} ({n})", tm_confirm_copy:"نسخ فريق {a} إلى {b} لعدد {n} عميل ليس له فريق في {b}؟ لن يُنسخ من تركوا العمل أو انتقلوا إلى فريق آخر، ولن تتغير الفرق المحددة بالفعل لسنة {b}.", tm_copied:"تم نسخ الفرق لعدد {n} عميل.",
+  tm_tick_prev:"اختيار فريق {y} ({n})", tm_empty_list:"لم تتم إضافة أفراد بعد. يضيفهم رؤساء المراجعة من صفحة «فريق المراجعة».",
+  tm_add_staff:"إضافة فرد لفريق المراجعة", tm_edit_staff:"تعديل بيانات فرد", tm_name:"الاسم بالكامل", tm_grade:"الدرجة", tm_head:"الفريق", tm_mark_left:"ترك العمل", tm_mark_back:"إعادة إلى الفريق",
+  tm_need_head:"اختر رئيس المراجعة الذي يتبعه هذا الشخص.", tm_dup:"{n} موجود بالفعل في القائمة ضمن فريق {h}{s}. هل تريد الحفظ؟",
+  tm_confirm_left:"تسجيل أن {n} ترك العمل؟ لن يمكن إضافته إلى فرق جديدة، وسيبقى ظاهرًا في الفرق السابقة.", tm_left_flag:"في سنة {y}: {c}. ستظهر علامة على هذه الفرق لاختيار بديل.",
+  tm_no_right:"ليس لديك صلاحية تعديل بيانات هذا الشخص.", tm_load_err:"تعذّر تحميل فرق المراجعة: ", tm_retry:"إعادة المحاولة",
+  gr_manager:"مدير", gr_assistant:"مساعد مدير", gr_supervisor:"مشرف", gr_senior:"مراجع أول", gr_semi:"مراجع", gr_junior:"مراجع مبتدئ", gr_trainee:"متدرب",
+  sec_clients:"العملاء", sec_audit:"المراجعة", sec_insights:"التحليلات", sec_compliance:"الامتثال", sec_settings:"الإعدادات",
+  tab_groups:"المجموعات", tab_deadlines:"المواعيد", tab_questionnaires:"الاستبيانات", tab_followups:"متابعة KYC والقبول والاستمرار",
+  lf_partner:"كل الشركاء", lf_risk:"كل مستويات المخاطر", lf_tier:"كل الفئات", lf_no_tier:"بدون فئة", lf_group:"كل المجموعات", lf_no_group:"خارج أي مجموعة", lf_status:"كل الحالات", lf_clear:"مسح عوامل التصفية",
+  list_showing:"عرض {n} من {t}", list_more:"عرض {n} أخرى", list_all:"عرض الكل ({n})",
+  cs_overview:"نظرة عامة", cs_eng:"التكليفات", cs_kyc:"KYC والقبول والاستمرار", cs_letters:"الخطابات الموقّعة",
   dc_title_req:"طلب حذف العميل أو دمجه",
   dc_req_intro:"يُرسَل طلبك إلى الشركاء المساهمين، ولا يُحذف أو يُدمج أي شيء حتى يوافق عليه أحدهم.",
   l_rq_reason:"سبب الطلب *", rq_reason_ph:"مثال: مكرر للعميل #123، أو خطأ في كتابة الاسم",
@@ -1009,7 +1169,10 @@ const CAP={
 // KYC questionnaire permissions are per person (Settings tick-boxes), not per role
 function kycPrep(){const p=state.profile||{};return !!(p.kyc_prepare||p.kyc_approve)}
 function kycSign(){return !!(state.profile||{}).kyc_approve}
+// an audit head sees only their own portfolio, whatever role their login has (the database enforces it), so these are off for them
+const HEAD_OFF=['addClients','editClients','requestRemoval','seeRemovalRequests','seeTiers'];
 function can(c){
+  if(HEAD_OFF.includes(c)&&limitedHead()) return false;
   if(c==='doCompliance') return kycPrep();                                   // prepare questionnaires, upload documents
   if(c==='approveCompliance') return kycSign();                              // sign off: approve / return
   if(c==='viewCompliance') return state.role==='partner'||kycPrep();         // see questionnaires & KYC documents
@@ -1118,6 +1281,7 @@ async function loadAll(){
   {const gr=await sb.from('client_groups').select('*').order('group_code'); data.groups=gr.data||[];}
   {const pp=await sb.from('people').select('*').order('full_name'); data.persons=pp.data||[];}
   {const ud=await sb.rpc('user_directory'); data.people=ud.data||[];}
+  await loadTeams();
   if(can('viewCompliance')){
     const [rv,dc]=await Promise.all([sb.from('compliance_reviews').select('*').order('updated_at',{ascending:false}),sb.from('compliance_documents').select('*').order('uploaded_at')]);
     data.reviews=rv.data||[]; data.docs=dc.data||[];
@@ -1140,6 +1304,10 @@ function setupChrome(){
   $('tabCompliance').classList.toggle('hidden',!can('viewCompliance'));
   $('tabServices').classList.toggle('hidden',!can('seeDashboard'));   // revenue by service: equity partners
   $('tabAlloc').classList.toggle('hidden',!can('assignClients'));     // audit allocation: equity partners
+  $('tabTeam').classList.toggle('hidden',!teamTab());                 // audit team: equity partners, audit heads, managers, HR admins
+  const hr=hrOnly();                                                  // the separate HR role has no clients, so it gets only the audit team page
+  ['list','groups','engagements','alerts','followups'].forEach(x=>document.querySelector(`#tabs .tab[data-tab="${x}"]`).classList.toggle('hidden',hr));
+  document.querySelector('.toolbar').classList.toggle('hidden',hr);
   fillSvcFilter();
   const complianceRole=['compliance','compliance_officer'].includes(state.role);
   if(complianceRole&&can('doCompliance')&&!complianceLanded){complianceLanded=true;setTab('compliance');} // compliance staff land on their portal
@@ -1152,6 +1320,8 @@ function setupChrome(){
   $('tabClients').textContent=t('tab_clients');
   const active=document.querySelector('.tab.active');
   if(!dash && active && active.dataset.tab==='clients') setTab('list');
+  if(hr && !(active&&['team','compliance'].includes(active.dataset.tab))) setTab('team');
+  renderNav();
 }
 
 /* ============ HELPERS ============ */
@@ -1404,7 +1574,9 @@ function computeAlerts(){
 function renderAlerts(){
   const el=$('alertsTable'); if(!el)return;
   const A=computeAlerts();
-  const b=$('alertBadge'); if(b){const n=A.red+A.amber; b.textContent=n; b.classList.toggle('hidden',!n); b.classList.toggle('amber',!A.red);}
+  const badge=(id,red,amber)=>{const b=$(id); if(!b)return; b.textContent=red+amber; b.classList.toggle('hidden',!(red+amber)); b.classList.toggle('amber',!red);};
+  const kr=A.kyc.concat(A.ac).filter(x=>x.level==='red').length;
+  badge('alertBadge',A.overdue.length,A.soon.length); badge('followBadge',kr,A.kyc.length+A.ac.length-kr);
   const dot=l=>`<span class="statusdot" style="background:${{red:'#d64352',yellow:'#e0a81e',grey:'#9aa4b8'}[l]};margin-inline-end:8px;vertical-align:-1px"></span>`;
   const clientCell=c=>`<span class="linkname" onclick="openClient('${c.id}')">${esc(c.name||'—')}</span> <span class="code">#${c.client_code}</span>`;
   const panel=(level,title,count,body)=>`<div class="panel" style="margin-bottom:16px"><h3>${dot(level)}${title} <span class="hint">(${count})</span></h3>${count?body:`<div class="empty">${t('al_none')}</div>`}</div>`;
@@ -1417,15 +1589,15 @@ function renderAlerts(){
   el.innerHTML=
      panel('red',t('al_eng_overdue'),A.overdue.length,engTable(A.overdue,'th_days_over'))
     +panel('yellow',t('al_eng_soon',{n:DUE_SOON_DAYS}),A.soon.length,engTable(A.soon,'th_days_left'))
-    +panel(A.kyc.some(x=>x.level==='red')?'red':'yellow',t('al_kyc'),A.kyc.length,compTable(A.kyc))
-    +panel(A.ac.some(x=>x.level==='red')?'red':'yellow',t('al_ac'),A.ac.length,compTable(A.ac))
     +panel('grey',t('al_nodue'),A.noDue.length,engTable(A.noDue,null));
+  $('followupsTable').innerHTML=panel(A.kyc.some(x=>x.level==='red')?'red':'yellow',t('al_kyc'),A.kyc.length,compTable(A.kyc))
+    +panel(A.ac.some(x=>x.level==='red')?'red':'yellow',t('al_ac'),A.ac.length,compTable(A.ac));
 }
 function statusDot(st){const col={red:'#d64352',yellow:'#e0a81e',green:'#16b685'}[st.level];return `<span class="statusdot" style="background:${col}" title="${esc(st.reasons.join(' · '))}"></span>`}
 function statusCell(c){const st=clientStatus(c);return `<div class="statuscell">${statusDot(st)}<span class="rlabel">${esc(st.reasons[0]||'')}</span></div>`}
 
 /* ============ RENDER ============ */
-function renderAll(){ renderReqBadge(); if(can('seePortfolioDash')){renderStats();renderClients();} if(can('seePortfolioDash')||can('assignClients'))renderPeople(); renderEng(); renderList(); renderAlerts(); if(can('viewCompliance'))renderCompliance(); if(can('seeDashboard'))renderServices(); if(can('assignClients'))renderAllocation(); if(can('manageUsers'))renderUsers(); }
+function renderAll(){ renderReqBadge(); if(can('seePortfolioDash')){renderStats();renderClients();} if(can('seePortfolioDash')||can('assignClients'))renderPeople(); renderEng(); renderList(); renderAlerts(); if(can('viewCompliance'))renderCompliance(); if(can('seeDashboard'))renderServices(); if(can('assignClients'))renderAllocation(); if(teamTab())renderTeam(); if(can('manageUsers'))renderUsers(); }
 
 function renderStats(){
   const el=$('stats'); const clients=data.clients.length;
@@ -1531,41 +1703,68 @@ function clientTierCell(c){const u=tiers().byClient[c.id];return u?tierBadge(u.t
 
 /* ---- client list: by company or by group, with grouping tools ---- */
 let listView='company', listOpen=new Set(), showSingles=false, showSuggest=true; const listSel=new Set();
-function setListView(v){listView=v;renderList();}
+// the client list's own filters (services and the search box also apply); rows load 50 at a time
+const LF={partner:'',risk:'',tier:'',group:'',status:''}; let listLimit=50, listKey='';
+function setLF(k,v){LF[k]=v;renderList();}
+function lfOn(){return Object.values(LF).some(Boolean)}
+function clearLF(){Object.keys(LF).forEach(k=>LF[k]='');$('svcDept').value='';$('svcMode').classList.add('hidden');$('search').value='';renderAll();}
+function listFilterOk(c){
+  if(LF.partner&&(LF.partner==='__none'?c.partner_person:c.partner_person!==LF.partner))return false;
+  if(LF.risk&&clientRisk(c).level!==LF.risk)return false;
+  if(LF.tier){const u=tiers().byClient[c.id], tr=u&&u.tier; if(LF.tier==='__none'?tr:tr!==LF.tier)return false;}
+  if(LF.group&&(LF.group==='__none'?c.group_id:c.group_id!==LF.group))return false;
+  if(LF.status&&clientStatus(c).level!==LF.status)return false;
+  return true;
+}
+function fillListFilters(){
+  const o=(v,l)=>`<option value="${esc(v)}">${esc(l)}</option>`;
+  const fill=(k,show,all,opts)=>{const el=$('lf_'+k); el.classList.toggle('hidden',!show); if(!show){LF[k]='';return}
+    el.innerHTML=o('',all)+opts.join(''); el.value=LF[k]; if(el.value!==LF[k]){LF[k]='';el.value='';} el.classList.toggle('on',!!LF[k]);};
+  const pp=[...new Set(data.clients.map(c=>c.partner_person).filter(Boolean))].map(id=>[id,personName(id)||'—']).sort((a,b)=>a[1].localeCompare(b[1]));
+  const gs=(data.groups||[]).slice().sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  fill('partner',true,t('lf_partner'),pp.map(x=>o(x[0],x[1])).concat(o('__none',t('not_assigned'))));
+  fill('risk',can('seePortfolioDash'),t('lf_risk'),['High','Medium','Low'].map(r=>o(r,t('risk_'+r.toLowerCase()))));
+  fill('tier',can('seeTiers'),t('lf_tier'),['A','B','C'].map(x=>o(x,t('th_tier')+' '+x)).concat(o('__none',t('lf_no_tier'))));
+  fill('group',gs.length>0,t('lf_group'),gs.map(g=>o(g.id,g.name)).concat(o('__none',t('lf_no_group'))));
+  fill('status',true,t('lf_status'),[['red','st_action'],['yellow','st_renewal'],['green','st_ready']].map(x=>o(x[0],t(x[1]))));
+  $('lfClear').classList.toggle('hidden',!(lfOn()||$('svcDept').value||searchTerm()));
+}
 function listToggle(id,on){on?listSel.add(id):listSel.delete(id);renderList();}
 function listSelectAll(ids,on){ids.split(',').filter(Boolean).forEach(id=>on?listSel.add(id):listSel.delete(id));renderList();}
 function renderList(){
-  const el=$('listTable'); const list=filteredClients();
+  const el=$('listTable'); fillListFilters();
+  const list=filteredClients().filter(listFilterOk);
+  const key=JSON.stringify([searchTerm(),$('svcDept').value,$('svcMode').value,LF]); if(key!==listKey){listKey=key;listLimit=50;}
   const fp=formerPanel(), edit=can('editClients'), tierOn=can('seeTiers');
   [...listSel].forEach(id=>{if(!list.some(c=>c.id===id))listSel.delete(id);});
   const nG=(data.groups||[]).length;
-  const bar=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:0 16px 10px">
-    <span class="hint">${t('list_count',{n:list.length})}${nG?' · '+t('n_groups',{n:nG}):''}${(data.formerClients||[]).length?' · '+t('list_former_note',{n:data.formerClients.length}):''}</span>
-    <span class="rankmode" style="display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:600">${t('view_by')}
-      <button class="${listView==='company'?'primary':''}" onclick="setListView('company')">${t('view_company')}</button>
-      <button class="${listView==='group'?'primary':''}" onclick="setListView('group')">${t('view_group')}</button></span></div>
+  $('listTitle').textContent=t(listView==='group'?'tab_groups':'tab_list');
+  el.classList.remove('hasbar');
+  const bar=`<div style="padding:0 16px 10px" class="hint"><b style="color:var(--ink)">${t('list_showing',{n:list.length,t:data.clients.length})}</b>${nG?' · '+t('n_groups',{n:nG}):''}${(data.formerClients||[]).length?' · '+t('list_former_note',{n:data.formerClients.length}):''}</div>
     ${tierOn?`<div class="hint" style="padding:0 16px 10px">${tierSummary()}</div>`:''}`;
   if(listView==='group'){el.innerHTML=bar+renderGroupView(list)+fp;return}
   if(!list.length){el.innerHTML=bar+'<div class="empty">'+t('no_clients')+'</div>'+fp;return}
-  const assign=can('assignClients'), ids=list.map(c=>c.id), allSel=ids.length&&ids.every(id=>listSel.has(id));
+  // "select all" ticks only the rows on screen, never the ones not loaded yet
+  const shown=list.slice(0,listLimit), assign=can('assignClients'), ids=shown.map(c=>c.id), allSel=ids.length&&ids.every(id=>listSel.has(id));
   const gOpts=(data.groups||[]).slice().sort((a,b)=>(a.group_code||'').localeCompare(b.group_code||'',undefined,{numeric:true})).map(g=>`<option value="${g.id}">${esc(g.group_code)} — ${esc(g.name)}</option>`).join('');
   const bulk=edit&&listSel.size?`<div class="panel movebar" style="margin:0 0 10px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px">
       <b>${t('n_selected',{n:listSel.size})}</b> → ${t('add_to_group')}
       <select onchange="if(this.value)addSelToGroup(this.value)"><option value="">${t('choose_group')}</option><option value="__new">${t('new_group_opt')}</option>${gOpts}</select>
       <button onclick="addSelToGroup(null)">${t('remove_from_group')}</button>
       <button onclick="listSel.clear();renderList()">${t('clear_sel')}</button></div></div>`:'';
-  el.innerHTML=bar+bulk+`<table><thead><tr>${edit?`<th><input type="checkbox" ${allSel?'checked':''} onchange="listSelectAll('${ids.join(',')}',this.checked)"></th>`:''}${tierOn?`<th>${t('th_tier')}</th>`:''}<th>${t('th_readiness')}</th><th>${t('th_industry')}</th><th>${t('th_classification')}</th><th>${t('th_services')}</th><th>${t('th_code')}</th><th>${t('th_client')}</th><th class="num">${t('th_engagements')}</th><th></th></tr></thead><tbody>${
-    list.map(c=>{const svc=[...new Set(engForClient(c.id).map(e=>e.service_line).filter(Boolean))];
+  el.classList.toggle('hasbar',!!bulk);
+  const more=list.length-shown.length;
+  el.innerHTML=bar+bulk+`<table><thead><tr>${edit?`<th><input type="checkbox" ${allSel?'checked':''} onchange="listSelectAll('${ids.join(',')}',this.checked)"></th>`:''}<th>${t('th_code')}</th><th>${t('th_client')}</th>${tierOn?`<th>${t('th_tier')}</th>`:''}<th class="hide-sm">${t('th_readiness')}</th><th class="hide-sm">${t('th_services')}</th><th class="num hide-sm">${t('th_engagements')}</th><th></th></tr></thead><tbody>${
+    shown.map(c=>{const eng=engForClient(c.id), svc=[...new Set(eng.map(e=>e.service_line).filter(Boolean))];
     return `<tr>${edit?`<td><input type="checkbox" ${listSel.has(c.id)?'checked':''} onchange="listToggle('${c.id}',this.checked)"></td>`:''}
-      ${tierOn?`<td style="white-space:nowrap">${clientTierCell(c)}</td>`:''}
-      <td>${statusCell(c)}</td>
-      <td>${esc(c.industry||'—')}</td>
-      <td>${ctChips(c.client_types)}</td>
-      <td>${svc.length?svc.map(s=>`<span class="chip">${esc(s)}</span>`).join(''):'—'}</td>
       <td class="code">${c.client_code}</td>
-      <td><span class="linkname" onclick="openClient('${c.id}')">${esc(c.name)}</span>${groupChip(groupOf(c))}${firstAuditBadge(c)}${distLine(c)}</td>
-      <td class="num">${engForClient(c.id).length}</td>
-      <td class="rowact">${edit?`<button onclick="openClientModal('${c.id}')">${t('edit')}</button>`:''}${assign?`<button onclick="openAssign('${c.id}')">${t('assign')}</button>`:''}</td></tr>`;}).join('')}</tbody></table>${fp}`;
+      <td><span class="linkname" onclick="openClient('${c.id}')">${esc(c.name)}</span>${groupChip(groupOf(c))}${firstAuditBadge(c)}<div class="sub2">${[c.industry,ctStr(c.client_types)].filter(Boolean).map(esc).join(' · ')}</div>${distLine(c)}</td>
+      ${tierOn?`<td style="white-space:nowrap">${clientTierCell(c)}</td>`:''}
+      <td class="hide-sm">${statusCell(c)}</td>
+      <td class="hide-sm">${svc.length?svc.map(x=>`<span class="chip">${esc(x)}</span>`).join(''):'—'}</td>
+      <td class="num hide-sm">${eng.length}</td>
+      <td class="rowact">${edit?`<button onclick="openClientModal('${c.id}')">${t('edit')}</button>`:''}${assign?` <button onclick="openAssign('${c.id}')">${t('assign')}</button>`:''}</td></tr>`;}).join('')}</tbody></table>
+    ${more>0?`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px"><button onclick="listLimit+=50;renderList()">${t('list_more',{n:Math.min(50,more)})}</button><button class="ghost" onclick="listLimit=1e6;renderList()">${t('list_all',{n:list.length})}</button></div>`:''}${fp}`;
 }
 function tierSummary(){
   const T=tiers(), n=lv=>T.units.filter(u=>u.tier===lv), sum=l=>l.reduce((s,u)=>s+u.fees,0);
@@ -1577,7 +1776,7 @@ function renderGroupView(list){
   const inList=new Set(list.map(c=>c.id));
   const yr=tierYear(), fees=c=>feesOf(c,yr);
   const groups=(data.groups||[]).map(g=>({g,members:groupMembers(g.id).filter(c=>inList.has(c.id)),all:groupMembers(g.id)}))
-    .filter(x=>x.members.length||(!q&&!($('svcDept')||{}).value)||(x.g.name||'').toLowerCase().includes(q)||(x.g.group_code||'').toLowerCase().includes(q));
+    .filter(x=>x.members.length||(!q&&!lfOn()&&!($('svcDept')||{}).value)||(q&&((x.g.name||'').toLowerCase().includes(q)||(x.g.group_code||'').toLowerCase().includes(q))));
   const order={A:0,B:1,C:2};
   groups.sort((a,b)=>{const ua=T.byGroup[a.g.id]||{},ub=T.byGroup[b.g.id]||{};
     return tierOn?((order[ua.tier]??3)-(order[ub.tier]??3))||((ub.fees||0)-(ua.fees||0))||(a.g.group_code||'').localeCompare(b.g.group_code||'',undefined,{numeric:true})
@@ -1899,7 +2098,9 @@ async function emailApprovers(r){
 }
 
 /* ---- client page ---- */
-function openClient(id){viewClientId=id;viewGroupId=null;viewReviewId=null;clientYearFilter=null;$('mainView').classList.add('hidden');$('clientView').classList.remove('hidden');renderClient();window.scrollTo(0,0);}
+let clientSec='overview';   // which part of the client page is open
+function setClientSec(k){clientSec=k;renderClient();}
+function openClient(id){clientSec='overview';viewClientId=id;viewGroupId=null;viewReviewId=null;clientYearFilter=null;$('mainView').classList.add('hidden');$('clientView').classList.remove('hidden');renderClient();window.scrollTo(0,0);}
 function setClientYear(v){clientYearFilter=v;renderClient();}
 function closeClient(){viewClientId=null;viewGroupId=null;viewReviewId=null;reviewWorking=null;$('clientView').classList.add('hidden');$('mainView').classList.remove('hidden');}
 function renderClient(){
@@ -1924,52 +2125,58 @@ function renderClient(){
       <td>${e.letter_signed?('<span class="badge green">'+t('signed')+'</span>'):('<span class="badge red">'+t('not_signed')+'</span>')}</td>
       <td>${e.letter_signed?fmtDate(e.letter_signed_date):'—'}</td>
       <td>${e.letter_file?`📎 <a href="#" onclick="openLetter('${esc(e.letter_file)}');return false">${t('view_file')}</a>`:'—'}</td></tr>`).join('');
+  const fact=(l,v)=>`<div class="f"><span class="l">${l}</span>${v}</div>`;
   $('clientView').innerHTML=`
    <button class="backbtn" onclick="closeClient()">${t('back')}</button>
-   ${c.former?`<div class="panel" style="margin-bottom:12px;padding:10px 16px;border-inline-start:4px solid #b23b3b;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span><b>${t('former_banner')}</b>${c.former_at?` <span class="hint">${t('former_since',{d:fmtDate(String(c.former_at).slice(0,10))})}</span>`:''}</span>${can('editClients')?`<button onclick="setFormer('${c.id}',false)">${t('reactivate')}</button>`:''}</div>`:''}
+   ${c.former?`<div class="panel" style="margin-bottom:12px;padding:10px 16px;border-inline-start:4px solid #8a94a8;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span><b>${t('former_banner')}</b>${c.former_at?` <span class="hint">${t('former_since',{d:fmtDate(String(c.former_at).slice(0,10))})}</span>`:''}</span>${can('editClients')?`<button onclick="setFormer('${c.id}',false)">${t('reactivate')}</button>`:''}</div>`:''}
    ${reqClientBanner(c)}
    <div class="panel" style="margin-bottom:16px"><div style="padding:18px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
      <div style="display:flex;gap:14px;align-items:flex-start">${c.logo_file?`<img id="clientLogoImg" class="clogo" alt="${esc(c.name)}">`:''}<div><h2 style="margin:0;font-size:20px"><span class="code">#${c.client_code}</span> ${esc(c.name)}${groupOf(c)?`<span style="font-size:13px"> ${groupChip(groupOf(c))} <span class="hint">${esc(groupOf(c).name)}</span></span>`:''}</h2>
-       <div class="sub2">${[c.industry,ctStr(c.client_types),c.legal_structure,contract,c.year_end_month?t('ye_short',{d:yeLabel(c.year_end_month)}):''].filter(Boolean).map(esc).join(' · ')}${firstAuditBadge(c)}</div>${distLine(c)}
-       ${can('seePortfolioDash')?`<div class="sub2" style="margin-top:4px">${t('th_risk')}: ${riskBadge(c)} <span class="hint">${esc(clientRisk(c).factors.join(' · '))}</span></div>`:''}
-       ${can('seeTiers')&&!c.former?`<div class="sub2" style="margin-top:4px">${t('th_tier')}: ${clientTierCell(c)} <span class="hint">${t('tier_basis',{y:tierYearLabel()})}</span></div>`:''}
+       <div class="sub2">${[c.industry,ctStr(c.client_types),c.legal_structure,contract].filter(Boolean).map(esc).join(' · ')}</div>
        ${c.notes?`<div class="sub2" style="margin-top:6px">${esc(c.notes)}</div>`:''}
        ${c.logo_file?`<div class="sub2" style="margin-top:6px"><a href="#" onclick="downloadLogo('${c.id}');return false">${t('download_logo')}</a></div>`:''}</div></div>
      <div style="display:flex;gap:8px;align-items:flex-start">${canRemove()?`<button class="del" onclick="openDelClient('${c.id}')">${t('dc_btn')}</button>`:''}${can('editClients')?`<button onclick="openClientModal('${c.id}')">${t('edit_client')}</button>`:''}
        <button class="primary" onclick="openEngModal('${c.id}',null)">${t('add_eng')}</button></div>
    </div></div>
-   <div class="panel" style="margin-bottom:16px"><h3>${t('onboarding_title')}</h3><div style="padding:16px 20px">
-     <div style="margin-bottom:14px"><span class="badge ${st.level}">${t(badgeLabel)}</span></div>
+   <div class="panel cstrip"><div class="facts">
+       <div class="f"><span class="l">#${c.client_code}</span>${esc(c.name)}</div>
+       ${fact(t('dist_partner'),esc(personName(c.partner_person)||t('not_assigned')))}${fact(t('dist_incharge'),esc(personName(c.incharge_person)||t('not_assigned')))}
+       ${can('seePortfolioDash')?fact(t('th_risk'),riskBadge(c)):''}${can('seeTiers')&&!c.former?fact(t('th_tier'),clientTierCell(c)):''}
+       ${fact(t('th_ye'),esc(yeLabel(c.year_end_month)||'—'))}${c.first_audit_year?fact(t('th_first_audit'),`<span class="badge fa">${esc(firstAuditLabel(c))}</span>`):''}</div>
+     <div class="csecs">${[['overview',t('cs_overview')],['engagements',`${t('cs_eng')} (${eng.length})`],['kyc',t('cs_kyc')],['letters',`${t('cs_letters')} (${eng.filter(e=>e.letter_signed).length}/${eng.length})`]].map(x=>`<button class="${clientSec===x[0]?'active':''}" onclick="setClientSec('${x[0]}')">${x[1]}</button>`).join('')}</div></div>
+   ${clientSec==='overview'?`<div class="panel" style="margin-bottom:16px"><h3>${t('onboarding_title')}</h3><div style="padding:16px 20px">
+     <div style="margin-bottom:10px"><span class="badge ${st.level}">${t(badgeLabel)}</span></div>
+     <div style="font-weight:700;margin:0 0 4px">${t('outstanding')}</div>
+     ${st.level==='green'?`<div class="hint">${t('all_clear')}</div>`:`<ul style="margin:4px 0 0;padding-inline-start:18px">${st.reasons.map(r=>'<li class="rlabel" style="font-size:12.5px">'+esc(r)+'</li>').join('')}</ul>`}
+   </div></div>
+   ${fin?`<div class="stats" style="margin-top:0">
+     <div class="card"><div class="lbl">${t('open_revenue')}</div><div class="val">${money(openEgp)}</div><div class="sub">${fx?moneyCcy(open.reduce((s,e)=>s+(+e.revenue||0),0),ccy):t('open_engs_sub')}</div></div>
+     <div class="card"><div class="lbl">${t('lifetime_revenue')}</div><div class="val">${money(totalEgp)}</div><div class="sub">${t('n_engagements',{n:eng.length})}</div></div>
+     <div class="card"><div class="lbl">${t('open_word')}</div><div class="val">${open.length}</div><div class="sub">${t('n_closed',{n:closed.length})}</div></div>
+   </div>`:''}`:''}
+   ${clientSec==='engagements'?`<div class="panel" style="margin-bottom:16px">
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-inline-end:16px">
+       <h3 style="border-bottom:none">${t('open_engagements')}</h3>
+       <label style="font-size:12.5px;display:flex;align-items:center;gap:6px;font-weight:600">${t('l_view_year')} ${yearSel}</label>
+     </div>${engRows(openY,ccy,rate,fin)}</div>
+   ${closedY.length?`<div class="panel"><h3>${t('closed_engagements')}</h3>${engRows(closedY,ccy,rate,fin)}</div>`:''}`:''}
+   ${clientSec==='kyc'?`<div class="panel" style="margin-bottom:16px"><h3>${t('cs_kyc')}</h3><div style="padding:16px 20px">
      <div class="stats" style="margin:0 0 12px">
        <div class="card"><div class="lbl">${t('l_kyc_completed')}</div><div class="val" style="font-size:16px">${c.kyc_completed?t('yes'):t('no')}</div></div>
        <div class="card"><div class="lbl">${t('l_kyc_date')}</div><div class="val" style="font-size:16px">${fmtDate(c.kyc_last_review)}</div></div>
        <div class="card"><div class="lbl">${t('kyc_next')}</div><div class="val" style="font-size:16px">${fmtDate(nextDue)}</div></div>
      </div>
-     <div class="stats" style="margin:0 0 12px">
+     <div class="stats" style="margin:0">
        <div class="card"><div class="lbl">${t('l_ac_completed')}</div><div class="val" style="font-size:16px">${c.ac_completed?t('yes'):t('no')}</div></div>
        <div class="card"><div class="lbl">${t('l_ac_date')}</div><div class="val" style="font-size:16px">${fmtDate(c.ac_date)}</div></div>
        <div class="card"><div class="lbl">${t('ac_next')}</div><div class="val" style="font-size:16px">${fmtDate(clientAcDue(c))}</div></div>
-     </div>
-     <div style="font-weight:700;margin:6px 0">${t('letters_title')}</div>
-     ${eng.length?`<table><thead><tr><th class="num">${t('th_year')}</th><th>${t('th_service_line')}</th><th>${t('th_letter')}</th><th>${t('l_letter_date')}</th><th>${t('th_file')}</th></tr></thead><tbody>${lettersRows}</tbody></table>`:`<div class="hint">${t('no_eng_add')}</div>`}
-     <div style="font-weight:700;margin:14px 0 4px">${t('outstanding')}</div>
-     ${st.level==='green'?`<div class="hint">${t('all_clear')}</div>`:`<ul style="margin:4px 0 0;padding-inline-start:18px">${st.reasons.map(r=>'<li class="rlabel" style="font-size:12.5px">'+esc(r)+'</li>').join('')}</ul>`}
-   </div></div>
+     </div></div></div>
    ${can('viewCompliance')?`<div class="panel" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-inline-end:16px">
        <h3>${t('compliance_q')}</h3>
        ${can('doCompliance')?`<div style="display:flex;gap:8px"><button onclick="startReview('${c.id}','kyc',null)">${t('start_kyc')}</button><button onclick="startReview('${c.id}','ac',null)">${t('start_ac')}</button></div>`:''}</div>
-     ${reviewTable((data.reviews||[]).filter(r=>r.client_id===c.id||(r.group_id&&r.group_id===c.group_id)),t('no_questionnaires'))}</div>`:''}
-   ${fin?`<div class="stats" style="margin-top:0">
-     <div class="card"><div class="lbl">${t('open_revenue')}</div><div class="val">${money(openEgp)}</div><div class="sub">${fx?moneyCcy(open.reduce((s,e)=>s+(+e.revenue||0),0),ccy):t('open_engs_sub')}</div></div>
-     <div class="card"><div class="lbl">${t('lifetime_revenue')}</div><div class="val">${money(totalEgp)}</div><div class="sub">${t('n_engagements',{n:eng.length})}</div></div>
-     <div class="card"><div class="lbl">${t('open_word')}</div><div class="val">${open.length}</div><div class="sub">${t('n_closed',{n:closed.length})}</div></div>
-   </div>`:''}
-   <div class="panel" style="margin-bottom:16px">
-     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px">
-       <h3 style="margin:0">${t('open_engagements')}</h3>
-       <label style="font-size:12.5px;display:flex;align-items:center;gap:6px;font-weight:600">${t('l_view_year')} ${yearSel}</label>
-     </div>${engRows(openY,ccy,rate,fin)}</div>
-   ${closedY.length?`<div class="panel"><h3>${t('closed_engagements')}</h3>${engRows(closedY,ccy,rate,fin)}</div>`:''}`;
+     ${reviewTable((data.reviews||[]).filter(r=>r.client_id===c.id||(r.group_id&&r.group_id===c.group_id)),t('no_questionnaires'))}</div>`:''}`:''}
+   ${clientSec==='letters'?`<div class="panel" style="margin-bottom:16px"><h3>${t('letters_title')}</h3>
+     ${eng.length?`<table><thead><tr><th class="num">${t('th_year')}</th><th>${t('th_service_line')}</th><th>${t('th_letter')}</th><th>${t('l_letter_date')}</th><th>${t('th_file')}</th></tr></thead><tbody>${lettersRows}</tbody></table>`:`<div class="empty">${t('no_eng_add')}</div>`}</div>`:''}`;
   if(c.logo_file)fillLogo($('clientLogoImg'),c.logo_file);
 }
 function engRows(list,ccy,rate,fin){
@@ -1992,7 +2199,7 @@ function engRows(list,ccy,rate,fin){
 }
 
 /* ---- settings / users ---- */
-function roleOptions(sel){return ['partner','partner_ne','finance','office_admin','manager','compliance','compliance_officer','none'].map(r=>`<option value="${r}" ${sel===r?'selected':''}>${t('role_'+r)}</option>`).join('');}
+function roleOptions(sel){return ['partner','partner_ne','finance','office_admin','manager','compliance','compliance_officer','hr_admin','none'].filter(r=>r!=='hr_admin'||data.teamReady||sel===r).map(r=>`<option value="${r}" ${sel===r?'selected':''}>${t('role_'+r)}</option>`).join('');}
 function renderUsers(){
   const el=$('usersTable'); if(!el)return;
   const pending=data.invites||[];
@@ -2014,15 +2221,15 @@ function renderUsers(){
     </div>`:''}
     <div>
       <div style="font-weight:700;padding:14px 18px 6px">${t('active_users',{n:data.profiles.length})}</div>
-      <table><thead><tr><th>${t('th_name_email')}</th><th>${t('th_role')}</th><th>${t('th_active')}</th><th title="${esc(t('kyc_access_tip'))}">${t('th_kyc_access')}</th><th title="${esc(t('kyc_signoff_tip'))}">${t('th_kyc_signoff')}</th><th></th></tr></thead><tbody>${
+      <div style="overflow-x:auto"><table><thead><tr><th>${t('th_name_email')}</th><th>${t('th_role')}</th><th>${t('th_active')}</th><th title="${esc(t('kyc_access_tip'))}">${t('th_kyc_access')}</th><th title="${esc(t('kyc_signoff_tip'))}">${t('th_kyc_signoff')}</th>${data.teamReady?`<th title="${esc(t('hr_tip'))}">${t('th_hr')}</th>`:''}<th></th></tr></thead><tbody>${
         data.profiles.slice().sort((a,b)=>(a.email||'').localeCompare(b.email||'')).map(p=>`<tr>
           <td><strong>${esc(p.full_name||p.email)}</strong>${p.id===state.user.id?' <span class="chip">'+t('you')+'</span>':''}<div class="sub2">${esc(p.email||'')}</div></td>
-          <td><select onchange="setRole('${p.id}',this.value)" ${p.id===state.user.id?'disabled':''}>${roleOptions(p.role)}</select></td>
+          <td><select style="max-width:230px" onchange="setRole('${p.id}',this.value)" ${p.id===state.user.id?'disabled':''}>${roleOptions(p.role)}</select>${data.teamReady&&!['partner','partner_ne','none'].includes(p.role)&&(data.persons||[]).some(x=>x.active&&x.audit_signer&&x.user_id===p.id)?`<div class="sub2" style="max-width:260px">${t('head_limited')}</div>`:''}</td>
           <td><input type="checkbox" ${p.active?'checked':''} ${p.id===state.user.id?'disabled':''} onchange="setActive('${p.id}',this.checked)"></td>
           <td><input type="checkbox" ${(p.kyc_prepare||p.kyc_approve)?'checked':''} ${p.kyc_approve?'disabled title="'+esc(t('signoff_implies'))+'"':''} onchange="setKycPerm('${p.id}','kyc_prepare',this.checked)"></td>
-          <td><input type="checkbox" ${p.kyc_approve?'checked':''} onchange="setKycPerm('${p.id}','kyc_approve',this.checked)"></td>
-          <td class="rowact">${p.id===state.user.id?'':`<button class="del" onclick="deleteUser('${p.id}')">${t('delete_user')}</button>`}</td></tr>`).join('')}</tbody></table>
-      <div class="hint" style="padding:8px 18px">${t('kyc_perm_hint')}</div>
+          <td><input type="checkbox" ${p.kyc_approve?'checked':''} onchange="setKycPerm('${p.id}','kyc_approve',this.checked)"></td>${data.teamReady?`<td>${hrTick(p)}</td>`:''}
+          <td class="rowact">${p.id===state.user.id?'':`<button class="del" onclick="deleteUser('${p.id}')">${t('delete_user')}</button>`}</td></tr>`).join('')}</tbody></table></div>
+      <div class="hint" style="padding:8px 18px">${t('kyc_perm_hint')}</div>${data.teamReady?`<div class="hint" style="padding:0 18px 8px">${t('hr_perm_hint')}</div>`:''}
     </div>
     <div class="hint" style="padding:12px 18px">${t('users_hint')}</div>
     ${renderPeopleAdmin()}
@@ -2086,6 +2293,12 @@ async function deleteUser(id){
   const {error}=await sb.rpc('admin_delete_user',{target:id});
   if(error){alert(t('a_could_not_save')+error.message);return}
   await refresh(); alert(t('user_deleted',{name:p.full_name||p.email}));
+}
+// HR access on top of someone's normal role; equity partners and the HR admin role already have it, audit heads can't have it
+function hrTick(p){
+  const inRole=p.role==='partner'||p.role==='hr_admin', head=p.role!=='partner'&&(data.persons||[]).some(x=>x.active&&x.audit_signer&&x.user_id===p.id);
+  const tip=head?t('hr_not_head'):inRole?t('hr_in_role'):t('hr_tip');
+  return `<input type="checkbox" aria-label="${esc(t('th_hr')+': '+(p.full_name||p.email))}" title="${esc(tip)}" ${!head&&(inRole||p.hr_moves)?'checked':''} ${head||inRole||p.role==='none'?'disabled':''} onchange="setKycPerm('${p.id}','hr_moves',this.checked)">`;
 }
 async function setKycPerm(id,field,on){
   const {error}=await sb.from('profiles').update({[field]:on}).eq('id',id);
@@ -2675,7 +2888,6 @@ function riskBadge(c){const r=clientRisk(c);
 /* ---- audit allocation (equity partners) ---- */
 let allocCell=null, allocShowAll=false, allocShowRemoved=false; const allocSel=new Set();
 function auditSigners(){return (data.persons||[]).filter(p=>p.audit_signer&&p.active).sort((a,b)=>(a.full_name||'').localeCompare(b.full_name||''));}
-function initials(n){return (n||'').split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,3).toUpperCase()}
 function hasAudit(c){return engForClient(c.id).some(e=>deptOf(e.service_line)==='Audit & Assurance')}
 // on the audit page by default: audit engagement, allocated to an audit signer, or no engagements recorded yet (treated as audit);
 // hidden only when its recorded engagements are all non-audit (tax / legal / other) and it isn't allocated to a signer
@@ -2718,17 +2930,26 @@ function renderAllocation(){
   list=list.slice().sort((a,b)=>(order[risk[a.id].level]-order[risk[b.id].level])||(auditRev(b)-auditRev(a))||(a.name||'').localeCompare(b.name||''));
   const ids=list.map(c=>c.id), allSel=ids.length&&ids.every(id=>allocSel.has(id));
   const flagBtn=(c,f,lbl)=>{const on=(c.client_types||[]).includes(f);return `<span class="flag${on?' on':''}" title="${esc(t('flag_toggle'))}" onclick="toggleClientFlag('${c.id}','${f}')">${lbl}</span>`;};
-  const rows=list.slice(0,400).map(c=>{const r=risk[c.id];
-    return `<tr><td><input type="checkbox" ${allocSel.has(c.id)?'checked':''} onchange="allocToggle('${c.id}',this.checked)"></td>
-      <td>${riskBadge(c)}</td><td class="code">${c.client_code}</td>
-      <td><span class="linkname" onclick="openClient('${c.id}')">${esc(c.name)}</span>${groupChip(groupOf(c))}<div class="sub2">${esc(c.industry||'')}</div></td>
-      <td style="white-space:nowrap">${flagBtn(c,'Listed',t('flag_listed_s'))}${flagBtn(c,'FRA Regulated','FRA')}${flagBtn(c,'PIE','PIE')}</td>
-      <td><select class="yesel" onchange="setYearEnd(['${c.id}'],this.value)">${yeOptions(c.year_end_month)}</select></td>
-      <td><select class="yesel" title="${esc(t('fa_tip'))}" onchange="setFirstAudit(['${c.id}'],this.value)"${c.first_audit_year?' style="background:#efe9fb;color:#5b3fa8;font-weight:700"':''}>${firstAuditOptions(c.year_end_month,c.first_audit_year,true)}</select></td>
+  const team=teamOn(), nCols=5+(fin?1:0)+(team?1:0);
+  // someone who isn't an audit signer can still hold a client: keep them in the list so the dropdown shows the truth
+  const partnerSel=c=>{const cur=c.partner_person||'';
+    return `<select class="alsel" aria-label="${esc(t('alloc_for',{n:c.name}))}" onchange="allocPartner('${c.id}',this.value)"><option value="">${t('not_assigned')}</option>${
+      signers.map(p=>`<option value="${p.id}"${cur===p.id?' selected':''}>${esc(p.full_name)}</option>`).join('')}${cur&&!sIds.has(cur)?`<option value="${cur}" selected>${esc(personName(cur)||t('alloc_other'))}</option>`:''}</select>`;};
+  const rows=list.slice(0,400).map(c=>{const ty=c.client_types||[], open=allocMoreId===c.id;
+    const facts=[ty.includes('Listed')?t('flag_listed_s'):'',ty.includes('FRA Regulated')?'FRA':'',ty.includes('PIE')?'PIE':'',c.year_end_month?t('ye_short',{d:yeLabel(c.year_end_month)}):t('ye_missing')].filter(Boolean).join(' · ');
+    return `<tr><td><input type="checkbox" aria-label="${esc(c.name)}" ${allocSel.has(c.id)?'checked':''} onchange="allocToggle('${c.id}',this.checked)"></td>
+      <td>${riskBadge(c)}</td>
+      <td><span class="code">#${c.client_code}</span> <span class="linkname" onclick="openClient('${c.id}')">${esc(c.name)}</span>${groupChip(groupOf(c))}${firstAuditBadge(c)}<div class="sub2">${esc(facts)}</div></td>
       ${fin?`<td class="num money">${money(auditRev(c))}</td>`:''}
-      <td style="white-space:nowrap">${signers.map(p=>`<button class="sgn${c.partner_person===p.id?' on':''}" title="${esc(p.full_name)}" onclick="${c.partner_person===p.id?`unassignAudit('${c.id}')`:`assignAudit(['${c.id}'],'${p.id}')`}">${esc(initials(p.full_name))}</button>`).join('')}
-        ${c.partner_person&&!sIds.has(c.partner_person)?`<div class="hint">${esc(personName(c.partner_person))}</div>`:''}</td>
-      <td class="rowact"><button onclick="openRiskOverride('${c.id}')">${t('risk_override_btn')}</button> <button onclick="openAuditRemove(['${c.id}'])">${t('alloc_remove_btn')}</button></td></tr>`;}).join('');
+      <td>${partnerSel(c)}</td>${team?`<td>${teamBtn(c)}</td>`:''}
+      <td class="rowact"><button class="morebtn" id="am_${c.id}" aria-expanded="${open}" aria-label="${esc(t('more_for',{n:c.name}))}" title="${esc(t('more_tip'))}" onclick="allocMore('${c.id}')">⋯</button></td></tr>${
+      open?`<tr class="morerow"><td></td><td colspan="${nCols-1}"><div class="morebox">
+        <label class="rlabel">${t('th_ye')} <select class="yesel" onchange="setYearEnd(['${c.id}'],this.value)">${yeOptions(c.year_end_month)}</select></label>
+        <label class="rlabel" title="${esc(t('fa_tip'))}">${t('th_first_audit')} <select class="yesel" onchange="setFirstAudit(['${c.id}'],this.value)"${c.first_audit_year?' style="background:#efe9fb;color:#5b3fa8;font-weight:700"':''}>${firstAuditOptions(c.year_end_month,c.first_audit_year,true)}</select></label>
+        <span style="white-space:nowrap">${flagBtn(c,'Listed',t('flag_listed_s'))}${flagBtn(c,'FRA Regulated','FRA')}${flagBtn(c,'PIE','PIE')}</span>
+        <button onclick="openRiskOverride('${c.id}')">${t('risk_change')}</button>
+        <button class="del" onclick="openAuditRemove(['${c.id}'])">${t('alloc_remove_sel')}</button>
+        ${c.industry?`<span class="hint">${esc(c.industry)}</span>`:''}</div></td></tr>`:''}`;}).join('');
   const bulk=allocSel.size?`<div class="panel movebar"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px">
       <b>${t('n_selected',{n:allocSel.size})}</b> → ${t('assign_to')} ${signers.map(p=>`<button class="primary" onclick="assignAudit([...allocSel],'${p.id}')">${esc(p.full_name)}</button>`).join(' ')}
       <button onclick="assignAudit([...allocSel],null)">${t('dist_none')}</button> <button onclick="openAuditRemove([...allocSel])">${t('alloc_remove_sel')}</button>
@@ -2741,7 +2962,6 @@ function renderAllocation(){
         <td>${esc(t('ar_r_'+(c.audit_excluded_reason||'other')))}${c.audit_excluded_note?`<div class="sub2">${esc(c.audit_excluded_note)}</div>`:''}</td>
         <td class="hint">${c.audit_excluded_at?fmtDate(String(c.audit_excluded_at).slice(0,10)):''}${c.audit_excluded_by?`<div>${esc(c.audit_excluded_by)}</div>`:''}</td>
         <td class="rowact"><button onclick="restoreAudit('${c.id}')">${t('ar_restore')}</button></td></tr>`).join('')}</tbody></table></div>`:''}</div>`:'';
-  const legend=signers.map(p=>`<b>${esc(initials(p.full_name))}</b> = ${esc(p.full_name)}`).join(' · ');
   el.innerHTML=`
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
       <span class="hint">${t('alloc_hint')}</span>
@@ -2757,14 +2977,16 @@ function renderAllocation(){
     ${bulk}
     <div class="panel"><h3>${allocCell?(()=>{const p=(cols.find(c=>c.id===allocCell.col)||{}).label||'', r=allocCell.risk?t('risk_'+allocCell.risk.toLowerCase()):'';
       return !allocCell.risk?t('alloc_col_title',{p:esc(p)}):!allocCell.col?t('alloc_row_title',{r}):t('alloc_cell_title',{r,p:esc(p)});})()+` <a href="#" onclick="allocCell=null;renderAllocation();return false" class="hint">${t('show_all_cells')}</a>`:t('alloc_list_title')} <span class="hint">(${list.length})</span></h3>
-      <div class="hint" style="padding:0 16px 6px">${legend}</div>
-      ${list.length?`<div style="overflow-x:auto"><table><thead><tr><th><input type="checkbox" ${allSel?'checked':''} onchange="allocSelectAll('${ids.join(',')}',this.checked)"></th><th>${t('th_risk')}</th><th>${t('th_code')}</th><th>${t('th_client')}</th><th>${t('th_flags')}</th><th>${t('th_ye')}</th><th>${t('th_first_audit')}</th>${fin?`<th class="num">${t('th_audit_rev')}</th>`:''}<th>${t('th_signing_partner')}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>${list.length>400?`<div class="hint" style="padding:8px 16px">${t('showing_first',{n:400,total:list.length})}</div>`:''}`:`<div class="empty">${t('al_none')}</div>`}</div>
+      ${list.length?`<div style="overflow-x:auto"><table><thead><tr><th><input type="checkbox" ${allSel?'checked':''} onchange="allocSelectAll('${ids.join(',')}',this.checked)"></th><th>${t('th_risk')}</th><th>${t('th_client')}</th>${fin?`<th class="num">${t('th_audit_rev')}</th>`:''}<th>${t('th_signing_partner')}</th>${team?`<th title="${esc(t('tm_year_tip'))}">${t('tm_th',{y:teamYear})}</th>`:''}<th></th></tr></thead><tbody>${rows}</tbody></table></div>${list.length>400?`<div class="hint" style="padding:8px 16px">${t('showing_first',{n:400,total:list.length})}</div>`:''}`:`<div class="empty">${t('al_none')}</div>`}</div>
     ${removedPanel}`;
 }
-async function unassignAudit(id){
-  const c=clientById(id); if(!c)return;
-  if(!confirm(t('a_confirm_unassign',{name:c.name,p:personName(c.partner_person)})))return;
-  await assignAudit([id],null);
+// ⋯ opens the less-used settings under the row; the partner dropdown saves straight away ("Not assigned" asks first)
+let allocMoreId=null;
+function allocMore(id){allocMoreId=allocMoreId===id?null:id;renderAllocation();const b=$('am_'+id);if(b)b.focus({preventScroll:true});}
+async function allocPartner(id,pid){
+  const c=clientById(id); if(!c||(c.partner_person||'')===pid)return;
+  if(!pid&&!confirm(t('a_confirm_unassign',{name:c.name,p:personName(c.partner_person)}))){renderAllocation();return}
+  await assignAudit([id],pid||null);
 }
 // take clients off the audit allocation page (kept in the database; restorable)
 let arIds=[];
@@ -2814,6 +3036,250 @@ async function setFirstAudit(ids,y){
 let allocFirst='';
 function allocFirstOk(c){return !allocFirst||(allocFirst==='any'?!!c.first_audit_year:+c.first_audit_year===+allocFirst)}
 function setAllocFirst(v){allocFirst=v;allocCell=null;renderAllocation();}   // renderAllocation drops selections no longer shown
+
+/* ---- audit team: staff under each audit head, and a team per client for each audit year ----
+   Equity partners can do everything here. Audit heads (active "Audit signer" people with a login) see and edit only their own staff,
+   and staff only the clients allocated to them, with their own people. Managers can only look at the teams of clients they are in
+   charge of. HR access moves staff between heads: either the separate HR admin role (no clients) or a tick-box on someone who
+   keeps their normal role. The database enforces the same rules (audit-team.sql). Until that script has been run, this page and the Team buttons stay hidden. */
+const GRADES=['manager','assistant','supervisor','senior','semi','junior','trainee'];
+let teamYear=null, teamLoadNo=0, teamShowLeft=false, teamShowMoves=false, moveTo='';
+const moveSel=new Set();   // people ticked to move to another head
+const teamF={show:'',head:'',staff:''};   // filters on the audit team page
+function gradeLabel(g){return GRADES.includes(g)?t('gr_'+g):(g||'')}
+function defaultTeamYear(){const d=new Date();return d.getMonth()>=6?d.getFullYear():d.getFullYear()-1}   // Jan–Jun: still auditing last year's year-ends
+function myPeople(){const u=state.user&&state.user.id;return u?(data.persons||[]).filter(p=>p.active&&p.user_id===u):[]}
+function isMyHead(pid){return !!pid&&myPeople().some(p=>p.audit_signer&&p.id===pid)}
+function amHead(){return myPeople().some(p=>p.audit_signer)}
+function limitedHead(){return !!data.teamReady&&state.role!=='partner'&&amHead()}
+function isHr(){return !amHead()&&state.role!=='none'&&(state.role==='hr_admin'||!!(state.profile||{}).hr_moves)}   // HR role or tick-box; never an audit head
+function hrOnly(){return state.role==='hr_admin'&&!amHead()}               // the separate HR role
+function isMgr(){return state.role!=='none'&&!amHead()&&myPeople().some(p=>p.title==='Manager')}
+function teamUser(){return state.role==='partner'||isHr()||(state.role!=='none'&&myPeople().some(p=>p.audit_signer||p.title==='Manager'))}
+function teamOn(){return !!data.teamReady&&teamUser()}
+function teamTab(){return teamUser()&&(!!data.teamReady||!!data.teamErr)}
+function canStaff(c){return state.role==='partner'||(state.role!=='none'&&myPeople().some(p=>p.audit_signer&&c.partner_person===p.id))}   // set its team
+function canSeeTeam(c){return canStaff(c)||(isMgr()&&myPeople().some(p=>p.title==='Manager'&&c.incharge_person===p.id))}   // managers look only
+function canEditHead(pid){return state.role==='partner'||isMyHead(pid)}   // add or edit staff in this head's team
+function canMoveStaff(){return state.role==='partner'||isHr()}            // move people between heads
+function seesHead(pid){return canMoveStaff()||isMyHead(pid)}              // whose staff list I see: every head for equity partners and HR, my own for a head
+function isHeadId(pid){return !!pid&&auditSigners().some(p=>p.id===pid)}
+function staffById(id){return (data.auditStaff||[]).find(x=>x.id===id)}
+function staffLoad(id){return (data.staffLoad||{})[id]||0}
+function nClients(n){return n===1?t('tm_client1'):t('tm_clients',{n})}
+function teamIds(cid,y){return (data.teamIdx||{})[cid+'|'+(y||teamYear)]||[]}
+function gradeRank(g){const i=GRADES.indexOf(g);return i<0?99:i}
+function teamMembers(cid,y){return teamIds(cid,y).map(staffById).filter(Boolean).sort((a,b)=>gradeRank(a.grade)-gradeRank(b.grade)||a.full_name.localeCompare(b.full_name))}
+// on a client's team but not in that client's head's team: HR moved them, the client moved, or an equity partner added them
+function offTeam(m,c){return isHeadId(c.partner_person)&&m.head_person!==c.partner_person}
+// who is carried forward to a new year: current staff of the client's head (for a client no head holds: anyone, by an equity partner)
+function carries(m,c){return m.active&&(isHeadId(c.partner_person)?!offTeam(m,c):state.role==='partner')}
+async function pageAll(q){   // the database returns at most 1,000 rows at a time
+  const out=[];
+  for(let i=0;;i+=1000){const r=await q().range(i,i+999); if(r.error)return r; const d=r.data||[]; out.push(...d); if(d.length<1000)return {data:out,error:null};}
+}
+// loads one audit year plus the year before it; the year on screen changes only once its data has arrived
+async function loadTeams(y){
+  const no=++teamLoadNo;
+  if(!teamUser()){data.teamReady=false;data.teamErr='';data.auditStaff=[];data.teamIdx={};data.staffLoad={};data.staffMoves=[];return true}
+  y=y||teamYear||defaultTeamYear();
+  const [sf,tm,ld,mv]=await Promise.all([
+    pageAll(()=>sb.from('audit_staff').select('*').order('full_name').order('id')),
+    pageAll(()=>sb.from('audit_teams').select('client_id,audit_year,staff_id').in('audit_year',[y,y-1]).order('client_id').order('audit_year').order('staff_id')),
+    sb.rpc('audit_staff_load',{yr:y}),
+    canMoveStaff()?sb.from('audit_staff_moves').select('*').order('id',{ascending:false}).limit(50):{data:[],error:null},
+  ]);
+  if(no!==teamLoadNo)return true;   // a newer load has started
+  const err=sf.error||tm.error||ld.error||mv.error;
+  if(err){
+    if(data.teamReady&&teamYear&&y!==teamYear){alert(t('tm_load_err')+err.message);return false}   // stay on the year already shown
+    data.teamReady=false;
+    data.teamErr=['PGRST205','PGRST202','42P01','42883'].includes(err.code)?'':(err.message||'error');   // '' = not set up in the database yet
+    return false;
+  }
+  const idx={}; tm.data.forEach(r=>{const k=r.client_id+'|'+r.audit_year;(idx[k]=idx[k]||[]).push(r.staff_id);});
+  data.auditStaff=sf.data; data.teamIdx=idx; data.staffMoves=mv.data||[]; data.staffLoad={}; (ld.data||[]).forEach(r=>data.staffLoad[r.staff_id]=r.n);
+  teamYear=y; data.teamReady=true; data.teamErr='';
+  return true;
+}
+async function reloadTeams(y){await loadTeams(y);renderTeam();if(can('assignClients'))renderAllocation();}
+function teamBtn(c){
+  const l=teamMembers(c.id), b=l.filter(m=>m.active&&offTeam(m,c)).length, gone=l.filter(m=>!m.active).length;
+  const tip=l.map(m=>m.full_name+' ('+gradeLabel(m.grade)+')'+(m.active?offTeam(m,c)?' – '+t('tm_off'):'':' – '+t('tm_left'))).join(', ');
+  return `<button class="tmbtn${l.length?'':' none'}" title="${esc(tip)}" aria-label="${esc(t('tm_for',{n:c.name})+': '+(l.length?t('tm_btn',{n:l.length}):t('tm_none')))}" onclick="openTeam('${c.id}')">${l.length?t('tm_btn',{n:l.length}):t('tm_none')}</button>${
+    b?`<div class="sub2">${t('tm_n_off',{n:b})}</div>`:''}${gone?`<div class="sub2" style="color:#b23b3b">${t('tm_n_left',{n:gone})}</div>`:''}`;
+}
+// one group per audit head this person works with (mine, or the client's partner, first). Equity partners and HR also get
+// staff who have no current head. Anyone else the database returns is only there because they are on one of my clients.
+function staffGroups(first){
+  const g=auditSigners().filter(p=>seesHead(p.id)).map(p=>({id:p.id,person:p,title:t('tm_of',{n:p.full_name}),staff:[]})), by={};
+  g.forEach(x=>by[x.id]=x);
+  (data.auditStaff||[]).forEach(m=>{const k=m.head_person||'';
+    if(!by[k]){if(!canMoveStaff())return; by[k]={id:k,old:true,title:k?t('tm_oldhead',{n:personName(k)}):t('tm_nohead'),staff:[]};g.push(by[k]);}
+    by[k].staff.push(m);});
+  g.forEach(x=>x.staff.sort((a,b)=>gradeRank(a.grade)-gradeRank(b.grade)||a.full_name.localeCompare(b.full_name)));
+  return g.sort((a,b)=>(first(b)?1:0)-(first(a)?1:0));
+}
+function teamScope(){   // audit-list clients whose team this person may see
+  const sIds=new Set(auditSigners().map(p=>p.id));
+  return data.clients.filter(c=>!c.audit_excluded&&canSeeTeam(c)&&(inAuditScope(c,sIds)||teamIds(c.id).length));
+}
+function teamCopyable(){return data.clients.filter(c=>!c.audit_excluded&&canStaff(c)&&!teamIds(c.id).length&&teamMembers(c.id,teamYear-1).some(m=>carries(m,c)))}
+function setTeamF(k,v){teamF[k]=v;renderTeam();}
+function pickStaff(id){teamF.staff=teamF.staff===id?'':id;renderTeam();}
+function moveTick(id,on){on?moveSel.add(id):moveSel.delete(id);renderTeam();refocus('mv_'+id);}
+function moveTickTeam(hid,on){(data.auditStaff||[]).forEach(m=>{if(m.active&&(m.head_person||'')===hid)on?moveSel.add(m.id):moveSel.delete(m.id)});renderTeam();refocus('mvt_'+hid);}
+function refocus(id){const b=$(id);if(b)b.focus({preventScroll:true});}
+function moveClear(){moveSel.clear();moveTo='';renderTeam();}
+async function moveStaff(){
+  if(!isHeadId(moveTo)){alert(t('tm_mv_pick'));return}
+  const h=personName(moveTo), go=[...moveSel].map(staffById).filter(m=>m&&m.active&&m.head_person!==moveTo);
+  if(!go.length){alert(t('tm_mv_same',{h}));return}
+  const names=go.slice(0,10).map(m=>m.full_name).join(', ')+(go.length>10?' '+t('plus_more',{n:go.length-10}):'');
+  if(!confirm(t('tm_confirm_move',{n:go.length,names,h})))return;
+  const b=$('mvGo'); if(b)b.disabled=true;
+  const {data:done,error}=await sb.rpc('move_audit_staff',{staff_ids:go.map(m=>m.id),to_head:moveTo});
+  if(b)b.disabled=false;
+  if(error){alert(t('a_could_not_save')+error.message);return}
+  moveSel.clear(); moveTo=''; await reloadTeams(); alert(t('tm_moved',{n:done,h}));
+}
+function renderTeam(){
+  const el=$('teamTable'); if(!el)return;
+  if(!teamOn()){el.innerHTML=data.teamErr?`<div class="panel"><div class="empty">${t('tm_load_err')}${esc(data.teamErr)}<div style="margin-top:12px"><button onclick="reloadTeams()">${t('tm_retry')}</button></div></div></div>`:'';return}
+  const eq=state.role==='partner', hr=isHr(), head=amHead(), mgr=isMgr(), clientsOn=eq||head||mgr, mover=canMoveStaff(), all=data.auditStaff||[], sIds=new Set(auditSigners().map(p=>p.id));
+  if(teamF.staff&&!staffById(teamF.staff))teamF.staff='';
+  [...moveSel].forEach(id=>{const m=staffById(id);if(!mover||!m||!m.active)moveSel.delete(id);});
+  const groups=staffGroups(x=>isMyHead(x.id)), shown=groups.flatMap(g=>g.staff);
+  const years=[]; for(let y=Math.max(defaultTeamYear()+1,teamYear);y>=Math.min(defaultTeamYear()-3,teamYear);y--)years.push(y);
+  const scope=teamScope(), staffed=scope.filter(c=>teamIds(c.id).length).length, nCopy=teamCopyable().length, nLeft=shown.filter(m=>!m.active).length;
+  const max=Math.max(1,...shown.filter(m=>m.active).map(m=>staffLoad(m.id)));
+  const cards=groups.map(g=>{
+    const list=g.staff.filter(m=>m.active||teamShowLeft), act=g.staff.filter(m=>m.active); if(g.old&&!list.length)return '';
+    return `<div class="panel"><h3>${mover&&act.length?`<input type="checkbox" id="mvt_${g.id}" aria-label="${esc(t('tm_mv_team',{n:g.title}))}" title="${esc(t('tm_mv_team',{n:g.title}))}" ${act.every(m=>moveSel.has(m.id))?'checked':''} onchange="moveTickTeam('${g.id}',this.checked)">`:''}<span>${esc(g.title)} <span class="hint">(${g.staff.filter(m=>m.active).length})</span>${eq&&g.person&&!g.person.user_id?`<div class="hint" style="font-weight:400">${t('tm_no_login')}</div>`:''}</span>${
+      g.person&&canEditHead(g.id)?`<button onclick="openStaff(null,'${g.id}')">${t('tm_add')}</button>`:''}</h3>${
+      list.map(m=>{const n=staffLoad(m.id);
+        return `<div class="strow${teamF.staff===m.id||moveSel.has(m.id)?' sel':''}">${mover&&m.active?`<input type="checkbox" id="mv_${m.id}" aria-label="${esc(t('tm_mv_one',{n:m.full_name}))}" ${moveSel.has(m.id)?'checked':''} onchange="moveTick('${m.id}',this.checked)">`:''}<div>${!clientsOn?esc(m.full_name):`<span class="linkname" title="${esc(t('tm_pick_tip'))}" onclick="pickStaff('${m.id}')">${esc(m.full_name)}</span>`}${m.active?'':` <span class="chip">${t('tm_left')}</span>`}<div class="sub2">${esc(gradeLabel(m.grade))}</div></div>
+          <div class="ld">${nClients(n)}<span class="ldbar"><i style="width:${Math.min(100,Math.round(n/max*100))}%"></i></span></div>${canEditHead(m.head_person)?`<button class="morebtn" aria-label="${esc(t('edit')+': '+m.full_name)}" title="${esc(t('edit'))}" onclick="openStaff('${m.id}')">✎</button>`:''}</div>`;}).join('')||`<div class="hint" style="padding:12px 16px">${t('tm_no_staff')}</div>`}</div>`;}).join('');
+  const bar=mover&&moveSel.size?`<div class="panel movebar"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px">
+      <b>${t('n_selected',{n:moveSel.size})}</b> <select aria-label="${esc(t('tm_mv_to'))}" onchange="moveTo=this.value"><option value="">${t('tm_mv_to')}</option>${auditSigners().map(p=>`<option value="${p.id}"${moveTo===p.id?' selected':''}>${esc(t('tm_of',{n:p.full_name}))}</option>`).join('')}</select>
+      <button class="primary" id="mvGo" onclick="moveStaff()">${t('move_btn')}</button><button onclick="moveClear()">${t('clear_sel')}</button></div></div>`:'';
+  const mvs=data.staffMoves||[], moves=mover&&mvs.length?`<details class="panel tmmoves" style="margin-bottom:16px" ${teamShowMoves?'open':''} ontoggle="teamShowMoves=this.open"><summary>${t('tm_moves')}</summary>
+      <div style="overflow-x:auto"><table><thead><tr><th>${t('tm_mv_date')}</th><th>${t('tm_name')}</th><th>${t('tm_mv_from')}</th><th>${t('tm_mv_into')}</th><th>${t('tm_mv_by')}</th></tr></thead><tbody>${
+      mvs.map(r=>`<tr><td>${fmtDate(String(r.moved_at).slice(0,10))}</td><td>${esc(r.staff_name)}</td><td>${esc(r.from_name||t('tm_nohead'))}</td><td>${esc(r.to_name||t('tm_nohead'))}</td><td>${esc(r.moved_by||'—')}</td></tr>`).join('')}</tbody></table></div></details>`:'';
+  // clients
+  const has={none:c=>!teamIds(c.id).length,left:c=>teamMembers(c.id).some(m=>!m.active),off:c=>teamMembers(c.id).some(m=>m.active&&offTeam(m,c))};
+  const found=new Set(filteredClients().map(c=>c.id)), colOf=c=>allocCol(c,sIds), cols=[...new Set(scope.map(colOf))];
+  if(teamF.head&&!cols.includes(teamF.head))teamF.head='';
+  const base=scope.filter(c=>found.has(c.id)&&(!teamF.head||colOf(c)===teamF.head)&&(!teamF.staff||teamIds(c.id).includes(teamF.staff)));
+  const list=base.filter(c=>!teamF.show||has[teamF.show](c)).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  const colName=k=>k==='__un'?t('not_assigned'):k==='__other'?t('alloc_other'):personName(k);
+  const headSel=cols.length>1?`<select class="${teamF.head?'on':''}" aria-label="${esc(t('lf_partner'))}" onchange="setTeamF('head',this.value)"><option value="">${t('lf_partner')}</option>${cols.sort((a,b)=>colName(a).localeCompare(colName(b))).map(k=>`<option value="${k}"${teamF.head===k?' selected':''}>${esc(colName(k))}</option>`).join('')}</select>`:'';
+  const showSel=`<select class="${teamF.show?'on':''}" aria-label="${esc(t('tm_f_all'))}" onchange="setTeamF('show',this.value)"><option value="">${t('tm_f_all')} (${base.length})</option>${['none','left','off'].map(k=>`<option value="${k}"${teamF.show===k?' selected':''}>${t('tm_f_'+k)} (${base.filter(has[k]).length})</option>`).join('')}</select>`;
+  const who=teamF.staff?staffById(teamF.staff):null, elsewhere=who?Math.max(0,staffLoad(who.id)-scope.filter(c=>teamIds(c.id).includes(who.id)).length):0;
+  const rows=list.slice(0,400).map(c=>`<tr><td>${riskBadge(c)}</td>
+      <td><span class="code">#${c.client_code}</span> <span class="linkname" onclick="openClient('${c.id}')">${esc(c.name)}</span>${groupChip(groupOf(c))}${firstAuditBadge(c)}${distLine(c)||`<div class="sub2">${t('not_assigned')}</div>`}</td>
+      <td>${teamMembers(c.id).map(m=>`<span class="chip${m.active?'':' gone'}" title="${esc(gradeLabel(m.grade))}">${esc(m.full_name)}${m.active?offTeam(m,c)?' · '+t('tm_off'):'':' · '+t('tm_left')}</span>`).join('')||'<span class="hint">—</span>'}</td>
+      <td>${canStaff(c)?teamBtn(c):''}</td></tr>`).join('');
+  const hint=eq?['tm_hint_eq']:head?['tm_hint_head']:[hr?'tm_hint_hr':'',mgr?'tm_hint_mgr':''].filter(Boolean);
+  el.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <span class="hint" style="flex:1 1 320px">${hint.map(k=>t(k)).join(' ')}</span>
+      <span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <label class="rlabel" title="${esc(t('tm_year_tip'))}">${t('tm_year')} <select onchange="reloadTeams(+this.value)">${years.map(y=>`<option value="${y}"${y===teamYear?' selected':''}>${y}</option>`).join('')}</select></label>
+        ${nCopy?`<button onclick="copyTeams()">${t('tm_copy',{y:teamYear-1,n:nCopy})}</button>`:''}</span></div>
+    ${auditSigners().length?'':`<div class="panel" style="padding:14px 18px;margin-bottom:14px">${t('no_signers')}</div>`}
+    ${bar}${cards?`<div class="tmcards">${cards}</div>`:''}
+    ${nLeft?`<label class="rlabel" style="display:block;cursor:pointer;margin:-6px 0 14px"><input type="checkbox" ${teamShowLeft?'checked':''} onchange="teamShowLeft=this.checked;renderTeam()"> ${t('tm_show_left',{n:nLeft})}</label>`:''}
+    ${moves}${!clientsOn?'':`<div class="panel"><h3>${who?`${t('tm_clients_of',{n:esc(who.full_name)})} <a href="#" onclick="pickStaff('${who.id}');return false" class="hint">${t('show_all_cells')}</a>`:t(eq||head?'tm_clients_title':'tm_clients_view')} <span class="hint">(${list.length})</span>
+        <div class="hint" style="font-weight:400;margin-top:3px">${t('tm_summary',{n:staffed,t:scope.length,y:teamYear})}${elsewhere?' · '+t('tm_elsewhere',{n:elsewhere}):''}</div></h3>
+      <div class="lfbar">${headSel}${showSel}</div>
+      ${list.length?`<div style="overflow-x:auto"><table><thead><tr><th>${t('th_risk')}</th><th>${t('th_client')}</th><th>${t('tm_th',{y:teamYear})}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>${list.length>400?`<div class="hint" style="padding:8px 16px">${t('showing_first',{n:400,total:list.length})}</div>`:''}`:`<div class="empty">${t(scope.length?'tm_no_match':eq||head?'tm_no_clients':'tm_no_clients_mgr')}</div>`}</div>`}`;
+}
+async function copyTeams(){
+  const n=teamCopyable().length; if(!n||!confirm(t('tm_confirm_copy',{n,a:teamYear-1,b:teamYear})))return;
+  const {data:done,error}=await sb.rpc('copy_audit_teams',{from_yr:teamYear-1,to_yr:teamYear});
+  if(error){alert(t('a_could_not_save')+error.message);return}
+  await reloadTeams(); alert(t('tm_copied',{n:done}));
+}
+/* pick one client's team */
+let tmEdit=null;
+function openTeam(cid){
+  const c=clientById(cid); if(!c||!teamOn()||!canStaff(c))return;
+  tmEdit={cid,year:teamYear,orig:new Set(teamIds(cid)),sel:new Set(teamIds(cid))};
+  renderTeamPicker(); $('ovTeam').classList.add('show');
+}
+function renderTeamPicker(){
+  const e=tmEdit, c=e&&clientById(e.cid); if(!c)return;
+  const prev=teamMembers(c.id,e.year-1).filter(m=>carries(m,c)&&!e.sel.has(m.id));
+  $('tmTitle').textContent=t('tm_title',{c:c.client_code,n:c.name});
+  $('tmTop').innerHTML=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="hint">${t('tm_year')} <b>${e.year}</b> · ${esc(c.partner_person?t('dist_partner')+': '+personName(c.partner_person):t('not_assigned'))}</span>
+    ${prev.length?`<button style="margin-inline-start:auto;padding:5px 10px;font-size:12px" onclick="tickLastTeam()">${t('tm_tick_prev',{y:e.year-1,n:prev.length})}</button>`:''}</div>`;
+  const html=pickGroups(c).map(g=>{
+    const list=g.staff.filter(m=>m.active||e.orig.has(m.id)); if(!list.length)return '';   // someone who left shows only if they are on this team
+    return `<div><div class="pkhd">${esc(g.title)}${g.note?`<div class="hint" style="font-weight:400">${esc(g.note)}</div>`:''}</div>${list.map(m=>`<label class="pk"><input type="checkbox" ${e.sel.has(m.id)?'checked':''} onchange="tickStaff('${m.id}',this.checked)"><span>${esc(m.full_name)}<span class="sub2" style="display:block;margin:0">${esc(gradeLabel(m.grade))}</span></span>${
+      m.active&&offTeam(m,c)&&!g.note?`<span class="chip bw">${t('tm_off')}</span>`:''}${m.active?'':`<span class="chip gone">${t('tm_left')}</span>`}${seesHead(m.head_person)?`<span class="ld">${nClients(staffLoad(m.id))}</span>`:''}</label>`).join('')}</div>`;}).join('');
+  $('tmGrid').innerHTML=html||`<div class="hint">${t('tm_empty_list')}</div>`;
+  $('tmSave').disabled=!html; tickCount();
+}
+// equity partners can pick from every team; everyone else only from the client's own team, plus people already on this client's
+// team from elsewhere (they can be taken off, but not added back)
+function pickGroups(c){
+  const all=staffGroups(x=>!!x.id&&x.id===c.partner_person); if(state.role==='partner')return all;
+  const own=all.filter(g=>g.id===c.partner_person), ids=new Set(own.flatMap(g=>g.staff.map(m=>m.id)));
+  const rest=[...tmEdit.orig].map(staffById).filter(m=>m&&!ids.has(m.id));
+  return rest.length?own.concat({id:'',title:t('tm_rest'),note:t('tm_rest_note'),staff:rest}):own;
+}
+function tickCount(){$('tmCount').textContent=t('n_selected',{n:tmEdit.sel.size})}
+function tickStaff(id,on){on?tmEdit.sel.add(id):tmEdit.sel.delete(id);tickCount();}
+function tickLastTeam(){const c=clientById(tmEdit.cid);teamMembers(c.id,tmEdit.year-1).forEach(m=>{if(carries(m,c))tmEdit.sel.add(m.id)});renderTeamPicker();}
+async function saveTeam(){
+  const e=tmEdit; if(!e)return;
+  const add=[...e.sel].filter(x=>!e.orig.has(x)), rem=[...e.orig].filter(x=>!e.sel.has(x));   // only what changed
+  if(!add.length&&!rem.length){closeModal('ovTeam');return}
+  $('tmSave').disabled=true;
+  const {error}=await sb.rpc('save_audit_team',{cid:e.cid,yr:e.year,add_ids:add,remove_ids:rem});
+  $('tmSave').disabled=false;
+  if(error){alert(t('a_could_not_save')+error.message);return}
+  closeModal('ovTeam'); await reloadTeams();
+}
+/* add or edit one staff member */
+let stEdit=null;
+function openStaff(id,headId){
+  const m=id?staffById(id):null; if(id&&!m)return;
+  if(!canEditHead(m?m.head_person:headId))return;
+  stEdit=m?m.id:null;
+  $('stTitle').textContent=t(m?'tm_edit_staff':'tm_add_staff'); $('stName').value=m?m.full_name:'';
+  $('stGrade').innerHTML=(m&&!GRADES.includes(m.grade)?[m.grade]:[]).concat(GRADES).map(g=>`<option value="${esc(g)}"${(m?m.grade:'senior')===g?' selected':''}>${esc(gradeLabel(g))}</option>`).join('');
+  // audit heads can only use their own team; equity partners can choose any
+  const cur=m?(m.head_person||''):headId, heads=auditSigners().filter(p=>canEditHead(p.id));
+  $('stHead').innerHTML=(heads.some(p=>p.id===cur)?'':`<option value="${cur}" selected>${esc(cur?personName(cur):t('tm_nohead'))}</option>`)+heads.map(p=>`<option value="${p.id}"${p.id===cur?' selected':''}>${esc(p.full_name)}</option>`).join('');
+  $('stHead').disabled=$('stHead').options.length<2; $('stHint').classList.toggle('hidden',state.role==='partner');
+  $('stLeft').classList.toggle('hidden',!m); if(m)$('stLeft').textContent=t(m.active?'tm_mark_left':'tm_mark_back');
+  $('ovStaff').classList.add('show'); $('stName').focus();
+}
+async function writeStaff(q){   // a change the database rules don't allow comes back as "0 rows", not as an error
+  $('stSave').disabled=$('stLeft').disabled=true;
+  const {data:rows,error}=await q;
+  $('stSave').disabled=$('stLeft').disabled=false;
+  if(error||!(rows||[]).length){alert(t('a_could_not_save')+(error?error.message:t('tm_no_right')));return false}
+  closeModal('ovStaff'); await reloadTeams(); return true;
+}
+async function saveStaff(){
+  const m=stEdit?staffById(stEdit):null, name=$('stName').value.trim().replace(/\s+/g,' '), grade=$('stGrade').value, head=$('stHead').value;
+  if(!name){alert(t('a_name_required'));return}
+  if(!head){alert(t('tm_need_head'));return}
+  // heads are only told about their own team; the database refuses a name that is already in someone else's
+  const dup=(data.auditStaff||[]).find(x=>x.id!==stEdit&&x.full_name.toLowerCase()===name.toLowerCase()&&(state.role==='partner'||x.head_person===head));
+  if(dup&&!confirm(t('tm_dup',{n:dup.full_name,h:personName(dup.head_person)||t('tm_nohead'),s:dup.active?'':' ('+t('tm_left')+')'})))return;
+  const row={full_name:name,grade,head_person:head};
+  await writeStaff(m?sb.from('audit_staff').update(row).eq('id',m.id).select('id'):sb.from('audit_staff').insert(row).select('id'));
+}
+async function toggleStaffLeft(){
+  const m=staffById(stEdit); if(!m)return;
+  const n=staffLoad(m.id);
+  if(m.active&&!confirm(t('tm_confirm_left',{n:m.full_name})+(n?' '+t('tm_left_flag',{c:nClients(n),y:teamYear}):'')))return;
+  await writeStaff(sb.from('audit_staff').update({active:!m.active}).eq('id',m.id).select('id'));
+}
 
 /* ---- export the audit allocation to CSV (opens in Excel) ---- */
 function allocViewLabel(){
@@ -3049,7 +3515,7 @@ async function assignAudit(ids,personId){
   ids=ids.filter(Boolean); if(!ids.length)return;
   if(ids.length>1&&!confirm(t('a_confirm_assign',{n:ids.length,p:personId?personName(personId):t('dist_none')})))return;
   const {error}=await sb.from('clients').update({partner_person:personId}).in('id',ids);
-  if(error){alert(t('a_could_not_save')+error.message);return}
+  if(error){alert(t('a_could_not_save')+error.message);renderAllocation();return}   // put the dropdown back to what is saved
   allocSel.clear(); await refresh();
 }
 async function toggleClientFlag(id,flag){
@@ -3199,13 +3665,32 @@ async function saveAssign(){
 }
 
 /* ============ MISC ============ */
-function setTab(tb){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tb));
-  ['clients','engagements','list','partners','managers','services','alloc','compliance','alerts','users'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==tb));
-  if(viewClientId||viewGroupId||viewReviewId)closeClient();}
+// five sections, each holding its pages as sub-tabs; the role rules in setupChrome() still decide which pages a person sees
+const SECTIONS={clients:['list','groups','partners','managers'],audit:['alloc','team','engagements','alerts'],insights:['clients','services'],compliance:['compliance','followups'],settings:['users']};
+const secLast={};   // the page last used in each section
+function sectionOf(tb){return Object.keys(SECTIONS).find(k=>SECTIONS[k].includes(tb))||'clients'}
+function tabAllowed(tb){const b=document.querySelector(`#tabs .tab[data-tab="${tb}"]`);return !!b&&!b.classList.contains('hidden')}
+function openSection(k){const l=SECTIONS[k].filter(tabAllowed); if(!l.length)return; setTab(l.includes(secLast[k])?secLast[k]:l[0]); window.scrollTo(0,0);}
+function renderNav(){
+  const act=document.querySelector('#tabs .tab.active'), tb=act?act.dataset.tab:'list', cur=sectionOf(tb);
+  document.querySelectorAll('#tabs .tab').forEach(b=>b.classList.toggle('offsec',sectionOf(b.dataset.tab)!==cur));
+  $('tabs').classList.toggle('single',SECTIONS[cur].filter(tabAllowed).length<2);
+  document.querySelectorAll('#secs .sec').forEach(b=>{b.classList.toggle('active',b.dataset.sec===cur);b.classList.toggle('hidden',!SECTIONS[b.dataset.sec].some(tabAllowed));});
+  // the services filter is part of the client list's filter bar; on the other pages it stays in the toolbar
+  const slot=$(tb==='list'||tb==='groups'?'lfSvc':'tbSvc'); if($('svcDept').parentNode!==slot)slot.append($('svcDept'),$('svcMode'));
+}
+function setTab(tb){
+  const pane=tb==='groups'?'list':tb;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tb));
+  ['clients','engagements','list','partners','managers','services','alloc','team','compliance','alerts','followups','users'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==pane));
+  secLast[sectionOf(tb)]=tb; renderNav();
+  if(pane==='list'){const v=tb==='groups'?'group':'company'; if(v!==listView){listView=v;renderList();}}
+  if(viewClientId||viewGroupId||viewReviewId)closeClient();
+}
 function closeModal(id){$(id).classList.remove('show');}
 function goHome(){
   document.querySelectorAll('.overlay.show').forEach(o=>o.classList.remove('show'));
-  setTab(['compliance','compliance_officer'].includes(state.role)&&can('doCompliance')?'compliance':'list');
+  setTab(hrOnly()?'team':['compliance','compliance_officer'].includes(state.role)&&can('doCompliance')?'compliance':'list');
   window.scrollTo(0,0);
 }
 async function refresh(){await loadAll();renderAll();rerenderDetail();}
