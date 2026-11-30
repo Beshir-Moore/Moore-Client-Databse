@@ -886,7 +886,7 @@ const I18N={
   tm_confirm_left:"Mark {n} as left? They can't be added to new teams, but past teams still show them.", tm_left_flag:"They are on {c} for {y}. Those teams will be flagged so someone can replace them.",
   tm_no_right:"you don't have permission to change this person.", tm_load_err:"Could not load the audit teams: ", tm_retry:"Try again",
   gr_manager:"Manager", gr_assistant:"Assistant manager", gr_supervisor:"Supervisor", gr_senior:"Senior", gr_semi:"Semi-senior", gr_junior:"Junior", gr_trainee:"Trainee",
-  gr_director:"Director", gr_senior_exp:"Experienced senior", gr_assoc_exp:"Experienced associate", gr_assoc:"Associate",
+  gr_director:"Director", gr_senior_exp:"Experienced senior", gr_assoc_exp:"Experienced associate", gr_assoc:"Associate", gr_internal:"Internal auditor",
   hm_backup:"Back up the Client Database", hm_backup_due:"Days since the last backup",
   bk_title:"Backup", bk_hint:"Save a copy of all uploaded files and app records to a restricted firm folder. Do this once a week. After the first time, only new files are copied.",
   bk_open:"Back up", bk_last:"Last backup: {d}", bk_never:"No backup yet", bk_head:"Back up the Client Database", bk_close:"Close",
@@ -1246,7 +1246,7 @@ const I18N={
   tm_confirm_left:"تسجيل أن {n} ترك العمل؟ لن يمكن إضافته إلى فرق جديدة، وسيبقى ظاهرًا في الفرق السابقة.", tm_left_flag:"في سنة {y}: {c}. ستظهر علامة على هذه الفرق لاختيار بديل.",
   tm_no_right:"ليس لديك صلاحية تعديل بيانات هذا الشخص.", tm_load_err:"تعذّر تحميل فرق المراجعة: ", tm_retry:"إعادة المحاولة",
   gr_manager:"مدير", gr_assistant:"مساعد مدير", gr_supervisor:"مشرف", gr_senior:"مراجع أول", gr_semi:"مراجع", gr_junior:"مراجع مبتدئ", gr_trainee:"متدرب",
-  gr_director:"مدير أول", gr_senior_exp:"مراجع أول ذو خبرة", gr_assoc_exp:"مساعد مراجع ذو خبرة", gr_assoc:"مساعد مراجع",
+  gr_director:"مدير أول", gr_senior_exp:"مراجع أول ذو خبرة", gr_assoc_exp:"مساعد مراجع ذو خبرة", gr_assoc:"مساعد مراجع", gr_internal:"مراجع داخلي",
   hm_backup:"إنشاء نسخة احتياطية من قاعدة بيانات العملاء", hm_backup_due:"عدد الأيام منذ آخر نسخة احتياطية",
   bk_title:"النسخ الاحتياطي", bk_hint:"احفظ نسخة من جميع الملفات المرفوعة وسجلات التطبيق في مجلد محدود الوصول تابع للمكتب. افعل ذلك مرة كل أسبوع. وبعد المرة الأولى تُنسخ الملفات الجديدة فقط.",
   bk_open:"إنشاء نسخة احتياطية", bk_last:"آخر نسخة احتياطية: {d}", bk_never:"لا توجد نسخة احتياطية بعد", bk_head:"إنشاء نسخة احتياطية من قاعدة بيانات العملاء", bk_close:"إغلاق",
@@ -3857,7 +3857,7 @@ async function bkRun(R,dir){
    and staff only the clients allocated to them, with their own people. Managers can only look at the teams of clients they are in
    charge of. HR access moves staff between heads: either the separate HR admin role (no clients) or a tick-box on someone who
    keeps their normal role. The database enforces the same rules (audit-team.sql). Until that script has been run, this page and the Team buttons stay hidden. */
-const GRADES=['director','manager','assistant','supervisor','senior_exp','senior','semi','assoc_exp','assoc','junior','trainee'];   // highest first
+const GRADES=['director','manager','assistant','supervisor','senior_exp','senior','semi','assoc_exp','assoc','junior','trainee','internal'];   // highest first; internal auditors have no level, so they come last
 let teamYear=null, teamLoadNo=0, teamShowLeft=false, teamShowMoves=false, moveTo='';
 const moveSel=new Set();   // people ticked to move to another head
 const teamF={show:'',head:'',staff:''};   // filters on the audit team page
