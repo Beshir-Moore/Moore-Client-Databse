@@ -111,7 +111,9 @@
   .mthd button{margin-inline-start:auto;flex:none}
   .mtnew{padding:8px 16px;border-bottom:1px solid var(--line)}
   .mtnew button{padding:3px 9px;font-size:12px}
-  .pksub{font-size:12px;font-weight:700;color:var(--muted);padding:10px 0 2px;overflow-wrap:anywhere}
+  .pksub{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;color:var(--muted);padding:10px 0 2px;overflow-wrap:anywhere}
+  .pksub span{min-width:0}
+  .pksub button{margin-inline-start:auto;flex:none;padding:3px 9px;font-size:12px}
   #mnList .pk>span:first-of-type{min-width:0;overflow-wrap:anywhere}
   #mnList .chip{margin-inline-start:auto;overflow-wrap:anywhere}
   #ovMini .foot{position:sticky;bottom:0;background:var(--panel)}
@@ -931,6 +933,7 @@ const I18N={
   mt_empty:"No one is in this mini team yet.", mt_pick_first:"Choose a team to see its staff.", mt_dup:"This audit head already has a mini team with that name.", mt_del:"Delete mini team",
   mt_confirm_del:"Delete the mini team “{n}”? Its members stay in {h}'s team, and client teams don't change.", mt_move_note:"Anyone in a mini team will be taken out of it.",
   mt_tip:"You can also split a team into mini teams. Its audit head can see them but can't change them. Mini teams don't change client teams or who can open which clients.", mt_tip_head:"HR and the equity partners set up your mini teams.",
+  mt_tick_all:"Tick all", mt_untick_all:"Untick all", mt_tick_tip:"Ticks or unticks everyone in this mini team, except anyone marked as “left”. Nothing is saved until you press Save.",
   pa_add:"Add:", pa_head:"+ Audit head", pa_mgr:"+ Manager", pa_staff:"+ Staff", pa_save:"Add", pa_head_t:"Add an audit head", pa_mgr_t:"Add a manager", pa_heads_n:"Audit heads ({n}):", pa_mgrs_n:"Managers ({n}):",
   pa_head_hint:"They get their own team on this page, and you can allocate clients to them. To let them sign in, save their email here, then give that email the “Partner (non-equity)” role in Settings before they sign up.",
   pa_mgr_hint:"You can put managers in charge of clients. If they aren't on the audit staff list yet, they are added to the team you choose. To let them sign in, save their email here, then give that email a role in Settings before they sign up.",
@@ -1304,6 +1307,7 @@ const I18N={
   mt_empty:"لا يوجد أحد في هذا الفريق الفرعي بعد.", mt_pick_first:"اختر فريقًا لعرض أفراده.", mt_dup:"يوجد بالفعل فريق فرعي بهذا الاسم لدى رئيس المراجعة.", mt_del:"حذف الفريق الفرعي",
   mt_confirm_del:"حذف الفريق الفرعي «{n}»؟ سيبقى أعضاؤه في فريق {h}، ولن تتغير فرق العملاء.", mt_move_note:"سيتم إخراج أي شخص موجود في فريق فرعي منه.",
   mt_tip:"يمكنك أيضًا تقسيم الفريق إلى فرق فرعية. يستطيع رئيس المراجعة رؤيتها دون تعديلها. ولا تغيّر الفرق الفرعية فرق العملاء أو من يمكنه فتح ملفات العملاء.", mt_tip_head:"تُعِد الموارد البشرية والشركاء أصحاب الحصص الفرق الفرعية في فريقك.",
+  mt_tick_all:"تحديد الكل", mt_untick_all:"إلغاء تحديد الكل", mt_tick_tip:"يحدّد كل أفراد هذا الفريق الفرعي أو يلغي تحديدهم، باستثناء من ترك العمل. لا يُحفظ شيء حتى تضغط «حفظ».",
   pa_add:"إضافة:", pa_head:"+ رئيس مراجعة", pa_mgr:"+ مدير", pa_staff:"+ فرد", pa_save:"إضافة", pa_head_t:"إضافة رئيس مراجعة", pa_mgr_t:"إضافة مدير", pa_heads_n:"رؤساء المراجعة ({n}):", pa_mgrs_n:"المديرون ({n}):",
   pa_head_hint:"سيظهر له فريق خاص به في هذه الصفحة، ويمكنك توزيع العملاء عليه. ليتمكن من تسجيل الدخول، احفظ بريده الإلكتروني هنا، ثم حدد لهذا البريد صلاحية «شريك (غير مساهم)» في الإعدادات قبل أن ينشئ حسابه.",
   pa_mgr_hint:"يمكنك اختيار المدير مسؤولًا عن عملاء. إذا لم يكن في قائمة أفراد المراجعة، فسيُضاف إلى الفريق الذي تختاره. ليتمكن من تسجيل الدخول، احفظ بريده الإلكتروني هنا، ثم حدد صلاحية لهذا البريد في الإعدادات قبل أن ينشئ حسابه.",
@@ -4122,7 +4126,7 @@ function renderTeamPicker(){
   const html=pickGroups(c).map(g=>{
     const list=g.staff.filter(m=>m.active||e.orig.has(m.id)); if(!list.length)return '';   // someone who left shows only if they are on this team
     const parts=miniSplit(g,list).filter(p=>p.staff.length), subs=parts.some(p=>p.mini);
-    return `<div><div class="pkhd">${esc(g.title)}${g.note?`<div class="hint" style="font-weight:400">${esc(g.note)}</div>`:''}</div>${parts.map(p=>(subs?`<div class="pksub">${p.mini?esc(p.mini.name):t('mt_none')}</div>`:'')+p.staff.map(m=>`<label class="pk"><input type="checkbox" ${e.sel.has(m.id)?'checked':''} onchange="tickStaff('${m.id}',this.checked)"><span>${esc(m.full_name)}<span class="sub2" style="display:block;margin:0">${esc(gradeLabel(m.grade))}${p.mini&&p.mini.lead_staff===m.id?' · '+t('mt_lead'):''}</span></span>${
+    return `<div><div class="pkhd">${esc(g.title)}${g.note?`<div class="hint" style="font-weight:400">${esc(g.note)}</div>`:''}</div>${parts.map(p=>(subs?`<div class="pksub"><span>${p.mini?esc(p.mini.name):t('mt_none')}</span>${p.mini&&p.staff.some(m=>m.active)?`<button type="button" data-all="${p.mini.id}" title="${esc(t('mt_tick_tip'))}" onclick="tickAll('${p.mini.id}')"></button>`:''}</div>`:'')+p.staff.map(m=>`<label class="pk"><input type="checkbox" ${p.mini&&m.active?`data-mini="${p.mini.id}" value="${m.id}" `:''}${e.sel.has(m.id)?'checked':''} onchange="tickStaff('${m.id}',this.checked)"><span>${esc(m.full_name)}<span class="sub2" style="display:block;margin:0">${esc(gradeLabel(m.grade))}${p.mini&&p.mini.lead_staff===m.id?' · '+t('mt_lead'):''}</span></span>${
       m.active&&offTeam(m,c)&&!g.note?`<span class="chip bw">${t('tm_off')}</span>`:''}${m.active?'':`<span class="chip gone">${t('tm_left')}</span>`}${seesHead(m.head_person)?`<span class="ld">${nClients(staffLoad(m.id))}</span>`:''}</label>`).join('')).join('')}</div>`;}).join('');
   $('tmGrid').innerHTML=html||`<div class="hint">${t('tm_empty_list')}</div>`;
   $('tmSave').disabled=!html; tickCount();
@@ -4135,7 +4139,17 @@ function pickGroups(c){
   const rest=[...tmEdit.orig].map(staffById).filter(m=>m&&!ids.has(m.id));
   return rest.length?own.concat({id:'',title:t('tm_rest'),note:t('tm_rest_note'),staff:rest}):own;
 }
-function tickCount(){$('tmCount').textContent=t('n_selected',{n:tmEdit.sel.size})}
+function tickCount(){
+  $('tmCount').textContent=t('n_selected',{n:tmEdit.sel.size});
+  document.querySelectorAll('#tmGrid [data-all]').forEach(b=>{const k=t(miniBoxes(b.dataset.all).some(x=>!x.checked)?'mt_tick_all':'mt_untick_all'); b.textContent=k; b.setAttribute('aria-label',k+': '+b.previousElementSibling.textContent);});
+}
+// one mini team's boxes. People who have left aren't included: once they're taken off and saved, they can't be added back
+function miniBoxes(id){return [...document.querySelectorAll('#tmGrid input[data-mini]')].filter(b=>b.dataset.mini===id)}
+function tickAll(id){
+  const l=miniBoxes(id), on=l.some(b=>!b.checked);
+  l.forEach(b=>{b.checked=on; on?tmEdit.sel.add(b.value):tmEdit.sel.delete(b.value);});
+  tickCount();
+}
 function tickStaff(id,on){on?tmEdit.sel.add(id):tmEdit.sel.delete(id);tickCount();}
 function tickLastTeam(){const c=clientById(tmEdit.cid);teamMembers(c.id,tmEdit.year-1).forEach(m=>{if(carries(m,c))tmEdit.sel.add(m.id)});renderTeamPicker();}
 async function saveTeam(){
