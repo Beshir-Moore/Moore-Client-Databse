@@ -116,6 +116,66 @@
   .pksub button{margin-inline-start:auto;flex:none;padding:3px 9px;font-size:12px}
   #mnList .pk>span:first-of-type{min-width:0;overflow-wrap:anywhere}
   #mnList .chip{margin-inline-start:auto;overflow-wrap:anywhere}
+  /* calendars */
+  .calpanel{margin-bottom:16px}
+  .calbar{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:11px 16px;border-bottom:1px solid var(--line)}
+  .calnav,.calsel,.calseg{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .calnav button,.calseg button{padding:6px 11px;font-size:12.5px}
+  .calm{min-width:150px;text-align:center;font-size:15px}
+  .calseg{gap:0}.calseg button{border-radius:0}
+  .calseg button:first-child{border-start-start-radius:10px;border-end-start-radius:10px}.calseg button:last-child{border-start-end-radius:10px;border-end-end-radius:10px;border-inline-start:none}
+  .calseg button[aria-pressed=true]{background:var(--brand-soft);border-color:var(--brand);color:#00516e}
+  .calsel{margin-inline-start:auto}
+  .calsel select{padding:7px 9px;font-size:12.5px;max-width:190px}.calsel select.on{border-color:var(--brand);background:var(--brand-soft);font-weight:700}
+  .callg{display:flex;gap:6px;flex-wrap:wrap;padding:9px 16px;border-bottom:1px solid var(--line)}
+  .cev{display:block;width:100%;margin:3px 0 0;padding:3px 7px;border:1px solid transparent;border-inline-start:3px solid #7c879d;border-radius:6px;background:#eef1f8;color:#414c61;font-size:11.5px;line-height:1.35;font-weight:600;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  button.cev:hover{border-color:currentColor;color:var(--ink)}
+  .callg .cev{width:auto;margin:0}
+  .k-count{background:#e5f6fd;border-inline-start-color:#0098d1;color:#00516e}
+  .k-planning{background:#e8eefc;border-inline-start-color:#3b66d6;color:#1f3f94}
+  .k-interim{background:#efe9fb;border-inline-start-color:#7a55c7;color:#4a2e91}
+  .k-fieldwork{background:#fdf3e0;border-inline-start-color:#d08a00;color:#744900}
+  .k-review{background:#e3f1f1;border-inline-start-color:#2f8585;color:#1a5555}
+  .k-report{background:#e6f6ee;border-inline-start-color:#1f9d6b;color:#155c3c}
+  .k-audit{background:#fff;border:1px dashed #66738c;border-inline-start:3px solid #16202b;color:#16202b}
+  .cev.late{background:#fde9e9;border-inline-start-color:#d64352;color:#9c2f2f}
+  .cev.done{background:#f3f5f9;border-inline-start-color:#b4bccb;color:#55627a}
+  .cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+  .chd{padding:7px 4px;font-size:11.5px;font-weight:700;color:var(--muted);text-align:center;border-bottom:1px solid var(--line)}
+  .cday{min-width:0;min-height:88px;padding:4px 5px 7px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line)}
+  .cday:nth-child(7n){border-inline-end:none}
+  .cday.wk{background:#f7f9fc}.cday.off .cnum{color:#a3adbf}
+  .cnum{display:inline-block;border:none;background:none;padding:2px 7px;border-radius:9px;font-size:12px;font-weight:700;color:var(--muted)}
+  button.cnum:hover{background:var(--brand-soft)}
+  .cday.today .cnum{background:#0077a3;color:#fff}
+  .cmore{border:none;background:none;padding:3px 7px;font-size:11.5px;color:#0077a3}
+  .cagenda{display:none}
+  .cagd{padding:9px 14px;border-bottom:1px solid var(--line);font-size:13px}.cagd.today{background:var(--brand-soft)}
+  .cagd .cev,.cbox .cev{white-space:normal;overflow-wrap:anywhere;font-size:12.5px;padding:6px 9px}
+  .calnone{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px}.calnone button{padding:6px 11px;font-size:12.5px}
+  .calold{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;margin-bottom:12px;background:#fde9e9;color:#8f2b2b;font-size:13px;font-weight:600}.calold button{padding:6px 11px;font-size:12.5px}
+  .cyear{overflow-x:auto}
+  .cyr{display:grid;grid-template-columns:210px minmax(0,1fr);border-bottom:1px solid var(--line)}
+  .cyc{position:sticky;inset-inline-start:0;z-index:3;background:var(--panel);padding:8px 14px;font-size:12.5px;border-inline-end:1px solid var(--line);overflow-wrap:anywhere}
+  .cyt{position:relative}
+  .cyh .cyc{font-weight:700;align-content:center}.cyh .cyt{height:44px}
+  .cyh .cyt span{position:absolute;top:6px;padding-inline-start:5px;font-size:11.5px;line-height:1.35;font-weight:700;color:var(--muted)}
+  .cbar{position:absolute;z-index:2;min-width:24px;min-height:22px;margin:0;padding:2px 5px}
+  .cml,.cnow{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}.cnow{width:2px;background:#d64352;z-index:1}
+  .cbox+.cbox,.cbox+.cadd{margin-top:8px}.cbox .chip{overflow-wrap:anywhere}
+  .cbox>div{margin-top:3px}
+  .cbox .cst{display:block;font-size:11px}
+  .cplan td,.cplan th{min-width:128px}.cplan td:first-child,.cplan th:first-child{min-width:210px}.cplan th{white-space:normal}
+  .ccount td:first-child{min-width:170px}.ccount td:nth-child(3){min-width:200px}
+  .cadd{padding:3px 12px;color:var(--muted);border-style:dashed}
+  .clog td{overflow-wrap:anywhere}.clog td:last-child{min-width:210px}
+  .calrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px}
+  .calwarn{background:#fdf3e0;color:#744900;font-size:13px;font-weight:600;padding:9px 12px;border-radius:8px}
+  .capk{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.capk button{margin-inline-start:auto;padding:5px 10px;font-size:12px}
+  #caPeople .pk{align-items:flex-start}#caPeople .pk>span:first-of-type{min-width:0;overflow-wrap:anywhere}#caPeople .pk>.chip{margin-inline-start:auto}
+  #caPeople input,#caDone{flex:none;width:auto;margin:2px 0 0}.cbz .chip{border-radius:8px;white-space:normal}
+  .chist{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}.chist:last-of-type{border-bottom:none}
+  @media(max-width:700px){.cgrid{display:none}.cagenda{display:block}.calsel{margin-inline-start:0;width:100%}.calsel select{flex:1 1 130px;min-width:0;max-width:100%}.calm{min-width:125px}.cyr{grid-template-columns:118px minmax(0,1fr)}.cyc{padding:8px 10px}.cagd .cev{padding:9px 10px}}
   #ovMini .foot{position:sticky;bottom:0;background:var(--panel)}
   .tmmoves{padding:0}.tmmoves summary{cursor:pointer;padding:13px 18px;font-weight:700;font-size:14px}
   #ovTeam .foot{position:sticky;bottom:0;background:var(--panel)} /* Save stays in view above a long staff list */
@@ -329,6 +389,8 @@
       <button class="tab hidden" data-tab="managers" onclick="setTab('managers')" id="tabManagers" data-i18n="tab_by_manager">Clients by manager</button>
       <button class="tab hidden" data-tab="alloc" onclick="setTab('alloc')" id="tabAlloc" data-i18n="tab_alloc">Audit allocation</button>
       <button class="tab hidden" data-tab="team" onclick="setTab('team')" id="tabTeam" data-i18n="tab_team">Audit team</button>
+      <button class="tab hidden" data-tab="counts" onclick="setTab('counts')" id="tabCounts"><span data-i18n="tab_counts">Inventory counts</span><span id="countsBadge" class="abadge hidden"></span></button>
+      <button class="tab hidden" data-tab="plan" onclick="setTab('plan')" id="tabPlan"><span data-i18n="tab_plan">Audit plan</span><span id="planBadge" class="abadge hidden"></span></button>
       <button class="tab" data-tab="engagements" onclick="setTab('engagements')" data-i18n="tab_eng">All engagements</button>
       <button class="tab" data-tab="alerts" onclick="setTab('alerts')" id="tabAlerts"><span data-i18n="tab_deadlines">Deadlines</span><span id="alertBadge" class="abadge hidden"></span></button>
       <button class="tab" data-tab="clients" onclick="setTab('clients')" id="tabClients">Client ranking</button>
@@ -358,6 +420,8 @@
       <div id="tab-services" class="hidden"><div id="servicesTable"></div></div>
       <div id="tab-alloc" class="hidden"><div id="allocTable"></div></div>
       <div id="tab-team" class="hidden"><div id="teamTable"></div></div>
+      <div id="tab-counts" class="hidden"><div id="countsTable"></div></div>
+      <div id="tab-plan" class="hidden"><div id="planTable"></div></div>
       <div id="tab-compliance" class="hidden"><div id="complianceTable"></div></div>
       <div id="tab-alerts" class="hidden"><div id="alertsTable"></div></div>
       <div id="tab-followups" class="hidden"><div id="followupsTable"></div></div>
@@ -542,6 +606,32 @@
     <div class="hint" id="paHint"></div>
   </div>
   <div class="foot"><button onclick="closeModal('ovPerson')" data-i18n="cancel">Cancel</button><button id="paSave" class="primary" onclick="savePerson()" data-i18n="pa_save">Add</button></div>
+</div></div>
+
+<!-- CALENDAR ENTRY -->
+<div class="overlay" id="ovCal"><div class="modal" style="max-width:760px">
+  <h3 id="caTitle">Calendar</h3>
+  <div class="body">
+    <div class="calrow"><div class="field"><label for="caClient" data-i18n="th_client">Client</label><select id="caClient" onchange="caPick()"></select></div>
+    <div class="field"><label for="caYear" data-i18n="tm_year">Audit year</label><select id="caYear" onchange="caPick()"></select></div></div>
+    <div class="hint" id="caInfo"></div>
+    <div class="calwarn hidden" id="caWarn" role="status"></div>
+    <div class="calrow" id="caKindRow"><div class="field"><label for="caKind" data-i18n="cal_stage">Stage</label><select id="caKind" onchange="caKindSet()"></select></div>
+    <div class="field" id="caNameF"><label for="caName" data-i18n="cal_name">Name (for example: Tax file)</label><input id="caName" maxlength="80" dir="auto"></div></div>
+    <div class="calrow"><div class="field"><label for="caStart" id="caStartL">Start date</label><input id="caStart" type="date" onchange="caBusy()"></div>
+    <div class="field"><label for="caEnd" id="caEndL">End date</label><input id="caEnd" type="date" onchange="caBusy()"></div>
+    <div class="field" id="caDeadF"><label for="caDead" data-i18n="cal_deadline">Deadline</label><input id="caDead" type="date"></div></div>
+    <div class="calrow" id="caCountRow"><div class="field"><label for="caTime" data-i18n="cal_time">Time (optional)</label><input id="caTime" type="time"></div>
+    <div class="field"><label for="caPlace" data-i18n="cal_place">Place (optional)</label><input id="caPlace" maxlength="200" dir="auto"></div></div>
+    <div><div class="pkhd capk"><span data-i18n="cal_people">Team</span> <span class="hint" id="caCount"></span><button type="button" id="caTeamBtn" onclick="caTickTeam()"></button></div>
+    <div class="hint" id="caBusyErr" role="status"></div></div>
+    <div class="pkgrid" id="caPeople"></div>
+    <div class="hint" id="caHidden"></div>
+    <div class="field"><label for="caNote" data-i18n="cal_note">Note (optional)</label><textarea id="caNote" rows="2"></textarea></div>
+    <label class="pk"><input type="checkbox" id="caDone"> <span id="caDoneL">Done</span></label>
+    <div id="caHist" class="hidden"></div>
+  </div>
+  <div class="foot"><button id="caDel" class="del" style="margin-inline-end:auto" onclick="deleteCal()" data-i18n="cal_del">Delete</button><button onclick="closeModal('ovCal')" data-i18n="cancel">Cancel</button><button id="caSave" class="primary" onclick="saveCal()" data-i18n="save">Save</button></div>
 </div></div>
 
 <!-- BACKUP -->
@@ -934,6 +1024,31 @@ const I18N={
   mt_confirm_del:"Delete the mini team “{n}”? Its members stay in {h}'s team, and client teams don't change.", mt_move_note:"Anyone in a mini team will be taken out of it.",
   mt_tip:"You can also split a team into mini teams. Its audit head can see them but can't change them. Mini teams don't change client teams or who can open which clients.", mt_tip_head:"HR and the equity partners set up your mini teams.",
   mt_tick_all:"Tick all", mt_untick_all:"Untick all", mt_tick_tip:"Ticks or unticks everyone in this mini team, except anyone marked as “left”. Nothing is saved until you press Save.",
+  tab_counts:"Inventory counts", tab_plan:"Audit plan", cal_load_err:"Could not load the calendars: ",
+  cal_hint_eq:"You can see and change every audit head's calendar. Choose a head to see only theirs. “Changes” shows who changed what.",
+  cal_hint_head:"This is your calendar for your clients. Managers can add and change entries for the clients they are in charge of. “Changes” shows who changed what.",
+  cal_hint_mgr:"You can add and change entries for the clients you are in charge of. Their audit head can see every change. Only the head can delete an entry.",
+  cal_hint_mgr_ct:"You can add and change counts for the clients you are in charge of. Their audit head can see every change. Only the head can delete a count or mark “No count needed”.",
+  cal_k_count:"Inventory count", cal_k_nocount:"No count needed", cal_k_planning:"Planning", cal_k_interim:"Interim", cal_k_fieldwork:"Year-end fieldwork", cal_s_fieldwork:"Fieldwork", cal_k_review:"Review", cal_k_report:"Report", cal_k_other:"Other item", cal_k_audit:"Audit due date",
+  cal_ev_start:"{k} starts", cal_ev_end:"{k} ends", cal_ev_due:"{k} due", cal_due_on:"due {d}", cal_late:"Past its date", cal_done:"Done", cal_done_count:"The count is done",
+  cal_heads:"All audit heads", cal_anyone:"Everyone", cal_view_year:"Year", cal_view_month:"Month", cal_prev:"Previous month", cal_next:"Next month", cal_today:"Today", cal_more:"+{n} more", cal_less:"Show less",
+  cal_add_counts:"+ Add a count", cal_add_plan:"+ Add to the plan", cal_add_on:"Add on {d}", cal_add_for:"Add: {k}, {n}", cal_empty:"Nothing in {m}.", cal_jump:"Go to {d}", cal_empty_y:"Nothing planned for {y} yet.",
+  cal_other_late:"Audit year {y} has {n} client(s) with something past its date.", cal_show_year:"Show {y}",
+  cal_f_all:"All clients", cal_f_none:"Not planned", cal_f_none_pl:"Nothing planned", cal_f_part:"Some stages missing", cal_f_soon:"In the next {n} days", cal_f_late:"Past its date", cal_f_late_ct:"Date passed, not marked done", cal_f_done:"Done", cal_f_nocount:"No count needed",
+  ct_sum:"{p} of {t} clients have a count · {n} need no count · {u} not planned", pl_sum:"{p} of {t} clients have all 5 stages planned · {u} have nothing planned",
+  cal_th_ye:"Year end", cal_th_other:"Other items", cal_undo:"Undo",
+  cal_new_counts:"Add an inventory count", cal_new_plan:"Add to the audit plan", cal_pick_client:"Choose a client", cal_stage:"Stage", cal_pick_stage:"Choose a stage", cal_taken:"already added", cal_name:"Name (for example: Tax file)",
+  cal_date:"Count date", cal_last_day:"Last day (if more than one)", cal_start:"Start date", cal_end:"End date", cal_deadline:"Deadline", cal_time:"Time (optional)", cal_place:"Place (optional)", cal_people:"Team", cal_note:"Note (optional)", cal_del:"Delete",
+  cal_ye:"Year end: {d}", cal_is_nocount:"This client is marked “No count needed” for {y}. Its audit head can undo that in the list.",
+  cal_team:"Client's team for {y}", cal_tick_team:"Tick the client's team ({n})", cal_kept:"Already on this entry", cal_kept_note:"You can take them off. Once saved, you can't add them back yourself.",
+  cal_no_team:"Nobody is on this client's team for {y} yet. Once its audit head sets the team on the Audit team page, you can choose people here.", cal_hidden:"{n} more on this entry that you can't see. They stay on it.",
+  cal_b_count:"On another count", cal_b_interim:"Interim visit", cal_b_fieldwork:"Fieldwork", cal_elsewhere:"another client", cal_busy_err:"Couldn't check who is already booked.",
+  cal_clash:"Already on another count on these dates:\n\n{l}\n\nSave anyway?", cal_del_q:"Delete this entry? It will still be in the list of changes.\n\n{n}",
+  cal_e_client:"Choose a client.", cal_e_stage:"Choose a stage.", cal_e_name:"Enter a name for this item.", cal_e_bad:"One of the dates or times isn't complete. Please check them.", cal_e_count:"Enter the date of the count.", cal_e_start:"Enter a start date as well as the end date.", cal_e_date:"Enter a start date or a deadline.", cal_e_end:"The end date is before the start date.", cal_e_due:"The deadline is before the start date.", cal_e_range:"Check the dates. For audit year {y}, they must be between {a} and {b}.",
+  cal_log:"Changes", cal_log_last:"latest: {n}, {d}", cal_log_none:"No changes yet.", cal_log_older:"Load older changes", cal_log_all:"Show all {n}", cal_log_err:"Could not load the changes: ", cal_th_when:"When", cal_th_who:"Who", cal_th_what:"What changed",
+  cal_a_add:"Added", cal_a_edit:"Changed", cal_a_delete:"Deleted", cal_a_merge:"Moved here from a merged client", cal_nc_add:"Marked “No count needed”", cal_nc_del:"“No count needed” removed",
+  cal_h_title:"Name", cal_h_start_date:"Start date", cal_h_end_date:"End date", cal_h_deadline:"Deadline", cal_h_start_time:"Time", cal_h_place:"Place", cal_h_note:"Note", cal_h_done:"Done", cal_h_team:"Team", cal_h_in:"Added to the team", cal_h_out:"Taken off the team", cal_h_merged:"Merged client: {n}", cal_from_to:"{a} → {b}", cal_yes:"Yes", cal_no:"No",
+  hm_cal_counts:"Clients with a count past its date, not marked done", hm_cal_plan:"Clients with audit plan items past their date", hm_cal_soon:"Clients with an inventory count in the next {n} days",
   pa_add:"Add:", pa_head:"+ Audit head", pa_mgr:"+ Manager", pa_staff:"+ Staff", pa_save:"Add", pa_head_t:"Add an audit head", pa_mgr_t:"Add a manager", pa_heads_n:"Audit heads ({n}):", pa_mgrs_n:"Managers ({n}):",
   pa_head_hint:"They get their own team on this page, and you can allocate clients to them. To let them sign in, save their email here, then give that email the “Partner (non-equity)” role in Settings before they sign up.",
   pa_mgr_hint:"You can put managers in charge of clients. If they aren't on the audit staff list yet, they are added to the team you choose. To let them sign in, save their email here, then give that email a role in Settings before they sign up.",
@@ -1308,6 +1423,31 @@ const I18N={
   mt_confirm_del:"حذف الفريق الفرعي «{n}»؟ سيبقى أعضاؤه في فريق {h}، ولن تتغير فرق العملاء.", mt_move_note:"سيتم إخراج أي شخص موجود في فريق فرعي منه.",
   mt_tip:"يمكنك أيضًا تقسيم الفريق إلى فرق فرعية. يستطيع رئيس المراجعة رؤيتها دون تعديلها. ولا تغيّر الفرق الفرعية فرق العملاء أو من يمكنه فتح ملفات العملاء.", mt_tip_head:"تُعِد الموارد البشرية والشركاء أصحاب الحصص الفرق الفرعية في فريقك.",
   mt_tick_all:"تحديد الكل", mt_untick_all:"إلغاء تحديد الكل", mt_tick_tip:"يحدّد كل أفراد هذا الفريق الفرعي أو يلغي تحديدهم، باستثناء من ترك العمل. لا يُحفظ شيء حتى تضغط «حفظ».",
+  tab_counts:"جرد المخزون", tab_plan:"خطة المراجعة", cal_load_err:"تعذّر تحميل التقويمات: ",
+  cal_hint_eq:"يمكنك الاطلاع على تقويم كل رئيس مراجعة وتعديله. اختر رئيس مراجعة لعرض تقويمه فقط. تعرض «التغييرات» من غيّر ماذا.",
+  cal_hint_head:"هذا تقويمك لعملائك. يمكن للمديرين إضافة البنود وتعديلها للعملاء المسؤولين عنهم. تعرض «التغييرات» من غيّر ماذا.",
+  cal_hint_mgr:"يمكنك إضافة البنود وتعديلها للعملاء المسؤول عنهم. يرى رئيس المراجعة كل تغيير، وهو وحده من يمكنه حذف البنود.",
+  cal_hint_mgr_ct:"يمكنك إضافة عمليات الجرد وتعديلها للعملاء المسؤول عنهم. يرى رئيس المراجعة كل تغيير، وهو وحده من يمكنه حذف الجرد أو اختيار «لا يلزم جرد».",
+  cal_k_count:"جرد مخزون", cal_k_nocount:"لا يلزم جرد", cal_k_planning:"التخطيط", cal_k_interim:"المراجعة المبدئية", cal_k_fieldwork:"العمل الميداني لنهاية السنة", cal_s_fieldwork:"العمل الميداني", cal_k_review:"مراجعة الملف", cal_k_report:"التقرير", cal_k_other:"بند آخر", cal_k_audit:"موعد استحقاق المراجعة",
+  cal_ev_start:"بداية: {k}", cal_ev_end:"نهاية: {k}", cal_ev_due:"موعد نهائي: {k}", cal_due_on:"الموعد النهائي {d}", cal_late:"تجاوز موعده", cal_done:"تم", cal_done_count:"تم الجرد",
+  cal_heads:"كل رؤساء المراجعة", cal_anyone:"الجميع", cal_view_year:"السنة", cal_view_month:"الشهر", cal_prev:"الشهر السابق", cal_next:"الشهر التالي", cal_today:"اليوم", cal_more:"+{n} أخرى", cal_less:"عرض أقل",
+  cal_add_counts:"+ إضافة جرد", cal_add_plan:"+ إضافة إلى الخطة", cal_add_on:"إضافة في {d}", cal_add_for:"إضافة: {k}، {n}", cal_empty:"لا يوجد شيء في {m}.", cal_jump:"الانتقال إلى {d}", cal_empty_y:"لم يُخطط لشيء لسنة {y} بعد.",
+  cal_other_late:"سنة المراجعة {y}: عدد العملاء الذين لديهم ما تجاوز موعده: {n}.", cal_show_year:"عرض {y}",
+  cal_f_all:"كل العملاء", cal_f_none:"لم يُخطط له", cal_f_none_pl:"بدون أي تخطيط", cal_f_part:"بعض المراحل ناقصة", cal_f_soon:"خلال {n} يومًا القادمة", cal_f_late:"تجاوز موعده", cal_f_late_ct:"مرّ التاريخ ولم يُسجل إتمامه", cal_f_done:"تم", cal_f_nocount:"لا يلزم جرد",
+  ct_sum:"لديهم جرد: {p} من {t} عميل · لا يلزمهم جرد: {n} · لم يُخطط لهم: {u}", pl_sum:"المراحل الخمس كلها مخططة: {p} من {t} عميل · بدون أي تخطيط: {u}",
+  cal_th_ye:"نهاية السنة", cal_th_other:"بنود أخرى", cal_undo:"تراجع",
+  cal_new_counts:"إضافة جرد مخزون", cal_new_plan:"إضافة إلى خطة المراجعة", cal_pick_client:"اختر عميلًا", cal_stage:"المرحلة", cal_pick_stage:"اختر مرحلة", cal_taken:"مضافة بالفعل", cal_name:"الاسم (مثال: الملف الضريبي)",
+  cal_date:"تاريخ الجرد", cal_last_day:"آخر يوم (إذا كان أكثر من يوم)", cal_start:"تاريخ البداية", cal_end:"تاريخ النهاية", cal_deadline:"الموعد النهائي", cal_time:"الوقت (اختياري)", cal_place:"المكان (اختياري)", cal_people:"الفريق", cal_note:"ملاحظة (اختيارية)", cal_del:"حذف",
+  cal_ye:"نهاية السنة المالية: {d}", cal_is_nocount:"هذا العميل محدد له «لا يلزم جرد» لسنة {y}. يمكن لرئيس المراجعة التراجع عن ذلك من القائمة.",
+  cal_team:"فريق العميل لسنة {y}", cal_tick_team:"تحديد فريق العميل ({n})", cal_kept:"موجودون بالفعل في هذا البند", cal_kept_note:"يمكنك إزالتهم، وبعد الحفظ لا يمكنك إعادتهم بنفسك.",
+  cal_no_team:"لا يوجد أحد في فريق هذا العميل لسنة {y} بعد. عندما يحدد رئيس المراجعة الفريق من صفحة «فريق المراجعة»، يمكنك اختيار الأفراد هنا.", cal_hidden:"يوجد في هذا البند {n} آخرون لا يمكنك رؤيتهم، وسيبقون فيه.",
+  cal_b_count:"في جرد آخر", cal_b_interim:"مراجعة مبدئية", cal_b_fieldwork:"عمل ميداني", cal_elsewhere:"عميل آخر", cal_busy_err:"تعذّر التحقق ممن لديهم ارتباطات أخرى.",
+  cal_clash:"مرتبطون بجرد آخر في هذه التواريخ:\n\n{l}\n\nهل تريد الحفظ على أي حال؟", cal_del_q:"حذف هذا البند؟ سيبقى ظاهرًا في قائمة التغييرات.\n\n{n}",
+  cal_e_client:"اختر عميلًا.", cal_e_stage:"اختر مرحلة.", cal_e_name:"أدخل اسمًا لهذا البند.", cal_e_bad:"أحد التواريخ أو الأوقات غير مكتمل. يُرجى مراجعتها.", cal_e_count:"أدخل تاريخ الجرد.", cal_e_start:"أدخل تاريخ البداية مع تاريخ النهاية.", cal_e_date:"أدخل تاريخ البداية أو الموعد النهائي.", cal_e_end:"تاريخ النهاية قبل تاريخ البداية.", cal_e_due:"الموعد النهائي قبل تاريخ البداية.", cal_e_range:"راجع التواريخ. لسنة المراجعة {y}، يجب أن تكون بين {a} و{b}.",
+  cal_log:"التغييرات", cal_log_last:"الأحدث: {n}، {d}", cal_log_none:"لا توجد تغييرات بعد.", cal_log_older:"تحميل التغييرات الأقدم", cal_log_all:"عرض الكل ({n})", cal_log_err:"تعذّر تحميل التغييرات: ", cal_th_when:"متى", cal_th_who:"من", cal_th_what:"ما الذي تغيّر",
+  cal_a_add:"إضافة", cal_a_edit:"تعديل", cal_a_delete:"حذف", cal_a_merge:"نُقل إلى هنا من عميل مدمج", cal_nc_add:"تم اختيار «لا يلزم جرد»", cal_nc_del:"أُلغي اختيار «لا يلزم جرد»",
+  cal_h_title:"الاسم", cal_h_start_date:"تاريخ البداية", cal_h_end_date:"تاريخ النهاية", cal_h_deadline:"الموعد النهائي", cal_h_start_time:"الوقت", cal_h_place:"المكان", cal_h_note:"الملاحظة", cal_h_done:"تم", cal_h_team:"الفريق", cal_h_in:"أُضيف إلى الفريق", cal_h_out:"أُزيل من الفريق", cal_h_merged:"العميل المدمج: {n}", cal_from_to:"{a} ← {b}", cal_yes:"نعم", cal_no:"لا",
+  hm_cal_counts:"عملاء لديهم جرد مرّ تاريخه ولم يُسجل إتمامه", hm_cal_plan:"عملاء لديهم بنود في خطة المراجعة تجاوزت موعدها", hm_cal_soon:"عملاء لديهم جرد خلال {n} يومًا القادمة",
   pa_add:"إضافة:", pa_head:"+ رئيس مراجعة", pa_mgr:"+ مدير", pa_staff:"+ فرد", pa_save:"إضافة", pa_head_t:"إضافة رئيس مراجعة", pa_mgr_t:"إضافة مدير", pa_heads_n:"رؤساء المراجعة ({n}):", pa_mgrs_n:"المديرون ({n}):",
   pa_head_hint:"سيظهر له فريق خاص به في هذه الصفحة، ويمكنك توزيع العملاء عليه. ليتمكن من تسجيل الدخول، احفظ بريده الإلكتروني هنا، ثم حدد لهذا البريد صلاحية «شريك (غير مساهم)» في الإعدادات قبل أن ينشئ حسابه.",
   pa_mgr_hint:"يمكنك اختيار المدير مسؤولًا عن عملاء. إذا لم يكن في قائمة أفراد المراجعة، فسيُضاف إلى الفريق الذي تختاره. ليتمكن من تسجيل الدخول، احفظ بريده الإلكتروني هنا، ثم حدد صلاحية لهذا البريد في الإعدادات قبل أن ينشئ حسابه.",
@@ -1816,6 +1956,7 @@ function setupChrome(){
   $('tabServices').classList.toggle('hidden',!can('seeDashboard'));   // revenue by service: equity partners
   $('tabAlloc').classList.toggle('hidden',!can('assignClients'));     // audit allocation: equity partners
   $('tabTeam').classList.toggle('hidden',!teamTab());                 // audit team: equity partners, audit heads, managers, HR admins
+  calTabs();                                                          // calendars: equity partners, audit heads, managers
   const hr=hrOnly();                                                  // the separate HR role has no clients, so it gets only the audit team page
   ['home','list','groups','engagements','alerts','followups'].forEach(x=>document.querySelector(`#tabs .tab[data-tab="${x}"]`).classList.toggle('hidden',hr));
   document.querySelector('.toolbar').classList.toggle('hidden',hr);
@@ -2161,9 +2302,11 @@ function homeCards(A){
     ['left','off','none'].forEach(k=>add('team_'+k,mine.filter(f[k]).length,'blue',y));
     if(canMoveStaff())add('nohead',(data.auditStaff||[]).filter(m=>m.active&&!isHeadId(m.head_person)).length,'blue');
   }
+  if(calOn())['counts','plan'].forEach(p=>{const x=calLate(p)[0]; if(x)add('cal_'+p,x.n,'red',t('hm_year',{y:x.y}));});
   if(can('backup')){const d=bkAge();   // days since the last backup
     if(d===null)out.push({k:'backup',n:'!',tone:'blue',sub:t('bk_never')}); else add('backup_due',d>=BK_DAYS?d:0,'red',bkLastText());}
   add('soon',A.soon.length,'yellow',A.soon.length?t('hm_next',{x:dueText(A.soon[0].e.due_date)}):'',{n:DUE_SOON_DAYS});
+  if(calOn())add('cal_soon',calClients().filter(c=>calFlags('counts',c).soon).length,'yellow',t('hm_year',{y:teamYear}),{n:DUE_SOON_DAYS});
   add('fu_soon',fu('soon'),'yellow',t('hm_fu_sub'));
   if(can('requestRemoval')){
     const own=(data.removalReqs||[]).filter(r=>r.requested_by===state.user.id), from=addDays(todayISO(),-7);
@@ -2187,6 +2330,8 @@ function homeGo(k){
   else if(k==='unassigned'){tab='alloc';allocShowAll=false;allocFirst='';allocCell={risk:'',col:'__un'};}
   else if(k==='nohead')tab='team';
   else if(k.startsWith('team_')){const h=myHeadIds(); tab='team'; teamF.staff=''; teamF.head=k!=='team_all'&&h.length===1?h[0]:''; teamF.show=k==='team_all'?'':k.slice(5); at='tmClients';}
+  else if(k.startsWith('cal_')){tab=k==='cal_plan'?'plan':'counts'; at=tab+'Clients'; calF.head=''; calF.who[tab]=''; calF.show[tab]=k==='cal_soon'?'soon':'late';
+    const x=k==='cal_soon'?null:calLate(tab)[0]; if(x&&x.y!==teamYear)calOld(tab,x.y);}   // nothing late this year: open the year that has some
   else if(k.startsWith('m_'))LF.missing=k.slice(2);
   setTab(tab); renderAll();
   const e=at&&$(at); if(e)e.scrollIntoView({block:'start'}); else window.scrollTo(0,0);
@@ -2226,7 +2371,7 @@ function renderHome(){
 }
 
 /* ============ RENDER ============ */
-function renderAll(){ renderReqBadge(); renderHome(); if(can('seePortfolioDash')){renderStats();renderClients();} if(can('seePortfolioDash')||can('assignClients'))renderPeople(); renderEng(); renderList(); renderAlerts(); if(can('viewCompliance'))renderCompliance(); if(can('seeDashboard'))renderServices(); if(can('assignClients'))renderAllocation(); if(teamTab())renderTeam(); if(can('manageUsers'))renderUsers(); }
+function renderAll(){ renderReqBadge(); renderHome(); if(can('seePortfolioDash')){renderStats();renderClients();} if(can('seePortfolioDash')||can('assignClients'))renderPeople(); renderEng(); renderList(); renderAlerts(); if(can('viewCompliance'))renderCompliance(); if(can('seeDashboard'))renderServices(); if(can('assignClients'))renderAllocation(); if(teamTab())renderTeam(); renderCal(); if(can('manageUsers'))renderUsers(); }
 
 function renderStats(){
   const el=$('stats'); const clients=data.clients.length;
@@ -3727,7 +3872,7 @@ function setAllocFirst(v){allocFirst=v;allocCell=null;renderAllocation();}   // 
    The database hides rows people may not see without an error, so only an equity partner's login gives a full copy: this is checked
    at the start and again before the backup is called complete.
    When a table or a file store is added to the database, ADD IT HERE TOO. ---- */
-const BK_TABLES={app_settings:'key',audit_alloc_notices:'id',audit_mini_teams:'id',audit_staff:'id',audit_staff_moves:'id',audit_teams:'client_id,audit_year,staff_id',
+const BK_TABLES={app_settings:'key',audit_alloc_notices:'id',audit_calendar:'id',audit_calendar_changes:'id',audit_mini_teams:'id',audit_staff:'id',audit_staff_moves:'id',audit_teams:'client_id,audit_year,staff_id',
   client_delete_requests:'id',client_groups:'id',client_managers:'client_id,user_id',clients:'id',compliance_documents:'id',compliance_reviews:'id',
   deleted_clients:'id',deleted_users:'id',engagements:'id',invited_roles:'email',people:'id',profiles:'id',rates:'currency'};   // table: its key, used to read it in a fixed order
 const BK_STORES=['engagement-letters','kyc-documents','client-logos'];
@@ -3934,6 +4079,7 @@ const moveSel=new Set();   // people ticked to move to another head
 const teamF={show:'',head:'',staff:''};   // filters on the audit team page
 function gradeLabel(g){return GRADES.includes(g)?t('gr_'+g):(g||'')}
 function defaultTeamYear(){const d=new Date();return d.getMonth()>=6?d.getFullYear():d.getFullYear()-1}   // Jan–Jun: still auditing last year's year-ends
+function teamYears(){const l=[];for(let y=Math.max(defaultTeamYear()+1,teamYear);y>=Math.min(defaultTeamYear()-3,teamYear);y--)l.push(y);return l}   // the years to choose from
 function myPeople(){const u=state.user&&state.user.id;return u?(data.persons||[]).filter(p=>p.active&&p.user_id===u):[]}
 function isMyHead(pid){return !!pid&&myPeople().some(p=>p.audit_signer&&p.id===pid)}
 function amHead(){return myPeople().some(p=>p.audit_signer)}
@@ -3973,18 +4119,20 @@ async function pageAll(q){   // the database returns at most 1,000 rows at a tim
   const out=[];
   for(let i=0;;i+=1000){const r=await q().range(i,i+999); if(r.error)return r; const d=r.data||[]; out.push(...d); if(d.length<1000)return {data:out,error:null};}
 }
-// loads one audit year plus the year before it; the year on screen changes only once its data has arrived
+// loads one audit year plus the years before and after it; the year on screen changes only once its data has arrived
 async function loadTeams(y){
   const no=++teamLoadNo;
-  if(!teamUser()){data.teamReady=false;data.teamErr='';data.auditStaff=[];data.miniTeams=[];data.miniReady=false;data.teamIdx={};data.staffLoad={};data.staffMoves=[];return true}
+  if(!teamUser()){data.teamReady=false;data.teamErr='';data.auditStaff=[];data.miniTeams=[];data.miniReady=false;data.teamIdx={};data.staffLoad={};data.staffMoves=[];calLoaded(false);return true}
   y=y||teamYear||defaultTeamYear();
-  const wantMini=canMoveStaff()||amHead();
-  const [sf,tm,ld,mv,mt]=await Promise.all([
+  const wantMini=canMoveStaff()||amHead(), wantCal=calUser();
+  const [sf,tm,ld,mv,mt,ca,lg]=await Promise.all([
     pageAll(()=>sb.from('audit_staff').select('*').order('full_name').order('id')),
-    pageAll(()=>sb.from('audit_teams').select('client_id,audit_year,staff_id').in('audit_year',[y,y-1]).order('client_id').order('audit_year').order('staff_id')),
+    pageAll(()=>sb.from('audit_teams').select('client_id,audit_year,staff_id').in('audit_year',[y,y-1,y+1]).order('client_id').order('audit_year').order('staff_id')),
     sb.rpc('audit_staff_load',{yr:y}),
     canMoveStaff()?sb.from('audit_staff_moves').select('*').order('id',{ascending:false}).limit(50):{data:[],error:null},
     wantMini?pageAll(()=>sb.from('audit_mini_teams').select('*').order('name').order('id')):{data:[],error:null},
+    wantCal?pageAll(()=>sb.from('audit_calendar').select('*').in('audit_year',[y,y-1,y+1]).order('id')):{data:[],error:null},
+    wantCal&&calSeesLog()?sb.from('audit_calendar_changes').select('*').order('id',{ascending:false}).limit(CAL_LOG):{data:[],error:null},
   ]);
   if(no!==teamLoadNo)return true;   // a newer load has started
   const noMini=!!mt.error&&['PGRST205','42P01'].includes(mt.error.code);   // mini teams are not set up in the database yet: everything else still works
@@ -3993,14 +4141,16 @@ async function loadTeams(y){
     if(data.teamReady&&teamYear&&y!==teamYear){alert(t('tm_load_err')+err.message);return false}   // stay on the year already shown
     data.teamReady=false;
     data.teamErr=['PGRST205','PGRST202','42P01','42883'].includes(err.code)?'':(err.message||'error');   // '' = not set up in the database yet
+    calLoaded(false,null,null,data.teamErr);
     return false;
   }
   const idx={}; tm.data.forEach(r=>{const k=r.client_id+'|'+r.audit_year;(idx[k]=idx[k]||[]).push(r.staff_id);});
   data.auditStaff=sf.data; data.teamIdx=idx; data.staffMoves=mv.data||[]; data.miniTeams=noMini?[]:mt.data||[]; data.miniReady=wantMini&&!noMini; data.staffLoad={}; (ld.data||[]).forEach(r=>data.staffLoad[r.staff_id]=r.n);
   teamYear=y; data.teamReady=true; data.teamErr='';
+  calLoaded(wantCal,ca,lg);
   return true;
 }
-async function reloadTeams(y){await loadTeams(y);renderTeam();if(can('assignClients'))renderAllocation();}
+async function reloadTeams(y){await loadTeams(y);renderTeam();renderCal();if(can('assignClients'))renderAllocation();}
 function teamBtn(c){
   const l=teamMembers(c.id), b=l.filter(m=>m.active&&offTeam(m,c)).length, gone=l.filter(m=>!m.active).length;
   const tip=l.map(m=>m.full_name+' ('+gradeLabel(m.grade)+')'+(m.active?offTeam(m,c)?' – '+t('tm_off'):'':' – '+t('tm_left'))).join(', ');
@@ -4048,7 +4198,7 @@ function renderTeam(){
   if(teamF.staff&&!staffById(teamF.staff))teamF.staff='';
   [...moveSel].forEach(id=>{const m=staffById(id);if(!mover||!m||!m.active)moveSel.delete(id);});
   const groups=staffGroups(x=>isMyHead(x.id)), shown=groups.flatMap(g=>g.staff);
-  const years=[]; for(let y=Math.max(defaultTeamYear()+1,teamYear);y>=Math.min(defaultTeamYear()-3,teamYear);y--)years.push(y);
+  const years=teamYears();
   const scope=teamScope(), staffed=scope.filter(c=>teamIds(c.id).length).length, nCopy=teamCopyable().length, nLeft=shown.filter(m=>!m.active).length;
   const max=Math.max(1,...shown.filter(m=>m.active).map(m=>staffLoad(m.id)));
   const cards=groups.map(g=>{
@@ -4682,9 +4832,403 @@ async function saveAssign(){
   closeModal('ovAssign'); await refresh();
 }
 
+/* ============ AUDIT CALENDARS: year-end inventory counts, and the audit year plan ============
+   Equity partners see every audit head's clients, heads only their own, and managers the clients they are in charge of. All three
+   can add and change entries. Only the client's head and the equity partners can delete one, mark "No count needed", or see who
+   changed what. The database enforces the same rules (audit-calendars.sql). Until that script has been run, both pages stay hidden. */
+const CAL_STAGES=['planning','interim','fieldwork','review','report'];
+const CAL_KINDS={counts:['count','nocount'],plan:CAL_STAGES.concat('other')};
+const CAL_SHOW={counts:['none','soon','late','done','nocount'],plan:['none','part','soon','late']};   // the "Show" filter on each page
+const CAL_LOG=200;   // how many changes are loaded at first
+const calF={y:0,head:'',who:{counts:'',plan:''},show:{counts:'',plan:''},month:{counts:'',plan:''},view:'year',day:''};
+let calLogOpen=false, caBusyNo=0, caEdit=null;
+function calUser(){return state.role==='partner'||(state.role!=='none'&&!hrOnly()&&(amHead()||isMgr()))}
+function calLoaded(want,ca,lg,err){   // keep what was loaded. err = why nothing could be loaded; not set up in the database yet = both pages stay hidden
+  const missing=!!(want&&ca.error)&&['PGRST205','42P01'].includes(ca.error.code), ok=!!want&&!ca.error, first=e=>e.start_date||e.deadline||'';
+  data.cal=ok?ca.data.slice().sort((a,b)=>first(a).localeCompare(first(b))||a.id.localeCompare(b.id)):[]; data.calIdx={};
+  data.cal.forEach(e=>{const k=e.client_id+'|'+e.audit_year;(data.calIdx[k]=data.calIdx[k]||[]).push(e);});
+  data.calLog=ok&&lg.data||[]; data.calLogMore=data.calLog.length===CAL_LOG; data.calLogErr=ok&&lg.error?lg.error.message||'error':'';
+  data.calReady=ok; data.calErr=ok||missing?'':want?ca.error.message||'error':err||'';
+}
+function calOn(){return !!data.calReady&&teamOn()&&calUser()}
+function calTab(){return calUser()&&(!!data.calReady||!!data.calErr)}
+function calTabs(){['Counts','Plan'].forEach(x=>$('tab'+x).classList.toggle('hidden',!calTab()));}
+function calSeesLog(){return state.role==='partner'||amHead()}                         // may see who changed what
+function calOk(c){return !!c&&!c.former&&!c.audit_excluded&&canSeeTeam(c)}              // a client this person may plan
+function calFor(cid,page,y){return ((data.calIdx||{})[cid+'|'+(y||teamYear)]||[]).filter(e=>CAL_KINDS[page].includes(e.kind))}
+// the same clients as on the audit team page, plus any that already have entries for that year
+function calClients(y){
+  y=y||teamYear; const s=new Set(auditSigners().map(p=>p.id));
+  return data.clients.filter(c=>calOk(c)&&(inAuditScope(c,s)||teamIds(c.id,y).length||(data.calIdx||{})[c.id+'|'+y]));
+}
+function calDue(e){return e.deadline||e.end_date||(e.kind==='count'?e.start_date:null)}   // a stage with only a start date is never late
+function calState(e){const d=calDue(e), now=todayISO(); return e.done?'done':!d?'open':d<now?'late':d<=addDays(now,DUE_SOON_DAYS)?'soon':'open'}
+function calFlags(page,c,y){
+  const l=calFor(c.id,page,y), st=l.map(calState), jobs=l.filter(e=>e.kind!=='nocount');
+  return {none:!l.length,late:st.includes('late'),soon:st.includes('soon'),nocount:l.length>jobs.length,
+    done:page==='counts'&&jobs.length>0&&jobs.every(e=>e.done),part:l.length>0&&CAL_STAGES.some(k=>!l.some(e=>e.kind===k))};
+}
+function calLate(page){   // the loaded years with something past its date, this year first, and how many clients
+  return [teamYear,teamYear-1,teamYear+1].map(y=>({y,n:calClients(y).filter(c=>calFlags(page,c,y).late).length})).filter(x=>x.n);
+}
+function calName(e){return e.kind==='other'?e.title||t('cal_k_other'):t('cal_k_'+e.kind)}
+function calShort(e){return e.kind==='fieldwork'?t('cal_s_fieldwork'):calName(e)}
+function calText(e){
+  return [(e.start_date?fmtDate(e.start_date)+(e.end_date?' – '+fmtDate(e.end_date):''):'')+(e.start_time?' '+e.start_time.slice(0,5):''),
+    e.deadline?t('cal_due_on',{d:fmtDate(e.deadline)}):''].filter(Boolean).join(' · ');
+}
+function calStaff(e){return e.staff_ids.map(staffById).filter(Boolean).sort((a,b)=>gradeRank(a.grade)-gradeRank(b.grade)||a.full_name.localeCompare(b.full_name))}
+function calTip(e){
+  const c=clientById(e.client_id)||{}, s=calState(e), ppl=calStaff(e).map(m=>m.full_name).join(', ');
+  return [calName(e),c.name||'',t('hm_year',{y:e.audit_year}),calText(e),e.place||'',ppl,s==='late'||s==='done'?t('cal_'+s):''].filter(Boolean).join(' · ');
+}
+function calCls(e){const s=calState(e);return `cev k-${e.kind}${s==='late'||s==='done'?' '+s:''}`}
+function calPeople(e){   // names, marked if they have left or aren't in the client's head's team
+  const c=clientById(e.client_id), l=calStaff(e), more=e.staff_ids.length-l.length;
+  return l.map(m=>`<span class="chip${m.active?'':' gone'}" title="${esc(gradeLabel(m.grade))}">${esc(m.full_name)}${m.active?c&&offTeam(m,c)?' · '+t('tm_off'):'':' · '+t('tm_left')}</span>`).join('')+(more>0?`<span class="chip">${t('plus_more',{n:more})}</span>`:'');
+}
+function fmtWhen(ts){const d=new Date(ts);return isNaN(d)?'':fmtDate([d.getFullYear(),bk2(d.getMonth()+1),bk2(d.getDate())].join('-'))+' '+bk2(d.getHours())+':'+bk2(d.getMinutes())}
+function calSay(d,o){return new Date(d+'T00:00:00Z').toLocaleDateString(state.lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{timeZone:'UTC',...o})}
+// the month on screen: the one chosen, or this month, or December of the audit year if this month isn't near that year
+function calMonth(page){
+  const now=todayISO().slice(0,7);
+  return calF.month[page]||(now>=teamYear+'-07'&&now<=(teamYear+1)+'-06'?now:teamYear+'-12');
+}
+function calGo(page,ym,id){calF.month[page]=ym;calF.day='';renderCalPage(page);refocus(id);}
+function calStep(page,n){const [y,m]=calMonth(page).split('-').map(Number);calGo(page,new Date(Date.UTC(y,m-1+n,1)).toISOString().slice(0,7),'cal_'+page+(n<0?'_prev':'_next'));}
+function calDay(page,d){calF.day=calF.day===d?'':d;renderCalPage(page);refocus('cal_'+page+'_'+d);}
+function calSet(page,k,v){if(k==='head')calF.head=v;else calF[k][page]=v;renderCal();refocus('cal_'+page+'_'+k);}
+function calView(v){calF.view=v;renderCalPage('plan');refocus('cal_view_'+v);}
+
+function renderCal(){
+  if(calF.y!==teamYear){calF.y=teamYear;calF.month={counts:'',plan:''};calF.day='';}
+  calTabs(); renderCalPage('counts'); renderCalPage('plan');
+}
+function renderCalPage(page){
+  const el=$(page+'Table'), b=$(page+'Badge'); if(!el)return;
+  if(!calOn()){b.classList.add('hidden');el.innerHTML=calTab()&&data.calErr?`<div class="panel"><div class="empty">${t('cal_load_err')}${esc(data.calErr)}<div style="margin-top:12px"><button onclick="reloadTeams()">${t('tm_retry')}</button></div></div></div>`:'';return}
+  const eq=state.role==='partner', head=amHead(), plan=page==='plan', sIds=new Set(auditSigners().map(p=>p.id)), colOf=c=>allocCol(c,sIds), every=calClients();
+  // the number on the tab ignores the search box and the filters: red = past its date; if nothing is, yellow = coming up
+  const nOf=k=>every.filter(c=>calFlags(page,c)[k]).length, red=nOf('late'), amber=nOf('soon'), num=red||amber;
+  b.textContent=num; b.title=num?t(red?'bd_over':'bd_soon',{n:num}):''; b.classList.toggle('hidden',!num); b.classList.toggle('amber',!red);
+  // filters
+  const cols=[...new Set(every.concat((data.cal||[]).map(e=>clientById(e.client_id)).filter(calOk)).map(colOf))], colName=k=>k==='__un'?t('not_assigned'):k==='__other'?t('alloc_other'):personName(k);
+  if(calF.head&&!cols.includes(calF.head))calF.head='';
+  const found=new Set(filteredClients().map(c=>c.id)), okIds=new Set(data.clients.filter(c=>calOk(c)&&found.has(c.id)&&(!calF.head||colOf(c)===calF.head)).map(c=>c.id));
+  const mine=(data.cal||[]).filter(e=>CAL_KINDS[page].includes(e.kind)&&okIds.has(e.client_id));
+  const ppl=[...new Set(mine.flatMap(e=>e.staff_ids))].map(staffById).filter(Boolean).sort((a,c)=>a.full_name.localeCompare(c.full_name));
+  if(calF.who[page]&&!ppl.some(m=>m.id===calF.who[page]))calF.who[page]='';
+  const who=calF.who[page], has=e=>!who||e.staff_ids.includes(who), entries=mine.filter(has);
+  const base=every.filter(c=>okIds.has(c.id)&&(!who||calFor(c.id,page).some(has)));
+  const show=calF.show[page], list=base.filter(c=>!show||calFlags(page,c)[show]).sort((a,c)=>(a.name||'').localeCompare(c.name||''));
+  // due dates already saved on engagements are shown on the plan, but not changed here
+  const audits=plan&&!who?data.engagements.filter(e=>(e.status||'Open')==='Open'&&e.due_date&&isDeadlineService(e.service_line)&&okIds.has(e.client_id)):[];
+  const sel=(k,all,opts,cur)=>`<select id="cal_${page}_${k}" class="${cur?'on':''}" aria-label="${esc(all)}" onchange="calSet('${page}','${k}',this.value)"><option value="">${esc(all)}</option>${opts.map(([v,n])=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(n)}</option>`).join('')}</select>`;
+  const hint=eq?'cal_hint_eq':head?'cal_hint_head':plan?'cal_hint_mgr':'cal_hint_mgr_ct';
+  const month=!plan||calF.view==='month', ym=calMonth(page), seg=v=>`<button id="cal_view_${v}" aria-pressed="${calF.view===v}" onclick="calView('${v}')">${t('cal_view_'+v)}</button>`;
+  const nav=month?`<button id="cal_${page}_prev" aria-label="${esc(t('cal_prev'))}" title="${esc(t('cal_prev'))}" onclick="calStep('${page}',-1)">‹</button><b class="calm" aria-live="polite">${esc(calSay(ym+'-01',{month:'long',year:'numeric'}))}</b>
+      <button id="cal_${page}_next" aria-label="${esc(t('cal_next'))}" title="${esc(t('cal_next'))}" onclick="calStep('${page}',1)">›</button><button id="cal_${page}_today" onclick="calGo('${page}','${todayISO().slice(0,7)}','cal_${page}_today')">${t('cal_today')}</button>`
+    :`<b class="calm">${t('hm_year',{y:teamYear})}</b>`;
+  const legend=plan?`<div class="callg">${CAL_STAGES.concat('other').map(k=>`<span class="cev k-${k}">${esc(t('cal_k_'+k))}</span>`).join('')}<span class="cev k-audit">${esc(t('cal_k_audit'))}</span></div>`:'';
+  const n=k=>base.filter(c=>calFlags(page,c)[k]).length, sum=plan?t('pl_sum',{p:base.filter(c=>{const f=calFlags(page,c);return !f.none&&!f.part}).length,t:base.length,u:n('none')})
+    :t('ct_sum',{p:base.filter(c=>calFor(c.id,page).some(e=>e.kind==='count')).length,t:base.length,n:n('nocount'),u:n('none')});
+  const other=calLate(page).filter(x=>x.y!==teamYear).map(x=>`<div class="panel calold"><span>${esc(t('cal_other_late',x))}</span><button onclick="calOld('${page}',${x.y})">${t('cal_show_year',{y:x.y})}</button></div>`).join('');
+  const was=el.querySelector('.cyear'), at=was&&was.clientWidth&&+was.dataset.y===teamYear?was.scrollLeft:null;
+  el.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <span class="hint" style="flex:1 1 320px">${t(hint)}</span>
+      <span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <label class="rlabel" title="${esc(t('tm_year_tip'))}">${t('tm_year')} <select id="cal_${page}_year" onchange="calYear('${page}',+this.value)">${teamYears().map(y=>`<option value="${y}"${y===teamYear?' selected':''}>${y}</option>`).join('')}</select></label>
+        ${every.length?`<button class="primary" id="cal_${page}_add" onclick="newCal('${page}')">${t('cal_add_'+page)}</button>`:''}</span></div>
+    ${other}
+    <div class="panel calpanel"><div class="calbar"><span class="calnav">${nav}</span>${plan?`<span class="calseg">${seg('year')}${seg('month')}</span>`:''}
+        <span class="calsel">${cols.length>1?sel('head',t('cal_heads'),cols.map(k=>[k,colName(k)]).sort((a,c)=>a[1].localeCompare(c[1])),calF.head):''}${ppl.length?sel('who',t('cal_anyone'),ppl.map(m=>[m.id,m.full_name]),who):''}</span></div>
+      ${legend}${month?calMonthHtml(page,entries,audits,every.length>0):calYearHtml(base,has,audits)}</div>
+    ${calLogHtml(page,okIds)}
+    <div class="panel" id="${page}Clients"><h3>${t('clients')} <span class="hint">(${list.length})</span><div class="hint" style="font-weight:400;margin-top:3px">${sum}</div></h3>
+      <div class="lfbar">${sel('show',t('cal_f_all')+' ('+base.length+')',CAL_SHOW[page].map(k=>[k,t('cal_f_'+(k==='none'&&plan?'none_pl':k==='late'&&!plan?'late_ct':k),{n:DUE_SOON_DAYS})+' ('+n(k)+')']),show)}</div>
+      ${list.length?`<div style="overflow-x:auto">${plan?calPlanTable(list.slice(0,400),has):calCountTable(list.slice(0,400),has)}</div>${list.length>400?`<div class="hint" style="padding:8px 16px">${t('showing_first',{n:400,total:list.length})}</div>`:''}`
+        :`<div class="empty">${t(every.length?'tm_no_match':eq||head?'tm_no_clients':'tm_no_clients_mgr')}</div>`}</div>`;
+  if(plan)calPlace(at);
+}
+function calPlace(at){   // the year view can be wider than the screen: keep its place, or start with today in the middle
+  const y=document.querySelector('#planTable .cyear'), now=y&&y.querySelector('.cnow'); if(!y||!y.clientWidth)return;
+  if(at!=null)y.scrollLeft=at;
+  else if(now){const a=y.getBoundingClientRect();y.scrollLeft+=now.getBoundingClientRect().left-a.left-a.width/2;}
+}
+async function calYear(page,y){await reloadTeams(y);refocus('cal_'+page+'_year');}
+async function calOld(page,y){calF.show[page]='late';calF.head='';calF.who[page]='';await reloadTeams(y);const e=$(page+'Clients');if(e)e.scrollIntoView({block:'start'});}
+
+/* the month: counts on every day of the count; the plan on the days something starts, ends or is due */
+function calEvents(entries,audits){
+  const out={}, put=(d,x)=>(out[d]=out[d]||[]).push(x);
+  entries.forEach(e=>{
+    const s=e.start_date, n=e.end_date, d=e.deadline;
+    if(e.kind==='nocount')return;
+    if(e.kind==='count'){for(let x=s,i=0;x<=(n||s)&&i<62;x=addDays(x,1),i++)put(x,{e,w:'on'});return}
+    if(s&&s!==d)put(s,{e,w:n||d?'start':'on'});
+    if(n&&n!==d)put(n,{e,w:'end'});
+    if(d)put(d,{e,w:'due'});
+  });
+  audits.forEach(a=>put(a.due_date,{a}));
+  const key=x=>x.a?'0'+((clientById(x.a.client_id)||{}).name||''):({due:1,end:2,start:3,on:4})[x.w]+(x.e.start_time||'99')+((clientById(x.e.client_id)||{}).name||'');
+  Object.values(out).forEach(l=>l.sort((a,b)=>key(a).localeCompare(key(b))));
+  return out;
+}
+function calChip(x){
+  const c=clientById((x.a||x.e).client_id)||{};
+  if(x.a){const s=t('cal_k_audit')+' · '+(c.name||'');return `<button class="cev k-audit" title="${esc(s+' · '+fmtDate(x.a.due_date)+' · '+(x.a.service_line||''))}" onclick="openClient('${c.id}')">${esc(s)}</button>`}
+  const e=x.e, what=e.kind==='count'?(e.start_time?e.start_time.slice(0,5)+' ':'')+(c.name||''):(x.w==='on'?calShort(e):t('cal_ev_'+x.w,{k:calShort(e)}))+' · '+(c.name||'');
+  return `<button class="${calCls(e)}" title="${esc(calTip(e))}" onclick="openCal('${e.id}')">${esc((e.done?'✓ ':'')+what+(e.audit_year!==teamYear?' ('+e.audit_year+')':''))}</button>`;
+}
+function calMonthHtml(page,entries,audits,canAdd){
+  const ym=calMonth(page), [y,m]=ym.split('-').map(Number), first=ym+'-01', lead=new Date(first+'T00:00:00Z').getUTCDay(), len=new Date(Date.UTC(y,m,0)).getUTCDate();
+  const ev=calEvents(entries,audits), from=addDays(first,-lead), today=todayISO(); let grid='', days='';
+  for(let i=0;i<7;i++)grid+=`<div class="chd">${esc(calSay(addDays(from,i),{weekday:'short'}))}</div>`;
+  for(let i=0;i<Math.ceil((lead+len)/7)*7;i++){
+    const d=addDays(from,i), l=ev[d]||[], open=calF.day===d, max=open||l.length<5?l.length:3, off=d.slice(0,7)!==ym, add=esc(t('cal_add_on',{d:fmtDate(d)}));
+    grid+=`<div class="cday${off?' off':''}${i%7>4?' wk':''}${d===today?' today':''}">${canAdd?`<button class="cnum" title="${add}" aria-label="${add}" onclick="newCal('${page}',{date:'${d}'})">${+d.slice(8)}</button>`:`<span class="cnum">${+d.slice(8)}</span>`}${
+      l.slice(0,max).map(calChip).join('')}${l.length>4?`<button class="cmore" id="cal_${page}_${d}" aria-expanded="${open}" onclick="calDay('${page}','${d}')">${open?t('cal_less'):t('cal_more',{n:l.length-max})}</button>`:''}</div>`;
+    if(!off&&l.length)days+=`<div class="cagd${d===today?' today':''}"><b>${esc(calSay(d,{weekday:'short'}))} ${fmtDate(d)}</b>${l.map(calChip).join('')}</div>`;
+  }
+  const all=Object.keys(ev).sort(), next=all.find(d=>d.slice(0,7)>ym)||all.filter(d=>d<first).pop();
+  return `<div class="cgrid">${grid}</div><div class="cagenda">${days}</div>${days?'':`<div class="calnone"><span class="hint">${t('cal_empty',{m:esc(calSay(first,{month:'long',year:'numeric'}))})}</span>${
+    next?` <button id="cal_${page}_jump" onclick="calGo('${page}','${next.slice(0,7)}','cal_${page}_next')">${t('cal_jump',{d:fmtDate(next)})}</button>`:''}</div>`}`;
+}
+
+/* the whole audit year: one row per client, one bar per stage, from its first date to its last */
+function calYearHtml(clients,has,audits){
+  const bar=e=>({e,from:e.start_date||e.deadline,to:[e.start_date,e.end_date,e.deadline].filter(Boolean).sort().pop()});
+  const rows=clients.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'')).map(c=>({c,l:calFor(c.id,'plan').filter(has).map(bar).concat(audits.filter(a=>a.client_id===c.id&&a.due_date>=(teamYear-1)+'-01-01'&&a.due_date<=(teamYear+2)+'-12-31').map(a=>({a,from:a.due_date,to:a.due_date})))})).filter(r=>r.l.length);
+  if(!rows.length)return `<div class="empty">${t('cal_empty_y',{y:teamYear})}</div>`;
+  const ds=rows.flatMap(r=>r.l.flatMap(x=>[x.from,x.to])), lo=ds.concat(teamYear+'-07-01').sort()[0].slice(0,7), hi=ds.concat((teamYear+1)+'-06-30').sort().pop().slice(0,7);
+  const months=[]; for(let [y,m]=lo.split('-').map(Number),ym=lo;ym<=hi;m++){months.push(ym);ym=new Date(Date.UTC(y,m,1)).toISOString().slice(0,7);}
+  const a0=lo+'-01', [hy,hm]=hi.split('-').map(Number), total=daysBetween(a0,hi+'-'+bk2(new Date(Date.UTC(hy,hm,0)).getUTCDate()))+1, pct=n=>(n/total*100).toFixed(3)+'%', at=d=>pct(daysBetween(a0,d));
+  const today=todayISO(), now=today.slice(0,7)>=lo&&today.slice(0,7)<=hi?`<i class="cnow" style="inset-inline-start:${at(today)}"></i>`:'';
+  const lines=months.slice(1).map(x=>`<i class="cml" style="inset-inline-start:${at(x+'-01')}"></i>`).join('');
+  const row=({c,l})=>{const ends=[];   // bars that would overlap go on separate lines
+    const bars=l.sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)).map(x=>{
+      let k=ends.findIndex(d=>d<x.from); if(k<0)k=ends.length; const wide=addDays(x.from,14); ends[k]=x.to>wide?x.to:wide;
+      const css=`style="inset-inline-start:${at(x.from)};width:${pct(daysBetween(x.from,x.to)+1)};top:${k*25+5}px"`;
+      if(x.a){const s=t('cal_k_audit')+' · '+(c.name||'')+' · '+fmtDate(x.from);return `<button class="cbar cev k-audit" ${css} title="${esc(s)}" aria-label="${esc(s)}" onclick="openClient('${c.id}')">◆</button>`}
+      return `<button class="cbar ${calCls(x.e)}" ${css} title="${esc(calTip(x.e))}" aria-label="${esc(calTip(x.e))}" onclick="openCal('${x.e.id}')">${esc((x.e.done?'✓ ':'')+(daysBetween(x.from,x.to)<18?'':calShort(x.e)))}</button>`;}).join('');   // a short bar has no room for its name; its colour and its tip show what it is
+    return `<div class="cyr"><div class="cyc"><span class="linkname" onclick="openClient('${c.id}')">${esc(c.name||'—')}</span> <span class="code">#${c.client_code}</span></div><div class="cyt" style="min-height:${ends.length*25+7}px">${lines}${now}${bars}</div></div>`;};
+  return `<div class="cyear" data-y="${teamYear}"><div style="min-width:${230+months.length*64}px"><div class="cyr cyh"><div class="cyc">${t('th_client')}</div><div class="cyt">${
+    months.map(x=>`<span style="inset-inline-start:${at(x+'-01')}">${esc(calSay(x+'-01',{month:'short'}))}<br>${x.slice(0,4)}</span>`).join('')}</div></div>${rows.slice(0,400).map(row).join('')}</div></div>${
+    rows.length>400?`<div class="hint" style="padding:8px 16px">${t('showing_first',{n:400,total:rows.length})}</div>`:''}`;
+}
+
+/* the client lists under each calendar */
+function calClientCell(c){return `<span class="code">#${c.client_code}</span> <span class="linkname" onclick="openClient('${c.id}')">${esc(c.name||'—')}</span>${groupChip(groupOf(c))}${firstAuditBadge(c)}${distLine(c)||`<div class="sub2">${t('not_assigned')}</div>`}`}
+function calBox(e,main){const s=calState(e);return `<div class="cbox"><button class="${calCls(e)}" title="${esc(calTip(e))}" onclick="openCal('${e.id}')">${esc((e.done?'✓ ':'')+main)}${s==='late'?`<span class="cst">${t('cal_late')}</span>`:''}</button><div>${calPeople(e)}</div></div>`}
+function calCountTable(list,has){
+  return `<table class="ccount"><thead><tr><th>${t('th_client')}</th><th>${t('cal_th_ye')}</th><th>${t('tab_counts')}</th><th></th></tr></thead><tbody>${list.map(c=>{
+    const l=calFor(c.id,'counts'), no=l.find(e=>e.kind==='nocount'), cs=l.filter(e=>e.kind==='count'&&has(e)), any=l.length>0, ye=yeLabel(c.year_end_month), boss=canStaff(c);
+    return `<tr><td>${calClientCell(c)}</td><td style="white-space:nowrap">${ye?esc(ye+' '+teamYear):'—'}</td>
+      <td>${cs.map(e=>calBox(e,calText(e)+(e.place?' · '+e.place:''))).join('')}${no?`<span class="chip">${t('cal_k_nocount')}</span>`:any?'':`<span class="hint">${t('cal_f_none')}</span>`}</td>
+      <td class="rowact">${no?(boss?`<button id="cn_${c.id}" onclick="undoNoCount('${no.id}','${c.id}',this)" aria-label="${esc(t('cal_undo')+': '+t('cal_k_nocount')+', '+(c.name||''))}">${t('cal_undo')}</button>`:'')
+        :`<button onclick="newCal('counts',{cid:'${c.id}'})" aria-label="${esc(t('cal_add_for',{k:t('cal_k_count'),n:c.name||''}))}">${t('cal_add_counts')}</button>${boss&&!any?` <button id="cn_${c.id}" onclick="noCount('${c.id}',this)" aria-label="${esc(t('cal_k_nocount')+': '+(c.name||''))}">${t('cal_k_nocount')}</button>`:''}`}</td></tr>`;}).join('')}</tbody></table>`;
+}
+function calPlanTable(list,has){
+  const plus=(c,k)=>`<button class="cadd" title="${esc(t('cal_add_for',{k:t('cal_k_'+k),n:c.name||''}))}" aria-label="${esc(t('cal_add_for',{k:t('cal_k_'+k),n:c.name||''}))}" onclick="newCal('plan',{cid:'${c.id}',kind:'${k}'})">+</button>`;
+  return `<table class="cplan"><thead><tr><th>${t('th_client')}</th>${CAL_STAGES.map(k=>`<th>${t('cal_k_'+k)}</th>`).join('')}<th>${t('cal_th_other')}</th><th>${t('cal_k_audit')}</th></tr></thead><tbody>${list.map(c=>{
+    const l=calFor(c.id,'plan'), d=nextAudit(c);
+    return `<tr><td>${calClientCell(c)}</td>${CAL_STAGES.map(k=>{const e=l.find(x=>x.kind===k);return `<td>${!e?plus(c,k):has(e)?calBox(e,calText(e)):'<span class="hint">—</span>'}</td>`;}).join('')}
+      <td>${l.filter(e=>e.kind==='other'&&has(e)).map(e=>calBox(e,e.title+' · '+calText(e))).join('')}${plus(c,'other')}</td>
+      <td style="white-space:nowrap">${d?`${fmtDate(d)}<div class="${dueCls(d)}" style="font-size:12px">${dueText(d)}</div>`:'<span class="hint">—</span>'}</td></tr>`;}).join('')}</tbody></table>`;
+}
+async function noCount(cid,b){
+  b.disabled=true; const {error}=await sb.rpc('mark_no_count',{cid,yr:teamYear});
+  if(error)alert(t('a_could_not_save')+error.message);
+  await reloadTeams(); refocus('cn_'+cid);
+}
+async function undoNoCount(id,cid,b){
+  const e=(data.cal||[]).find(x=>x.id===id); if(!e)return;
+  b.disabled=true; const {error}=await sb.rpc('delete_calendar_entry',{entry_id:id,seen_version:e.version});
+  if(error)alert(t('a_could_not_save')+error.message);
+  await reloadTeams(); refocus('cn_'+cid);
+}
+
+/* who changed what (audit heads: their own clients; equity partners: all) */
+function calBy(h){return h.changed_name||h.changed_by||'—'}
+function calWhat(h){
+  const ch=h.changes||{}, add=h.action==='add', del=h.action==='delete', out=[];
+  const val=(k,v)=>v==null||v===''?'—':['start_date','end_date','deadline'].includes(k)?fmtDate(v):k==='start_time'?v.slice(0,5):k==='done'?t(v?'cal_yes':'cal_no'):enText(v);
+  ['title','start_date','end_date','deadline','start_time','place','note','done'].forEach(k=>{
+    if(!Array.isArray(ch[k]))return;
+    const [a,b]=ch[k]; out.push(t(k==='start_date'&&h.kind==='count'?'cal_date':'cal_h_'+k)+': '+(add?val(k,b):del?val(k,a):t('cal_from_to',{a:val(k,a),b:val(k,b)})));
+  });
+  [['people_added',add?'cal_h_team':'cal_h_in'],['people_removed',del?'cal_h_team':'cal_h_out']].forEach(([k,w])=>{if((ch[k]||[]).length)out.push(t(w)+': '+ch[k].join(', '));});
+  if(ch.merged_from)out.push(t('cal_h_merged',{n:ch.merged_from}));
+  const what=h.kind==='nocount'&&(add||del)?t(add?'cal_nc_add':'cal_nc_del'):t('cal_a_'+h.action)+': '+(h.kind==='other'&&h.title?h.title:t('cal_k_'+h.kind)+(h.kind==='count'&&h.title&&!ch.place?' · '+h.title:''));   // the place shows which count it was
+  return `<b>${esc(what)}</b>${h.audit_year!==teamYear?` <span class="hint">${t('hm_year',{y:h.audit_year})}</span>`:''}${out.map(x=>`<div class="sub2">${esc(x)}</div>`).join('')}`;
+}
+function calLogHtml(page,okIds){
+  if(!calSeesLog())return '';
+  const l=(data.calLog||[]).filter(h=>CAL_KINDS[page].includes(h.kind)&&okIds.has(h.client_id));
+  return `<details class="panel tmmoves" id="${page}Log" style="margin-bottom:16px" ${calLogOpen?'open':''} ontoggle="calLogOpen=this.open"><summary>${t('cal_log')}${l.length?` <span class="hint">${esc(t('cal_log_last',{n:calBy(l[0]),d:fmtWhen(l[0].changed_at)}))}</span>`:''}</summary>${
+    data.calLogErr?`<div class="empty">${t('cal_log_err')}${esc(data.calLogErr)}</div>`:l.length?`<div style="overflow-x:auto"><table class="clog"><thead><tr><th>${t('cal_th_when')}</th><th>${t('cal_th_who')}</th><th>${t('th_client')}</th><th>${t('cal_th_what')}</th></tr></thead><tbody>${
+      l.map(h=>{const c=clientById(h.client_id)||{};return `<tr><td style="white-space:nowrap">${fmtWhen(h.changed_at)}</td><td title="${esc(h.changed_by||'')}">${esc(calBy(h))}</td><td><span class="linkname" onclick="openClient('${c.id}')">${esc(c.name||'—')}</span> <span class="code">#${c.client_code}</span></td><td>${calWhat(h)}</td></tr>`;}).join('')}</tbody></table></div>`
+      :`<div class="hint" style="padding:4px 18px 14px">${t('cal_log_none')}</div>`}${data.calLogMore?`<div style="padding:12px 16px"><button id="${page}Older" onclick="calOlder('${page}')">${t('cal_log_older')}</button></div>`:''}</details>`;
+}
+async function calOlder(page){
+  const l=data.calLog, b=$(page+'Older'); b.disabled=true;
+  const {data:r,error}=await sb.from('audit_calendar_changes').select('*').lt('id',l[l.length-1].id).order('id',{ascending:false}).limit(500);
+  if(l!==data.calLog)return;   // reloaded in the meantime
+  if(error){b.disabled=false;alert(t('cal_log_err')+error.message);return}
+  data.calLog=l.concat(r); data.calLogMore=r.length===500; calLogOpen=true; renderCal(); refocus(page+'Older');
+}
+
+/* add or change one entry */
+function openCal(id){
+  const e=(data.cal||[]).find(x=>x.id===id); if(!e||e.kind==='nocount'||!calOn()||!calOk(clientById(e.client_id)))return;
+  caShow({id,v:e.version,page:e.kind==='count'?'counts':'plan',cid:e.client_id,y:e.audit_year,kind:e.kind,e});
+}
+function newCal(page,o){
+  o=o||{}; if(!calOn())return;
+  const sIds=new Set(auditSigners().map(p=>p.id)), l=calClients().filter(c=>c.id===o.cid||!calF.head||allocCol(c,sIds)===calF.head);
+  if(!l.length)return;
+  caShow({id:'',v:null,page,cid:o.cid||(l.length===1?l[0].id:''),y:teamYear,kind:page==='counts'?'count':o.kind||'',e:{start_date:o.date||''},list:l});
+}
+function caShow(s){
+  const e=s.e, c=clientById(s.cid), count=s.page==='counts';
+  caEdit=Object.assign(s,{orig:new Set(e.staff_ids||[]),sel:new Set(e.staff_ids||[]),busy:{}});
+  $('caTitle').textContent=s.id?`${calName(e)}: #${c.client_code} ${c.name||''}`:t('cal_new_'+s.page);
+  const opt=x=>`<option value="${x.id}">${esc(x.name||'—')} (#${x.client_code})</option>`;
+  $('caClient').innerHTML=s.id?opt(c):`<option value="">${t('cal_pick_client')}</option>`+s.list.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'')).map(opt).join('');
+  $('caClient').value=s.cid;
+  $('caYear').innerHTML=(s.id?[s.y]:[teamYear+1,teamYear,teamYear-1]).map(y=>`<option value="${y}">${y}</option>`).join(''); $('caYear').value=s.y;
+  $('caClient').disabled=$('caYear').disabled=$('caKind').disabled=!!s.id;
+  $('caStartL').textContent=t(count?'cal_date':'cal_start'); $('caEndL').textContent=t(count?'cal_last_day':'cal_end'); $('caDoneL').textContent=t(count?'cal_done_count':'cal_done');
+  $('caKindRow').classList.toggle('hidden',count); $('caDeadF').classList.toggle('hidden',count); $('caCountRow').classList.toggle('hidden',!count);
+  $('caName').value=e.title||''; $('caStart').value=e.start_date||''; $('caEnd').value=e.end_date||''; $('caDead').value=e.deadline||'';
+  $('caTime').value=(e.start_time||'').slice(0,5); $('caPlace').value=e.place||''; trSet($('caNote'),e.note); $('caDone').checked=!!e.done;
+  $('caDel').classList.toggle('hidden',!(s.id&&canStaff(c))); $('caSave').disabled=$('caDel').disabled=false;
+  caPick(); caHist(); $('ovCal').classList.add('show'); document.querySelector('#ovCal .modal').scrollTop=0;
+  (s.cid?count||s.kind?$('caStart'):$('caKind'):$('caClient')).focus();
+}
+function caPick(){   // the client, year or stage was chosen
+  const s=caEdit, was=$('caClient').value!==s.cid||+$('caYear').value!==s.y; s.cid=$('caClient').value; s.y=+$('caYear').value;
+  const c=clientById(s.cid), used=s.id||!c?[]:calFor(c.id,s.page,s.y).map(e=>e.kind);
+  if(s.page==='plan'){
+    const taken=k=>k!=='other'&&used.includes(k);
+    $('caKind').innerHTML=(s.id?'':`<option value="">${t('cal_pick_stage')}</option>`)+CAL_KINDS.plan.map(k=>`<option value="${k}"${taken(k)?' disabled':''}>${esc(t('cal_k_'+k)+(taken(k)?' – '+t('cal_taken'):''))}</option>`).join('');
+    if(taken(s.kind))s.kind=''; $('caKind').value=s.kind;
+    $('caNameF').classList.toggle('hidden',s.kind!=='other');
+  }
+  const ye=c&&yeLabel(c.year_end_month), d=c&&s.page==='plan'?nextAudit(c):null, no=used.includes('nocount');
+  $('caInfo').textContent=!c?'':[ye?t('cal_ye',{d:ye+' '+s.y}):'',c.partner_person?t('dist_partner')+': '+personName(c.partner_person):t('not_assigned'),c.incharge_person?t('dist_incharge')+': '+personName(c.incharge_person):'',d?t('cal_k_audit')+': '+fmtDate(d):''].filter(Boolean).join(' · ');
+  $('caWarn').textContent=no?t('cal_is_nocount',{y:s.y}):''; $('caWarn').classList.toggle('hidden',!no);
+  if(was)s.sel=new Set(s.orig);   // another client or year can have other people to choose from
+  caPeople(); caBusy();
+}
+function caKindSet(){caEdit.kind=$('caKind').value;caPick();if(caEdit.kind==='other')$('caName').focus();}
+// who can be chosen, as in the database: equity partners, everyone; heads, their own team; and for all of them, the people on the
+// client's team that year. Anyone already on the entry can stay.
+function caGroups(c){
+  const s=caEdit, eq=state.role==='partner', own=canStaff(c)?staffGroups(x=>!!x.id&&x.id===c.partner_person).filter(g=>eq||g.id===c.partner_person):[];
+  const seen=new Set(own.flatMap(g=>g.staff.map(m=>m.id))), team=teamMembers(c.id,s.y).filter(m=>m.active&&!seen.has(m.id));
+  team.forEach(m=>seen.add(m.id));
+  const kept=[...s.orig].map(staffById).filter(m=>m&&!seen.has(m.id));
+  return own.concat(team.length?{id:'',title:t('cal_team',{y:s.y}),staff:team}:[],kept.length?{id:'',title:t('cal_kept'),note:t('cal_kept_note'),staff:kept}:[]);
+}
+function caPeople(){
+  const s=caEdit, c=clientById(s.cid), box=$('caPeople'), team=c?teamMembers(c.id,s.y).filter(m=>m.active):[];
+  const html=!c?'':caGroups(c).map(g=>{
+    const list=g.staff.filter(m=>m.active||s.orig.has(m.id)); if(!list.length)return '';   // someone who left shows only if they are on this entry
+    const parts=miniSplit(g,list).filter(p=>p.staff.length), subs=parts.some(p=>p.mini);
+    return `<div><div class="pkhd">${esc(g.title)}${g.note?`<div class="hint" style="font-weight:400">${esc(g.note)}</div>`:''}</div>${parts.map(p=>(subs?`<div class="pksub"><span>${p.mini?esc(p.mini.name):t('mt_none')}</span>${p.mini&&p.staff.some(m=>m.active)?`<button type="button" data-all="${p.mini.id}" title="${esc(t('mt_tick_tip'))}" onclick="caTickAll('${p.mini.id}')"></button>`:''}</div>`:'')
+      +p.staff.map(m=>`<label class="pk"><input type="checkbox" value="${m.id}" ${p.mini&&m.active?`data-mini="${p.mini.id}" `:''}${s.sel.has(m.id)?'checked':''} onchange="caTick('${m.id}',this.checked)"><span>${esc(m.full_name)}<span class="sub2" style="display:block;margin:0">${esc(gradeLabel(m.grade))}</span><span class="cbz" data-busy="${m.id}"></span></span>${
+        m.active?offTeam(m,c)&&g.id!==m.head_person?`<span class="chip bw">${t('tm_off')}</span>`:'':`<span class="chip gone">${t('tm_left')}</span>`}</label>`).join('')).join('')}</div>`;}).join('');
+  const hidden=[...s.orig].filter(id=>!staffById(id)).length;
+  box.innerHTML=html||`<div class="hint">${!c?t('cal_pick_client'):canStaff(c)?t('tm_empty_list'):t('cal_no_team',{y:s.y})}</div>`;
+  $('caHidden').textContent=hidden?t('cal_hidden',{n:hidden}):'';
+  $('caTeamBtn').classList.toggle('hidden',!team.length); $('caTeamBtn').textContent=t('cal_tick_team',{n:team.length});
+  caCount();
+}
+function caCount(){
+  $('caCount').textContent=t('n_selected',{n:caEdit.sel.size});
+  document.querySelectorAll('#caPeople [data-all]').forEach(b=>{const k=t(caMini(b.dataset.all).some(x=>!x.checked)?'mt_tick_all':'mt_untick_all'); b.textContent=k; b.setAttribute('aria-label',k+': '+b.previousElementSibling.textContent);});
+}
+function caMini(id){return [...document.querySelectorAll('#caPeople input[data-mini]')].filter(b=>b.dataset.mini===id)}
+function caTick(id,on){on?caEdit.sel.add(id):caEdit.sel.delete(id);caCount();}
+function caTickAll(id){const l=caMini(id), on=l.some(b=>!b.checked);l.forEach(b=>{b.checked=on;on?caEdit.sel.add(b.value):caEdit.sel.delete(b.value);});caCount();}
+function caTickTeam(){
+  const ids=new Set(teamMembers(caEdit.cid,caEdit.y).filter(m=>m.active).map(m=>m.id));
+  document.querySelectorAll('#caPeople input').forEach(b=>{if(ids.has(b.value)){b.checked=true;caEdit.sel.add(b.value);}});
+  caCount();
+}
+// who is already on another count, interim visit or fieldwork on these dates. Another head's clients aren't named.
+async function caBusy(){
+  const s=caEdit, no=++caBusyNo, a=$('caStart').value, b=$('caEnd').value, ids=[...document.querySelectorAll('#caPeople input')].map(x=>x.value);
+  s.busy={}; caBusyShow('');
+  if(!['count','interim','fieldwork'].includes(s.kind)||!a||!ids.length)return;
+  const {data:r,error}=await sb.rpc('calendar_busy',{people_ids:ids,from_on:a,to_on:b>a?b:a,skip_entry:s.id||null});
+  if(no!==caBusyNo||caEdit!==s)return;   // something changed in the meantime
+  (r||[]).forEach(x=>(s.busy[x.staff_id]=s.busy[x.staff_id]||[]).push(x));
+  caBusyShow(error?t('cal_busy_err'):'');
+}
+function caBusyOn(x){return fmtDate(x.start_on)+(x.end_on!==x.start_on?' – '+fmtDate(x.end_on):'')}
+function caBusyAt(x){const c=x.client_id&&clientById(x.client_id);return c?c.name||'#'+c.client_code:t('cal_elsewhere')}
+function caBusyShow(note){
+  $('caBusyErr').textContent=note;
+  document.querySelectorAll('#caPeople [data-busy]').forEach(el=>{el.innerHTML=(caEdit.busy[el.dataset.busy]||[]).map(x=>
+    `<span class="chip${x.kind==='count'?' gone':''}">${esc([t('cal_b_'+x.kind),caBusyOn(x),caBusyAt(x)].join(' · '))}</span>`).join('');});
+}
+async function caHist(){
+  const s=caEdit, box=$('caHist'), on=!!s.id&&canStaff(clientById(s.cid));
+  box.classList.toggle('hidden',!on); box.innerHTML=''; if(!on)return;
+  const {data:r,error}=await sb.from('audit_calendar_changes').select('*').eq('entry_id',s.id).order('id',{ascending:false}).limit(300);
+  if(caEdit!==s)return;
+  s.hist=r||[]; s.histErr=error?error.message:''; caHistShow(false);
+}
+function caHistShow(all){
+  const s=caEdit, l=s.hist;
+  $('caHist').innerHTML=`<div class="pkhd">${t('cal_log')} <span class="hint">(${l.length})</span></div>${s.histErr?`<div class="hint">${t('cal_log_err')}${esc(s.histErr)}</div>`:l.slice(0,all?l.length:3).map(h=>
+    `<div class="chist"><div class="hint" title="${esc(h.changed_by||'')}">${fmtWhen(h.changed_at)} · <b>${esc(calBy(h))}</b></div>${calWhat(h)}</div>`).join('')||`<div class="hint">${t('cal_log_none')}</div>`}${
+    !all&&l.length>3?`<button type="button" onclick="caHistShow(true)" style="margin-top:8px">${t('cal_log_all',{n:l.length})}</button>`:''}`;
+}
+function caBad(v){   // the first thing to put right before saving: [its message, any values], or nothing
+  const s=caEdit, lo=(s.y-1)+'-01-01', hi=(s.y+2)+'-12-31';
+  return !s.cid?['cal_e_client']:!s.kind?['cal_e_stage']:s.kind==='other'&&!v.title?['cal_e_name']
+    :['caStart','caEnd','caDead','caTime'].some(id=>$(id).validity.badInput)?['cal_e_bad']
+    :s.kind==='count'&&!v.start?['cal_e_count']:v.end&&!v.start?['cal_e_start']:!v.start&&!v.due?['cal_e_date']
+    :v.end&&v.end<v.start?['cal_e_end']:v.due&&v.start&&v.due<v.start?['cal_e_due']
+    :[v.start,v.end,v.due].some(d=>d&&(d.length!==10||d<lo||d>hi))?['cal_e_range',{y:s.y,a:s.y-1,b:s.y+2}]:null;
+}
+async function saveCal(){
+  const s=caEdit; if(!s||$('caSave').disabled)return;
+  const count=s.page==='counts', get=id=>$(id).value.trim()||null, e=s.e;
+  const v={title:s.kind==='other'?get('caName'):null,start:get('caStart'),end:get('caEnd'),due:count?null:get('caDead'),time:count?get('caTime'):null,place:count?get('caPlace'):null};
+  const bad=caBad(v); if(bad){alert(t(...bad));return}
+  if(trHold('ovCal'))return;
+  $('caSave').disabled=$('caDel').disabled=true;
+  if(count){   // the same person on two counts: warn, but only about what is new
+    await caBusy();
+    if(caEdit!==s)return;
+    if(!$('ovCal').classList.contains('show')){$('caSave').disabled=$('caDel').disabled=false;return}   // closed while checking: nothing is saved
+    const moved=!s.id||v.start!==e.start_date||(v.end===v.start?null:v.end)!==e.end_date;
+    const hits=[...s.sel].filter(id=>moved||!s.orig.has(id)).flatMap(id=>(s.busy[id]||[]).filter(x=>x.kind==='count').map(x=>'• '+(staffById(id)||{}).full_name+': '+caBusyOn(x)+', '+caBusyAt(x)));
+    if(hits.length&&!confirm(t('cal_clash',{l:hits.join('\n')}))){$('caSave').disabled=$('caDel').disabled=false;return}
+  }
+  await caWrite(s,'save_calendar_entry',{entry_id:s.id||null,seen_version:s.v,cid:s.cid,yr:s.y,entry_kind:s.kind,entry_title:v.title,start_on:v.start,end_on:v.end,due_on:v.due,
+    start_at:v.time,entry_place:v.place,entry_note:trVal($('caNote'))||null,is_done:$('caDone').checked,people_ids:[...s.sel]});
+}
+async function deleteCal(){
+  const s=caEdit; if(!s||!s.id||$('caDel').disabled||!confirm(t('cal_del_q',{n:$('caTitle').textContent})))return;
+  await caWrite(s,'delete_calendar_entry',{entry_id:s.id,seen_version:s.v});
+}
+async function caWrite(s,fn,args){
+  $('caSave').disabled=$('caDel').disabled=true;
+  const {error}=await sb.rpc(fn,args);
+  if(caEdit===s){$('caSave').disabled=$('caDel').disabled=false; if(!error)closeModal('ovCal');}
+  if(error)alert(t('a_could_not_save')+error.message);   // the window stays open, so nothing typed is lost
+  await reloadTeams();
+}
+
 /* ============ MISC ============ */
 // Home plus five sections, each holding its pages as sub-tabs; the role rules in setupChrome() still decide which pages a person sees
-const SECTIONS={home:['home'],clients:['list','groups','partners','managers'],audit:['alloc','team','engagements','alerts'],insights:['clients','services'],compliance:['compliance','followups'],settings:['users']};
+const SECTIONS={home:['home'],clients:['list','groups','partners','managers'],audit:['alloc','team','counts','plan','engagements','alerts'],insights:['clients','services'],compliance:['compliance','followups'],settings:['users']};
 const secLast={};   // the page last used in each section
 function sectionOf(tb){return Object.keys(SECTIONS).find(k=>SECTIONS[k].includes(tb))||'clients'}
 function tabAllowed(tb){const b=document.querySelector(`#tabs .tab[data-tab="${tb}"]`);return !!b&&!b.classList.contains('hidden')}
@@ -4694,15 +5238,16 @@ function renderNav(){
   document.querySelectorAll('#tabs .tab').forEach(b=>b.classList.toggle('offsec',sectionOf(b.dataset.tab)!==cur));
   $('tabs').classList.toggle('single',SECTIONS[cur].filter(tabAllowed).length<2);
   document.querySelectorAll('#secs .sec').forEach(b=>{b.classList.toggle('active',b.dataset.sec===cur);b.classList.toggle('hidden',!SECTIONS[b.dataset.sec].some(tabAllowed));});
+  const bar=$('tabs'); if(act&&bar.scrollWidth>bar.clientWidth){const a=bar.getBoundingClientRect(),b=act.getBoundingClientRect(); if(b.left<a.left||b.right>a.right)bar.scrollLeft+=b.left+b.width/2-a.left-a.width/2;}   // on phones: bring the open tab into view
   // the services filter is part of the client list's filter bar; on the other pages it stays in the toolbar
   const slot=$(tb==='list'||tb==='groups'?'lfSvc':'tbSvc'); if($('svcDept').parentNode!==slot)slot.append($('svcDept'),$('svcMode'));
 }
 function setTab(tb){
   const pane=tb==='groups'?'list':tb;
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tb));
-  ['home','clients','engagements','list','partners','managers','services','alloc','team','compliance','alerts','followups','users'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==pane));
+  ['home','clients','engagements','list','partners','managers','services','alloc','team','counts','plan','compliance','alerts','followups','users'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==pane));
   document.querySelector('#appView .wrap').classList.toggle('athome',tb==='home');
-  secLast[sectionOf(tb)]=tb; renderNav(); if(tb==='home')renderHome();
+  secLast[sectionOf(tb)]=tb; renderNav(); if(tb==='home')renderHome(); if(tb==='plan')calPlace(null);
   if(pane==='list'){const v=tb==='groups'?'group':'company'; if(v!==listView){listView=v;renderList();}}
   if(viewClientId||viewGroupId||viewReviewId)closeClient();
 }
