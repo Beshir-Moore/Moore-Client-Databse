@@ -345,6 +345,7 @@
   .authtoggle button:hover{text-decoration:underline}
   .authcard button.primary:disabled{opacity:.55;cursor:default}.authcard.msgtop .authmsg{margin:0 0 14px}
   .authcard p.s,.authmsg{overflow-wrap:anywhere}
+  #pwMsg{margin:0} #pwSave:disabled{opacity:.55;cursor:default}
   .loader{padding:60px;text-align:center;color:var(--muted)}
   .langlink{cursor:pointer;color:var(--brand);font-weight:700;font-size:12px}
   /* RTL */
@@ -399,6 +400,7 @@
     <div class="who"><span id="whoEmail"></span><span class="rolechip" id="whoRole"></span>
       <button id="btnUsers" class="hidden" onclick="setTab('users')" data-i18n="settings">⚙ Settings</button>
       <button class="langbtn" onclick="toggleLang()">العربية</button>
+      <button id="btnPw" onclick="openPw()" data-i18n="pw_btn">Change password</button>
       <button onclick="signOut()" data-i18n="signout">Sign out</button></div>
   </header>
   <div class="wrap">
@@ -772,6 +774,21 @@
   <div class="foot"><button onclick="closeModal('ovAssign')" data-i18n="cancel">Cancel</button><button class="primary" onclick="saveAssign()" data-i18n="save">Save</button></div>
 </div></div>
 
+<!-- CHANGE MY PASSWORD -->
+<div class="overlay" id="ovPw"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <h3 id="pwTitle" data-i18n="pw_title">Change my password</h3>
+  <div class="body">
+    <span class="hint" id="pwWho"></span>
+    <input id="pwUser" type="email" autocomplete="username" readonly hidden>
+    <div class="field"><label for="pwOld" data-i18n="pw_old">Current password</label><input id="pwOld" type="password" autocomplete="current-password"></div>
+    <div class="field"><label for="pwNew" data-i18n="fp_new">New password (at least 8 characters)</label><input id="pwNew" type="password" autocomplete="new-password"></div>
+    <div class="field"><label for="pwNew2" data-i18n="fp_new2">Type the new password again</label><input id="pwNew2" type="password" autocomplete="new-password"></div>
+    <div class="authmsg" id="pwMsg" role="status"></div>
+  </div>
+  <div class="foot" id="pwFoot"><button onclick="closeModal('ovPw')" data-i18n="cancel">Cancel</button><button class="primary" id="pwSave" onclick="savePw()" data-i18n="fp_save">Save new password</button></div>
+  <div class="foot hidden" id="pwDone"><button class="primary" onclick="closeModal('ovPw')" data-i18n="close">Close</button></div>
+</div></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ============ CONFIG ============ */
@@ -1001,6 +1018,12 @@ const I18N={
   fp_same:"This is already your password. Choose a different one, or cancel and sign in with it.", fp_weak:"Choose a stronger password.",
   fp_not_saved:"We couldn't confirm that your new password was saved. Check your internet connection and try again.",
   fp_saved:"Your new password is saved. Use it the next time you sign in.", fp_go:"Open the app",
+  pw_btn:"Change password", pw_title:"Change my password", pw_who:"Signed in as {e}.", pw_old:"Current password",
+  pw_need_old:"Enter your current password.", pw_same:"The new password is the same as your current one. Choose a different one.",
+  pw_wrong_old:"Your current password isn't right. Try again.", pw_slow:"Too many tries. Wait a few minutes, then try again.",
+  pw_not_checked:"We couldn't check your current password. Check your internet connection and try again. Your password hasn't changed.",
+  pw_reauth:"For security, sign out and sign in again, then change your password.",
+  pw_saved:"Your new password is saved. Use it from now on, on every device.",
   a_client_required:"Client name is required.", a_eng_required:"Service line and year are required.",
   a_valid_email:"Enter a valid email address.", a_could_not_add:"Could not add: ", a_could_not_save:"Could not save: ",
   a_delete_eng:"Delete this engagement?", a_something_wrong:"Something went wrong: ",
@@ -1408,6 +1431,12 @@ const I18N={
   fp_same:"هذه هي كلمة مرورك الحالية. اختر كلمة مرور مختلفة، أو ألغِ العملية وسجّل الدخول بها.", fp_weak:"اختر كلمة مرور أقوى.",
   fp_not_saved:"تعذّر التأكد من حفظ كلمة المرور الجديدة. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.",
   fp_saved:"تم حفظ كلمة المرور الجديدة. استخدمها عند تسجيل الدخول في المرة القادمة.", fp_go:"فتح التطبيق",
+  pw_btn:"تغيير كلمة المرور", pw_title:"تغيير كلمة المرور الخاصة بي", pw_who:"أنت مسجّل الدخول بحساب {e}.", pw_old:"كلمة المرور الحالية",
+  pw_need_old:"أدخل كلمة المرور الحالية.", pw_same:"كلمة المرور الجديدة مطابقة لكلمة المرور الحالية. اختر كلمة مرور مختلفة.",
+  pw_wrong_old:"كلمة المرور الحالية غير صحيحة. حاول مرة أخرى.", pw_slow:"محاولات كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى.",
+  pw_not_checked:"تعذّر التحقق من كلمة المرور الحالية. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى. لم تتغيّر كلمة مرورك.",
+  pw_reauth:"لدواعٍ أمنية، سجّل الخروج ثم سجّل الدخول مرة أخرى، ثم غيّر كلمة المرور.",
+  pw_saved:"تم حفظ كلمة المرور الجديدة. استخدمها من الآن فصاعدًا على جميع أجهزتك.",
   a_client_required:"اسم العميل مطلوب.", a_eng_required:"خط الخدمة والسنة مطلوبان.",
   a_valid_email:"أدخل بريداً إلكترونياً صحيحاً.", a_could_not_add:"تعذّر الإضافة: ", a_could_not_save:"تعذّر الحفظ: ",
   a_delete_eng:"حذف هذا التكليف؟", a_something_wrong:"حدث خطأ ما: ",
@@ -1932,7 +1961,47 @@ async function saveReset(){
 }
 async function cancelReset(){try{await sb.auth.signOut({scope:'local'})}catch(e){} setReset(null);location.reload();}
 
-sb.auth.onAuthStateChange((_evt,session)=>{ boot(session); });
+/* ---- change my password, while signed in ---- */
+let pwQuiet=false;   // true while someone changes their own password: the sign-in events it causes mustn't reload the app
+function pwMsg(msg,ok){const m=$('pwMsg');m.textContent=msg||'';m.className='authmsg'+(msg?(ok?' ok':' err'):'');}
+function openPw(){
+  if(!pwQuiet){   // a save still running keeps its window as it is
+    ['pwOld','pwNew','pwNew2'].forEach(id=>$(id).value=''); pwMsg('');
+    $('pwFoot').classList.remove('hidden'); $('pwDone').classList.add('hidden'); $('pwSave').disabled=false;
+  }
+  $('pwUser').value=state.user.email; $('pwWho').textContent=t('pw_who',{e:state.user.email});
+  $('ovPw').classList.add('show'); if(!pwQuiet)$('pwOld').focus();
+}
+async function savePw(){
+  if(pwQuiet||$('pwSave').disabled)return;   // already saving
+  const me=state.user, old=$('pwOld').value, a=$('pwNew').value;
+  if(!old){pwMsg(t('pw_need_old'));return}
+  if(a.length<8){pwMsg(t('fp_short'));return}
+  if(a!==$('pwNew2').value){pwMsg(t('fp_mismatch'));return}
+  if(a===old){pwMsg(t('pw_same'));return}
+  pwMsg(''); $('pwSave').disabled=true; pwQuiet=true;
+  let error=null, step='old';
+  try{
+    // Signing in again checks the current password. It also makes the sign-in fresh, which Supabase can ask for before a password change.
+    ({error}=await sb.auth.signInWithPassword({email:me.email,password:old}));
+    if(!error){step='new'; ({error}=await sb.auth.updateUser({password:a}));}
+  }catch(e){error=e}
+  await new Promise(r=>setTimeout(r,0));   // let the sign-in events from those steps arrive while the app is still told to ignore them
+  pwQuiet=false; $('pwSave').disabled=false;
+  if(!error){
+    ['pwOld','pwNew','pwNew2'].forEach(id=>$(id).value='');
+    $('pwFoot').classList.add('hidden'); $('pwDone').classList.remove('hidden'); pwMsg(t('pw_saved'),true); return;
+  }
+  const net=error.name==='AuthRetryableFetchError'||!error.status||error.status>=500;
+  if(step==='old')pwMsg(error.code==='invalid_credentials'||error.status===400?t('pw_wrong_old'):error.status===429?t('pw_slow'):net?t('pw_not_checked'):t('a_could_not_save')+error.message);
+  else pwMsg(error.code==='same_password'?t('pw_same'):error.code==='weak_password'?t('fp_weak')+' '+(error.message||''):error.code==='reauthentication_needed'?t('pw_reauth')
+    :net?t('fp_not_saved'):t('a_could_not_save')+error.message);
+}
+
+sb.auth.onAuthStateChange((_evt,session)=>{
+  if(pwQuiet&&session&&state.user&&session.user.id===state.user.id)return;   // their own password change: the app is already open for them
+  boot(session);
+});
 
 let booting=false;
 async function boot(session){
@@ -5513,6 +5582,7 @@ function rerenderDetail(){if(viewClientId)renderClient();else if(viewGroupId)ren
 document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.show').forEach(o=>o.classList.remove('show'));});
 ['aPass','aNew','aNew2'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')doAuth();}));
+['pwOld','pwNew','pwNew2'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')savePw();}));
 $('aEmail').addEventListener('keydown',e=>{if(e.key==='Enter'&&authMode==='forgot')doAuth();});
 
 /* ============ LOGO ============ */
