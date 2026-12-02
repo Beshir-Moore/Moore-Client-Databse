@@ -74,6 +74,7 @@
   .rmx .rtot td{border-top:2px solid var(--line)}
   .rflags{font-size:11px;color:#004c6c;font-weight:700}.rflags span{margin:0 3px}
   .rqpill{display:inline-block;min-width:18px;padding:0 6px;border-radius:10px;background:#d33;color:#fff;font-size:11px;font-weight:700;margin-inline-start:6px;text-align:center}
+  #cName[readonly]{background:rgba(127,127,127,.09);cursor:default}#rnMsg:empty{display:none}
   .rqcard{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
   .flag{display:inline-block;padding:1px 7px;margin-inline-end:4px;border:1px solid var(--line);border-radius:10px;font-size:11px;color:var(--muted);cursor:pointer}
   .flag.on{background:#004c6c;border-color:#004c6c;color:#fff;font-weight:700} /* red is kept for 'needs action' */
@@ -470,7 +471,7 @@
 <div class="overlay" id="ovClient"><div class="modal">
   <h3 id="clientModalTitle">Add client</h3>
   <div class="body">
-    <div class="field"><label data-i18n="l_client_name">Client name *</label><input id="cName" placeholder="e.g. Acme Corp"></div>
+    <div class="field"><label data-i18n="l_client_name">Client name *</label><input id="cName" placeholder="e.g. Acme Corp"><div id="cNameLock" class="hint hidden" style="margin-top:4px"></div></div>
     <div class="field"><label data-i18n="l_industry">Industry</label><select id="cIndustry" onchange="updateFRA()"><option value="" data-i18n="opt_select">Select…</option></select></div>
     <div class="field"><label data-i18n="l_group">Group</label><select id="cGroup"></select></div>
     <div class="row2">
@@ -751,6 +752,19 @@
   <h3 id="rqTitle">Client removal requests</h3>
   <div class="body" id="rqBody"></div>
   <div class="foot"><button onclick="closeModal('ovRequests')" data-i18n="close">Close</button></div>
+</div></div>
+
+<!-- ASK TO CHANGE A CLIENT'S NAME (office admins ask, equity partners approve) -->
+<div class="overlay" id="ovRename"><div class="modal" style="max-width:520px" role="dialog" aria-modal="true" aria-labelledby="rnTitle">
+  <h3 id="rnTitle" data-i18n="rn_title">Ask to change the client's name</h3>
+  <div class="body">
+    <div class="hint" data-i18n="rn_intro">Only the equity partners can change a client's name. Your request is carried out when one of them approves it.</div>
+    <div class="field"><label data-i18n="rn_current">Current name</label><div id="rnCurrent" style="font-weight:600"></div></div>
+    <div class="field"><label for="rnNew" data-i18n="rn_new">New name *</label><input id="rnNew" autocomplete="off"></div>
+    <div class="field"><label for="rnReason" data-i18n="l_rq_reason">Reason for the request *</label><textarea id="rnReason" rows="2" data-i18n-ph="rn_reason_ph" placeholder="e.g. The company changed its name, or the name is misspelt"></textarea></div>
+    <div class="authmsg err" id="rnMsg" role="status"></div>
+  </div>
+  <div class="foot"><button onclick="closeModal('ovRename')" data-i18n="cancel">Cancel</button><button id="btnRename" class="primary" onclick="sendRename()" data-i18n="rq_send">Send for approval</button></div>
 </div></div>
 
 <!-- GROUP MEMBERS MODAL -->
@@ -1185,7 +1199,7 @@ const I18N={
   rq_sent_email_q:"Request sent. The equity partners will see it under 🗑 Approvals in the app.\n\nDo you also want to email them about it? (This opens a ready-made email in your mail program.)",
   rq_mail_subj:"Client removal request: {c}",
   rq_mail_body:"Hello,\n\nI have sent a client removal request in the Moore Client Database. It needs approval from one of the equity partners.\n\nClient: {c}\nRequest: {what}\nReason: {reason}\n\nTo approve or reject it, open the app and click 🗑 Approvals:\n{url}\n\nThank you,\n{me}",
-  rq_approvals:"🗑 Approvals", rq_my_requests:"🗑 Removal requests", rq_title:"Client removal requests",
+  rq_approvals:"🗑 Approvals", rq_my_requests:"🗑 My requests", rq_title:"Removal and name-change requests",
   rq_intro_partner:"Office admins ask here for duplicate or wrongly entered clients to be deleted or merged. Any one of the equity partners can approve or reject a request. Approving carries it out straight away, and it is logged under Settings → Deleted & merged clients.",
   rq_intro_admin:"Requests you send are carried out only after one of the equity partners approves them. You can withdraw a request while it is waiting.",
   rq_pending_h:"Waiting for approval", rq_recent_h:"Recent decisions", rq_none:"No requests are waiting.",
@@ -1198,6 +1212,20 @@ const I18N={
   rq_reject_prompt:"Reject this request? You can add a note for the office admin (optional):",
   rq_confirm_withdraw:"Withdraw this request?", rq_client_banner:"Removal request waiting for approval: {what}",
   rq_gone:"This client is no longer in the list.", dlog_req_by:"requested by {e}",
+  rn_btn:"Ask to change the name", rn_title:"Ask to change the client's name",
+  rn_intro:"Only the equity partners can change a client's name. Your request is carried out when one of them approves it.",
+  rn_current:"Current name", rn_new:"New name *", rn_reason_ph:"e.g. The company changed its name, or the name is misspelt",
+  rn_need_new:"Enter the new name.", rn_same:"The new name is the same as the current one.",
+  rn_mail_subj:"Client name change request: {c}",
+  rn_mail_body:"Hello,\n\nI have asked for a client's name to be changed in the Moore Client Database. It needs approval from one of the equity partners.\n\nClient: {c}\nNew name: {n}\nReason: {reason}\n\nTo approve or reject it, open the app and click 🗑 Approvals:\n{url}\n\nThank you,\n{me}",
+  rn_what:"Change the name to “{n}”", rn_section_h:"Name changes",
+  rn_intro_partner:"Office admins ask here for a client's name to be changed. Only the equity partners can change a name. Approving a request changes the name straight away.",
+  rn_intro_admin:"Only the equity partners can change a client's name. Your request is carried out when one of them approves it. You can withdraw it while it is waiting.",
+  rn_none:"No name changes are waiting.", rn_confirm:"Change the name of #{code} from “{o}” to “{n}”?",
+  rn_banner:"{n} client name change(s) waiting for approval", rn_client_banner:"Name change waiting for approval: to “{n}”",
+  nm_locked:"Only the equity partners can change a client's name.", nm_pending:"A change of name to “{n}” is waiting for approval ({e}, {d}).",
+  nm_dup:"There is already a client with this name: {c}.\n\nOpen that client instead of adding it again. Names are compared without capitals, spaces, punctuation or words like S.A.E., LLC and Company.",
+  nm_similar:"These clients have a similar name:\n\n{list}\n\nIs this really a different company? Press OK to save it anyway, or Cancel to check first.",
   ex_btn:"⬇ Export CSV", ex_title:"Export audit allocation (CSV)",
   ex_all:"All audit clients: allocated and not assigned", ex_allocated:"Allocated clients only", ex_un:"Not assigned clients only",
   ex_view:"Only the list currently shown: {v}", ex_removed:"Also include clients removed from the audit list",
@@ -1598,7 +1626,7 @@ const I18N={
   rq_sent_email_q:"تم إرسال الطلب. سيظهر للشركاء المساهمين في التطبيق تحت 🗑 الموافقات.\n\nهل تريد أيضًا إرسال بريد إلكتروني لهم؟ (سيفتح رسالة جاهزة في برنامج البريد لديك.)",
   rq_mail_subj:"طلب حذف عميل: {c}",
   rq_mail_body:"مرحبًا،\n\nأرسلت طلب حذف عميل في قاعدة بيانات عملاء مور، ويحتاج إلى موافقة أحد الشركاء المساهمين.\n\nالعميل: {c}\nالطلب: {what}\nالسبب: {reason}\n\nللموافقة أو الرفض افتح التطبيق واضغط 🗑 الموافقات:\n{url}\n\nشكرًا،\n{me}",
-  rq_approvals:"🗑 الموافقات", rq_my_requests:"🗑 طلبات الحذف", rq_title:"طلبات حذف العملاء",
+  rq_approvals:"🗑 الموافقات", rq_my_requests:"🗑 طلباتي", rq_title:"طلبات حذف العملاء وتغيير أسمائهم",
   rq_intro_partner:"يطلب الإداريون هنا حذف العملاء المكررين أو المُدخلين خطأً أو دمجهم. يمكن لأي من الشركاء المساهمين الموافقة على الطلب أو رفضه. تُنفَّذ الموافقة فورًا وتُسجَّل في الإعدادات ← العملاء المحذوفون والمدمجون.",
   rq_intro_admin:"لا تُنفَّذ طلباتك إلا بعد موافقة أحد الشركاء المساهمين. يمكنك سحب الطلب طالما أنه بانتظار الموافقة.",
   rq_pending_h:"بانتظار الموافقة", rq_recent_h:"آخر القرارات", rq_none:"لا توجد طلبات بانتظار الموافقة.",
@@ -1611,6 +1639,20 @@ const I18N={
   rq_reject_prompt:"رفض هذا الطلب؟ يمكنك إضافة ملاحظة للإداري (اختياري):",
   rq_confirm_withdraw:"سحب هذا الطلب؟", rq_client_banner:"طلب حذف بانتظار الموافقة: {what}",
   rq_gone:"هذا العميل لم يعد في القائمة.", dlog_req_by:"بطلب من {e}",
+  rn_btn:"طلب تغيير الاسم", rn_title:"طلب تغيير اسم العميل",
+  rn_intro:"لا يغيّر اسم العميل إلا الشركاء المساهمون. يُنفَّذ طلبك عندما يوافق عليه أحدهم.",
+  rn_current:"الاسم الحالي", rn_new:"الاسم الجديد *", rn_reason_ph:"مثال: غيّرت الشركة اسمها، أو الاسم مكتوب خطأً",
+  rn_need_new:"أدخل الاسم الجديد.", rn_same:"الاسم الجديد مطابق للاسم الحالي.",
+  rn_mail_subj:"طلب تغيير اسم عميل: {c}",
+  rn_mail_body:"مرحبًا،\n\nطلبتُ تغيير اسم عميل في قاعدة بيانات عملاء مور، ويحتاج الطلب إلى موافقة أحد الشركاء المساهمين.\n\nالعميل: {c}\nالاسم الجديد: {n}\nالسبب: {reason}\n\nللموافقة أو الرفض افتح التطبيق واضغط 🗑 الموافقات:\n{url}\n\nشكرًا،\n{me}",
+  rn_what:"تغيير الاسم إلى «{n}»", rn_section_h:"تغيير الأسماء",
+  rn_intro_partner:"يطلب الإداريون هنا تغيير اسم عميل. لا يغيّر الاسم إلا الشركاء المساهمون، وتُنفَّذ الموافقة على الطلب فورًا.",
+  rn_intro_admin:"لا يغيّر اسم العميل إلا الشركاء المساهمون. يُنفَّذ طلبك عندما يوافق عليه أحدهم، ويمكنك سحبه طالما أنه بانتظار الموافقة.",
+  rn_none:"لا توجد طلبات تغيير أسماء بانتظار الموافقة.", rn_confirm:"تغيير اسم العميل #{code} من «{o}» إلى «{n}»؟",
+  rn_banner:"{n} طلب تغيير اسم عميل بانتظار الموافقة", rn_client_banner:"تغيير اسم بانتظار الموافقة: إلى «{n}»",
+  nm_locked:"لا يغيّر اسم العميل إلا الشركاء المساهمون.", nm_pending:"يوجد طلب لتغيير الاسم إلى «{n}» بانتظار الموافقة ({e}، {d}).",
+  nm_dup:"يوجد عميل بهذا الاسم بالفعل: {c}.\n\nافتح ذلك العميل بدلًا من إضافته مرة أخرى. تُقارَن الأسماء دون اعتبار للأحرف الكبيرة والمسافات وعلامات الترقيم وكلمات مثل S.A.E. وLLC وCompany.",
+  nm_similar:"هؤلاء العملاء لهم أسماء مشابهة:\n\n{list}\n\nهل هذه شركة مختلفة فعلًا؟ اضغط «موافق» للحفظ على أي حال، أو «إلغاء» للتحقق أولًا.",
   ex_btn:"⬇ تصدير CSV", ex_title:"تصدير توزيع المراجعة (CSV)",
   ex_all:"جميع عملاء المراجعة: الموزّعون وغير المحددين", ex_allocated:"العملاء الموزّعون فقط", ex_un:"العملاء غير المحددين فقط",
   ex_view:"القائمة المعروضة حاليًا فقط: {v}", ex_removed:"تضمين العملاء المُزالين من قائمة المراجعة أيضًا",
@@ -1655,7 +1697,9 @@ const CAP={
   seeTiers:['partner','finance'],   // A/B/C fee tiers need every client's fees, so only roles that see all clients + financials
   deleteClients:['partner'],        // delete / merge a client straight away (also enforced in the database)
   requestRemoval:['office_admin'],  // ask for a delete / merge; any equity partner approves it (🗑 Approvals)
-  seeRemovalRequests:['partner','office_admin'],
+  seeRemovalRequests:['partner','office_admin'],   // also shows the name-change requests
+  renameClients:['partner'],        // change a client's name (also enforced in the database)
+  requestRename:['office_admin'],   // ask for a client's name to be changed; any equity partner approves it
   backup:['partner'],               // save a copy of every file and record to a folder
   seeDeleteLog:['partner'],         // Settings → Deleted & merged clients
 };
@@ -1663,7 +1707,7 @@ const CAP={
 function kycPrep(){const p=state.profile||{};return !!(p.kyc_prepare||p.kyc_approve)}
 function kycSign(){return !!(state.profile||{}).kyc_approve}
 // an audit head sees only their own portfolio, whatever role their login has (the database enforces it), so these are off for them
-const HEAD_OFF=['addClients','editClients','requestRemoval','seeRemovalRequests','seeTiers'];
+const HEAD_OFF=['addClients','editClients','requestRemoval','seeRemovalRequests','requestRename','seeTiers'];
 function can(c){
   if(HEAD_OFF.includes(c)&&limitedHead()) return false;
   if(c==='doCompliance') return kycPrep();                                   // prepare questionnaires, upload documents
@@ -2065,6 +2109,8 @@ async function loadAll(){
   } else {data.reviews=[]; data.docs=[];}
   if(can('seeRemovalRequests')){const rq=await sb.from('client_delete_requests').select('*').order('requested_at',{ascending:false}).limit(300); data.removalReqs=rq.data||[];}
   else data.removalReqs=[];
+  if(can('seeRemovalRequests')){const rn=await sb.from('client_rename_requests').select('*').order('requested_at',{ascending:false}).limit(300); data.renameReqs=rn.error?[]:(rn.data||[]);}
+  else data.renameReqs=[];
   if(can('seeDeleteLog')){const dl=await sb.from('deleted_clients').select('id,client_code,name,action,merged_into_code,merged_into_name,engagements,deleted_by,deleted_at,requested_by').order('deleted_at',{ascending:false}).limit(200); data.deletedLog=dl.data||[];}
   else data.deletedLog=[];
 }
@@ -2728,6 +2774,9 @@ function nextGroupCode(){const n=(data.groups||[]).map(g=>(/^G-(\d+)$/i.exec(g.g
 /* ---- suggested groups: companies whose names share a distinctive first word (confirm before creating) ---- */
 const GRP_STOP=new Set(['the','for','and','of','company','companies','co','group','egypt','egyptian','international','holding','holdings','misr','arab','arabian','new','national','general','al','el','investment','investments','development','trading','trade','industries','industrial','industry','real','estate','services','service','middle','east','global','united','modern','limited','ltd','sae','llc','branch','first','free','zone','fund','bank','capital','for','import','export','distribution','food','foods','engineering','consulting','consultants','technology','systems','solutions','media','marketing','financial','finance','insurance','medical','pharma','pharmaceutical','pharmaceuticals','hotel','hotels','tourism','tourist','contracting','construction','projects','factory','production','manufacturing','petroleum','energy','oil','gas','steel','cement','paper','plastic','textile','textiles','garments','chemicals','agricultural','agriculture','logistics','shipping','marine','transport','office','offices','representative','rep','partners','associates','city','corporate','egy','suez','canal','giza','delta','sinai','upper']);
 function nameWords(n){return (n||'').replace(/[^A-Za-z0-9؀-ۿ]+/g,' ').trim().split(/\s+/).filter(Boolean);}
+// how two client names are compared (the same as client_name_key in the database): capitals, spaces, punctuation and legal words don't count
+const NAME_LEGAL=new Set(['sae','llc','ltd','limited','co','company','inc','incorporated','corp','corporation','plc','jsc','sa','ssc']);
+function clientNameKey(n){const w=String(n==null?'':n).replace(/&/g,' and ').replace(/[.'’`]/g,'').replace(/[^A-Za-z0-9\u0600-\u06ff]+/g,' ').trim().toLowerCase().split(' ').filter(Boolean),k=w.filter(x=>!NAME_LEGAL.has(x));return (k.length?k:w).join('');}
 function nameKey(n){const k=nameWords(n).map(w=>w.toLowerCase()).find(w=>w.length>2&&!GRP_STOP.has(w)&&!/^\d+$/.test(w));return k||'';}
 function suggestName(members,key){
   const pairs={};
@@ -2926,12 +2975,12 @@ function reqButtons(r){
 }
 function renderReqBadge(){
   const b=$('btnRequests'); if(!b)return;
-  const show=can('seeRemovalRequests'), partner=can('deleteClients'), n=pendingReqs().length;
+  const show=can('seeRemovalRequests'), partner=can('deleteClients'), nr=pendingReqs().length, nn=pendingRenames().length, n=nr+nn;
   b.classList.toggle('hidden',!show);
   b.innerHTML=show?`${esc(t(partner?'rq_approvals':'rq_my_requests'))}${n?`<span class="rqpill">${n}</span>`:''}`:'';
   const bn=$('reqBanner'), on=show&&partner&&n>0;
   bn.classList.toggle('hidden',!on);
-  bn.innerHTML=on?`<div class="panel" style="margin-bottom:12px;padding:10px 16px;border-inline-start:4px solid #d33;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span>🗑 <b>${esc(t('rq_banner',{n}))}</b></span><button class="primary" onclick="openRequests()">${t('rq_review')}</button></div>`:'';
+  bn.innerHTML=on?`<div class="panel" style="margin-bottom:12px;padding:10px 16px;border-inline-start:4px solid #d33;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span>🗑 <b>${esc([nr?t('rq_banner',{n:nr}):'',nn?t('rn_banner',{n:nn}):''].filter(Boolean).join(' · '))}</b></span><button class="primary" onclick="openRequests()">${t('rq_review')}</button></div>`:'';
   if($('ovRequests').classList.contains('show'))renderRequests();
 }
 function reqClientBanner(c){
@@ -2939,6 +2988,113 @@ function reqClientBanner(c){
   return `<div class="panel" style="margin-bottom:12px;padding:10px 16px;border-inline-start:4px solid #d33;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
     <span>🗑 <b>${esc(t('rq_client_banner',{what:reqWhat(r)}))}</b><div class="hint">${esc(t('rq_reason'))}: ${esc(enText(r.reason)||'—')} · ${esc(reqWho(r))}${arHtml(r.reason)}</div></span>
     <span style="display:flex;gap:6px">${reqButtons(r)}</span></div>`;
+}
+/* ---- client names: one client, one name. Only the equity partners rename; office admins ask (rules enforced in the database) ---- */
+function allClientsEver(){return data.clients.concat(data.formerClients||[])}
+function nameTaken(name,exceptId){const k=clientNameKey(name);return k?allClientsEver().find(x=>x.id!==exceptId&&clientNameKey(x.name)===k)||null:null}
+function nameSimilar(name,exceptId){   // only a warning: one name is the start of the other, or they share a rare word
+  const k=clientNameKey(name), mine=dcWords(name), all=allClientsEver(), df={};
+  if(!k)return [];
+  all.forEach(x=>dcWords(x.name).forEach(w=>{df[w]=(df[w]||0)+1}));
+  return all.filter(x=>{
+    if(x.id===exceptId)return false;
+    const kx=clientNameKey(x.name); if(!kx||kx===k)return false;
+    const [a,b]=k.length<=kx.length?[k,kx]:[kx,k]; if(a.length>=5&&b.startsWith(a))return true;
+    const wx=dcWords(x.name); for(const w of mine)if(wx.has(w)&&df[w]<=3)return true;
+    return false;
+  }).slice(0,6);
+}
+function nameLabel(x){return `#${x.client_code} ${x.name}${x.former?' ('+t('former_badge')+')':''}`}
+function nameCheck(name,exceptId){   // true = go ahead. A name another client has is refused; similar names are shown first
+  const d=nameTaken(name,exceptId); if(d){alert(t('nm_dup',{c:nameLabel(d)}));return false}
+  const sim=nameSimilar(name,exceptId);
+  return !sim.length||confirm(t('nm_similar',{list:sim.map(x=>'• '+nameLabel(x)).join('\n')}));
+}
+function pendingRenames(){return (data.renameReqs||[]).filter(r=>r.status==='pending')}
+function pendingRenameFor(cid){return pendingRenames().find(r=>r.client_id===cid)||null}
+function renameWho(r){return t('rq_by',{e:r.requested_by_email||'—',d:fmtDate(String(r.requested_at).slice(0,10))})}
+function renameButtons(r){
+  if(can('renameClients'))return `<button class="primary" onclick="decideRename('${r.id}',true)">${t('rq_approve')}</button><button onclick="decideRename('${r.id}',false)">${t('rq_reject')}</button>`;
+  return r.requested_by===state.user.id?`<button onclick="emailRename('${r.id}')">${t('rq_email_btn')}</button><button onclick="withdrawRename('${r.id}')">${t('rq_withdraw')}</button>`:'';
+}
+function nmLockFill(c){   // the name box: once a client exists, only the equity partners can change its name
+  const box=$('cNameLock'), lock=!!c&&!can('renameClients'), r=lock&&pendingRenameFor(c.id);
+  $('cName').readOnly=lock; box.classList.toggle('hidden',!lock);
+  box.innerHTML=!lock?'':r?esc(t('nm_pending',{n:r.new_name,e:r.requested_by_email||'—',d:fmtDate(String(r.requested_at).slice(0,10))}))
+    :esc(t('nm_locked'))+(can('requestRename')?` <a href="#" id="cNameAsk" onclick="openRename('${c.id}');return false">${esc(t('rn_btn'))}</a>`:'');
+}
+let rnId=null;
+function openRename(id){
+  const c=clientById(id); if(!c||!can('requestRename'))return;
+  rnId=id; $('rnCurrent').textContent=nameLabel(c); $('rnNew').value=c.name; $('rnReason').value=''; $('rnMsg').textContent='';
+  $('btnRename').disabled=false; $('ovRename').classList.add('show'); $('rnNew').focus();
+}
+async function sendRename(){
+  const c=clientById(rnId); if(!c||!can('requestRename')||$('btnRename').disabled)return;
+  const nm=$('rnNew').value.replace(/\s+/g,' ').trim(), why=$('rnReason').value.trim(), msg=x=>{$('rnMsg').textContent=x};
+  if(!nm){msg(t('rn_need_new'));$('rnNew').focus();return}
+  if(nm===c.name){msg(t('rn_same'));$('rnNew').focus();return}
+  if(!why){msg(t('rq_reason_needed'));$('rnReason').focus();return}
+  msg(''); if(!nameCheck(nm,c.id))return;
+  const btn=$('btnRename'); btn.disabled=true;
+  const {error}=await sb.rpc('request_client_rename',{target:c.id,new_name:nm,note:why}); btn.disabled=false;
+  if(error){msg(t('a_could_not_save')+error.message);return}
+  closeModal('ovRename'); await refresh();
+  if($('ovClient').classList.contains('show')&&$('ovClient').dataset.id===c.id)nmLockFill(clientById(c.id));
+  if(confirm(t('rq_sent_email_q')))await emailRename(null,{client_code:c.client_code,old_name:c.name,new_name:nm,reason:why});
+}
+// opens a ready-made email to the equity partners in the user's own mail program (nothing is sent automatically)
+async function emailRename(id,r0){
+  const r=r0||(data.renameReqs||[]).find(x=>x.id===id); if(!r)return;
+  const {data:em}=await sb.rpc('approver_emails');
+  const to=(em||[]).map(x=>typeof x==='string'?x:Object.values(x||{})[0]).filter(Boolean), cl=`#${r.client_code} ${r.old_name||''}`;
+  const body=t('rn_mail_body',{c:cl,n:r.new_name,reason:r.reason||'—',url:location.origin+location.pathname,me:(state.user&&state.user.email)||''});
+  const a=document.createElement('a');
+  a.href=`mailto:${to.join(',')}?subject=${encodeURIComponent(t('rn_mail_subj',{c:cl}))}&body=${encodeURIComponent(body)}`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+async function decideRename(id,approve){
+  const r=(data.renameReqs||[]).find(x=>x.id===id); if(!r||!can('renameClients'))return;
+  let note=null;
+  if(approve){if(!confirm(t('rn_confirm',{code:r.client_code,o:r.old_name,n:r.new_name})))return;}
+  else{note=prompt(t('rq_reject_prompt'),''); if(note===null)return;}
+  const {error}=await sb.rpc('decide_client_rename',{req:id,approve,note});
+  if(error)alert(t('a_could_not_save')+error.message);
+  await refresh();
+}
+async function withdrawRename(id){
+  if(!confirm(t('rq_confirm_withdraw')))return;
+  const {error}=await sb.rpc('cancel_client_rename',{req:id});
+  if(error)alert(t('a_could_not_save')+error.message);
+  await refresh();
+}
+function renameClientBanner(c){
+  const r=pendingRenameFor(c.id); if(!r)return '';
+  return `<div class="panel" style="margin-bottom:12px;padding:10px 16px;border-inline-start:4px solid #d9a400;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <span>✎ <b>${esc(t('rn_client_banner',{n:r.new_name}))}</b><div class="hint">${esc(t('rq_reason'))}: ${esc(r.reason||'—')} · ${esc(renameWho(r))}</div></span>
+    <span style="display:flex;gap:6px">${renameButtons(r)}</span></div>`;
+}
+function renameSection(){
+  const partner=can('renameClients'), all=data.renameReqs||[], pend=all.filter(r=>r.status==='pending'), done=all.filter(r=>r.status!=='pending').slice(0,40);
+  const st={approved:['green','rq_st_approved'],rejected:['red','rq_st_rejected'],cancelled:['','rq_st_cancelled']};
+  const card=r=>{const c=clientById(r.client_id);
+    return `<div class="rqcard"><div style="flex:1;min-width:240px">
+      <div><b>${c?`<span class="linkname" onclick="closeModal('ovRequests');openClient('${c.id}')"><span class="code">#${r.client_code}</span> ${esc(c.name)}</span>`:`<span class="code">#${r.client_code}</span> ${esc(r.old_name||'')}`}</b>
+        — ${esc(t('rn_what',{n:r.new_name}))}</div>
+      <div style="margin-top:4px">${esc(t('rq_reason'))}: ${esc(r.reason||'—')}</div>
+      <div class="hint">${esc(renameWho(r))}</div></div>
+      <div style="display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap">${renameButtons(r)}</div></div>`;};
+  const row=r=>`<tr><td class="hint">${fmtDate(String(r.decided_at||r.requested_at).slice(0,10))}</td>
+    <td><span class="code">#${r.client_code}</span> ${esc(r.old_name||'')}</td><td>${esc(t('rn_what',{n:r.new_name}))}<div class="hint">${esc(r.reason||'')}</div></td>
+    <td>${st[r.status]?`<span class="badge ${st[r.status][0]}">${t(st[r.status][1])}</span>`:esc(r.status||'')}${r.decision_note?`<div class="hint">${esc(r.decision_note)}</div>`:''}</td>
+    <td class="hint">${esc(r.requested_by_email||'')}${r.decided_by_email?`<div>${esc(t('rq_decided',{e:r.decided_by_email}))}</div>`:''}</td></tr>`;
+  return `<div id="rnSection" style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px">
+    <div style="font-weight:700;font-size:15px;margin-bottom:4px">✎ ${t('rn_section_h')}</div>
+    <div class="hint" style="margin-bottom:10px">${t(partner?'rn_intro_partner':'rn_intro_admin')}</div>
+    <div style="font-weight:700;margin-bottom:8px">${t('rq_pending_h')} (${pend.length})</div>
+    ${pend.length?`<div style="display:flex;flex-direction:column;gap:8px">${pend.map(card).join('')}</div>`:`<div class="hint">${t('rn_none')}</div>`}
+    ${done.length?`<div style="font-weight:700;margin:18px 0 8px">${t('rq_recent_h')}</div><div style="overflow-x:auto;max-height:300px;overflow-y:auto"><table><thead><tr><th>${t('dlog_when')}</th><th>${t('th_client')}</th><th>${t('rq_th_req')}</th><th>${t('rq_th_outcome')}</th><th>${t('dlog_by')}</th></tr></thead><tbody>${done.map(row).join('')}</tbody></table></div>`:''}
+  </div>`;
 }
 function openRequests(){renderRequests();$('ovRequests').classList.add('show');}
 function renderRequests(){
@@ -2960,7 +3116,7 @@ function renderRequests(){
   $('rqBody').innerHTML=`<div class="hint" style="margin-bottom:12px">${t(partner?'rq_intro_partner':'rq_intro_admin')}</div>
     <div style="font-weight:700;margin-bottom:8px">${t('rq_pending_h')} (${pend.length})</div>
     ${pend.length?`<div style="display:flex;flex-direction:column;gap:8px">${pend.map(card).join('')}</div>`:`<div class="hint">${t('rq_none')}</div>`}
-    ${done.length?`<div style="font-weight:700;margin:18px 0 8px">${t('rq_recent_h')}</div><div style="overflow-x:auto;max-height:300px;overflow-y:auto"><table><thead><tr><th>${t('dlog_when')}</th><th>${t('th_client')}</th><th>${t('rq_th_req')}</th><th>${t('rq_th_outcome')}</th><th>${t('dlog_by')}</th></tr></thead><tbody>${done.map(row).join('')}</tbody></table></div>`:''}`;
+    ${done.length?`<div style="font-weight:700;margin:18px 0 8px">${t('rq_recent_h')}</div><div style="overflow-x:auto;max-height:300px;overflow-y:auto"><table><thead><tr><th>${t('dlog_when')}</th><th>${t('th_client')}</th><th>${t('rq_th_req')}</th><th>${t('rq_th_outcome')}</th><th>${t('dlog_by')}</th></tr></thead><tbody>${done.map(row).join('')}</tbody></table></div>`:''}${renameSection()}`;
 }
 async function decideReq(id,approve){
   const r=(data.removalReqs||[]).find(x=>x.id===id); if(!r||!can('deleteClients'))return;
@@ -3035,7 +3191,7 @@ function renderClient(){
   $('clientView').innerHTML=`
    <button class="backbtn" onclick="closeClient()">${t('back')}</button>
    ${c.former?`<div class="panel" style="margin-bottom:12px;padding:10px 16px;border-inline-start:4px solid #8a94a8;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span><b>${t('former_banner')}</b>${c.former_at?` <span class="hint">${t('former_since',{d:fmtDate(String(c.former_at).slice(0,10))})}</span>`:''}</span>${can('editClients')?`<button onclick="setFormer('${c.id}',false)">${t('reactivate')}</button>`:''}</div>`:''}
-   ${reqClientBanner(c)}
+   ${reqClientBanner(c)}${renameClientBanner(c)}
    <div class="panel" style="margin-bottom:16px"><div style="padding:18px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
      <div style="display:flex;gap:14px;align-items:flex-start">${c.logo_file?`<img id="clientLogoImg" class="clogo" alt="${esc(c.name)}">`:''}<div><h2 style="margin:0;font-size:20px"><span class="code">#${c.client_code}</span> ${esc(c.name)}${groupOf(c)?`<span style="font-size:13px"> ${groupChip(groupOf(c))} <span class="hint">${esc(groupOf(c).name)}</span></span>`:''}</h2>
        <div class="sub2">${[c.industry,ctStr(c.client_types),c.legal_structure,contract].filter(Boolean).map(esc).join(' · ')}</div>
@@ -3246,7 +3402,7 @@ function openClientModal(id){
   clientForm={};
   const c=id?clientById(id):null;
   $('clientModalTitle').textContent=id?t('m_edit_client'):t('m_add_client');
-  $('cName').value=c?c.name:''; fillIndustries(c?c.industry||'':'');
+  $('cName').value=c?c.name:''; nmLockFill(c); fillIndustries(c?c.industry||'':'');
   const gsel=$('cGroup'), gcur=c?c.group_id||'':'';
   gsel.innerHTML='<option value="">'+t('no_group')+'</option>'+(data.groups||[]).map(g=>`<option value="${g.id}"${g.id===gcur?' selected':''}>${esc(g.group_code)} — ${esc(g.name)}</option>`).join('');
   gsel.value=gcur;
@@ -3291,6 +3447,10 @@ async function saveClient(){
     ...(can('assignClients')?{partner_person:$('cPartnerP').value||null,incharge_person:$('cInchargeP').value||null}:{}),
     notes:trVal($('cNotes'))||null};
   if(!payload.name){alert(t('a_client_required'));return}
+  const cur=id?clientById(id):null;
+  if(cur&&!can('renameClients'))delete payload.name;   // only the equity partners change a name (the database refuses it too)
+  else{payload.name=payload.name.replace(/\s+/g,' ');   // a new client, or a new name: never one another client already has
+    if((!cur||clientNameKey(cur.name)!==clientNameKey(payload.name))&&!nameCheck(payload.name,id||null))return;}
   const logo=$('cLogo').files&&$('cLogo').files[0];
   if(logo){
     if(!LOGO_TYPES.includes(logo.type)){alert(t('a_logo_type'));return}
@@ -4000,7 +4160,7 @@ function setAllocFirst(v){allocFirst=v;allocCell=null;renderAllocation();}   // 
    at the start and again before the backup is called complete.
    When a table or a file store is added to the database, ADD IT HERE TOO. ---- */
 const BK_TABLES={app_settings:'key',audit_alloc_notices:'id',audit_calendar:'id',audit_calendar_changes:'id',audit_mini_teams:'id',audit_staff:'id',audit_staff_moves:'id',audit_teams:'client_id,audit_year,staff_id',
-  client_delete_requests:'id',client_groups:'id',client_managers:'client_id,user_id',clients:'id',compliance_documents:'id',compliance_reviews:'id',
+  client_delete_requests:'id',client_groups:'id',client_managers:'client_id,user_id',client_rename_requests:'id',clients:'id',compliance_documents:'id',compliance_reviews:'id',
   deleted_clients:'id',deleted_users:'id',engagements:'id',invited_roles:'email',people:'id',profiles:'id',rates:'currency'};   // table: its key, used to read it in a fixed order
 const BK_STORES=['engagement-letters','kyc-documents','client-logos'];
 const BK_DIR='Client Database backup', BK_README='READ ME - Client Database backup.txt', BK_DAYS=7;
@@ -5583,6 +5743,7 @@ document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.show').forEach(o=>o.classList.remove('show'));});
 ['aPass','aNew','aNew2'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')doAuth();}));
 ['pwOld','pwNew','pwNew2'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')savePw();}));
+$('rnNew').addEventListener('keydown',e=>{if(e.key==='Enter')sendRename();});
 $('aEmail').addEventListener('keydown',e=>{if(e.key==='Enter'&&authMode==='forgot')doAuth();});
 
 /* ============ LOGO ============ */
