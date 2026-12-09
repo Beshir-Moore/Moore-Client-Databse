@@ -573,6 +573,7 @@
   <div class="body">
     <span class="hint" data-i18n="rates_hint">1 unit of each currency = this many EGP. Used to convert all revenue to EGP.</span>
     <div id="ratesFields"></div>
+    <span class="hint" id="ratesSrc"></span>
     <span class="hint" id="ratesMsg"></span>
   </div>
   <div class="foot"><button onclick="closeModal('ovRates')" data-i18n="cancel">Cancel</button><button class="primary" onclick="saveRates()" data-i18n="save_rates">Save rates</button></div>
@@ -917,7 +918,7 @@ const I18N={
   fee_bad:"Enter the revenue as a number (0 or more).",
   fee_head_hidden:"Audit heads see revenue for audit services only.", audit_rev_only:"audit revenue only", l_status:"Status", l_description:"Description",
   m_rates_title:"Exchange rates → EGP", rates_hint:"1 unit of each currency = this many EGP. Used to convert all revenue to EGP.",
-  rate_line:"1 {c} = ? EGP", approx_egp:"≈ {v}  (1 {ccy} = {rate} EGP)",
+  rate_line:"1 {c} = ? EGP", rates_auto:"Rates update automatically every day. Last update: {d}. A rate you type here is used until the next daily update.", approx_egp:"≈ {v}  (1 {ccy} = {rate} EGP)",
   m_assign_title:"Assign staff to {name}", m_assign_client:"Assign staff to client",
   assign_hint:"Tick the managers/directors who may see this client's portfolio.",
   no_managers:"No users with the “manager” role yet. Set someone to “Audit manager” under Settings first.",
@@ -1349,7 +1350,7 @@ const I18N={
   fee_bad:"أدخل الإيراد رقماً (صفر أو أكثر).",
   fee_head_hidden:"يرى رؤساء المراجعة الإيراد لخدمات المراجعة فقط.", audit_rev_only:"إيراد المراجعة فقط", l_status:"الحالة", l_description:"الوصف",
   m_rates_title:"أسعار الصرف ← الجنيه", rates_hint:"وحدة واحدة من كل عملة = هذا العدد بالجنيه. تُستخدم لتحويل جميع الإيرادات إلى الجنيه.",
-  rate_line:"1 {c} = ؟ ج.م", approx_egp:"≈ {v}  (1 {ccy} = {rate} ج.م)",
+  rate_line:"1 {c} = ؟ ج.م", rates_auto:"تُحدَّث الأسعار تلقائياً كل يوم. آخر تحديث: {d}. السعر الذي تكتبه هنا يُستخدم حتى التحديث اليومي التالي.", approx_egp:"≈ {v}  (1 {ccy} = {rate} ج.م)",
   m_assign_title:"إسناد موظفين إلى {name}", m_assign_client:"إسناد موظفين إلى العميل",
   assign_hint:"حدّد المديرين الذين يمكنهم رؤية محفظة هذا العميل.",
   no_managers:"لا يوجد مستخدمون بصلاحية «مدير» بعد. عيّن أحدهم كـ«مدير تدقيق» من الإعدادات أولاً.",
@@ -2105,6 +2106,7 @@ async function loadAll(){
   ]);
   keepClients(cl.data||[],eng.data||[]);
   data.rates={}; (rt.data||[]).forEach(r=>data.rates[r.currency]=Number(r.rate_to_egp));
+  data.ratesAt=(rt.data||[]).reduce((m,r)=>r.updated_at&&r.updated_at>m?r.updated_at:m,'');
   data.policy={}; (st.data||[]).forEach(s=>data.policy[s.key]=s.value);
   if(can('manageUsers')||can('assignClients')){const pr=await sb.from('profiles').select('*'); data.profiles=pr.data||[];}
   if(can('manageUsers')){const iv=await sb.from('invited_roles').select('*'); data.invites=iv.data||[];}
@@ -2582,7 +2584,7 @@ function renderStats(){
   let topId=null,topV=-1; Object.entries(totals).forEach(([k,v])=>{if(v>topV){topV=v;topId=k;}});
   const top=clientById(topId);
   el.innerHTML=`
-    <div class="card"><div class="lbl">${t('total_signed')}</div><div class="val">${money(total)}</div><div class="sub">${t('all_eng_egp')}${state.role==='partner_ne'?' · <b>'+t('your_portfolio')+'</b>':''}${limitedHead()?' · '+t('audit_rev_only'):''}</div></div>
+    <div class="card"><div class="lbl">${t('total_signed')}</div><div class="val">${money(total)}</div><div class="sub">${t('all_eng_egp')}${state.role==='partner_ne'?' · <b>'+t('your_portfolio')+'</b>':''}${limitedHead()?' · '+t('audit_rev_only'):''}${data.engagements.some(e=>engCcy(e)!=='EGP')?' · '+RATES_CREDIT:''}</div></div>
     <div class="card"><div class="lbl">${t('clients')}</div><div class="val">${clients}</div><div class="sub">${t('n_engagements',{n:data.engagements.length})}</div></div>
     <div class="card"><div class="lbl">${t('top_client')}</div><div class="val" style="font-size:17px">${top?esc(top.name):'—'}</div><div class="sub">${top?money(topV):''}</div></div>
     <div class="card"><div class="lbl">${t('avg_client')}</div><div class="val">${clients?money(total/clients):money(0)}</div><div class="sub">${t('mean_revenue')}</div></div>`;
@@ -3645,9 +3647,13 @@ async function delEngagement(id){if(!confirm(t('a_delete_eng')))return;
   const {error}=await sb.from('engagements').delete().eq('id',id);if(error){alert(error.message);return}await refresh();}
 
 /* ---- rates ---- */
+// rates update themselves daily from ExchangeRate-API's free service (database: exchange-rates-feed.sql); it asks for this credit link
+const RATES_CREDIT='<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" style="color:inherit">Rates By Exchange Rate API</a>';
+function ratesWhen(){const d=data.ratesAt?new Date(data.ratesAt):null;if(!d||isNaN(d))return '—';const p=n=>String(n).padStart(2,'0');return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function openRates(){
   const cur=['USD','EUR','GBP','SAR','AED','KWD'];
   $('ratesFields').innerHTML=cur.map(c=>`<div class="field"><label>${t('rate_line',{c})}</label><input type="number" step="0.0001" id="rate_${c}" value="${data.rates[c]||''}"></div>`).join('');
+  $('ratesSrc').innerHTML=esc(t('rates_auto',{d:ratesWhen()}))+' '+RATES_CREDIT;
   $('ratesMsg').textContent='';
   $('ovRates').classList.add('show');
 }
