@@ -914,7 +914,8 @@ const I18N={
   fee_enter_hint:"You won't see this amount after saving. If it's wrong, open the engagement again and type the full correct amount.",
   fee_fix_hint:"Revenue has been entered by the admin team (the amount stays hidden). To correct it, type the full correct amount; leave the box empty to keep it.",
   fee_entered_hidden:"Revenue has been entered by finance or a partner. Only they can see or change it.",
-  fee_bad:"Enter the revenue as a number (0 or more).", l_status:"Status", l_description:"Description",
+  fee_bad:"Enter the revenue as a number (0 or more).",
+  fee_head_hidden:"Audit heads see revenue for audit services only.", audit_rev_only:"audit revenue only", l_status:"Status", l_description:"Description",
   m_rates_title:"Exchange rates → EGP", rates_hint:"1 unit of each currency = this many EGP. Used to convert all revenue to EGP.",
   rate_line:"1 {c} = ? EGP", approx_egp:"≈ {v}  (1 {ccy} = {rate} EGP)",
   m_assign_title:"Assign staff to {name}", m_assign_client:"Assign staff to client",
@@ -1345,7 +1346,8 @@ const I18N={
   fee_enter_hint:"لن تتمكن من رؤية هذا المبلغ بعد الحفظ. إذا كان خاطئاً، افتح التكليف مرة أخرى واكتب المبلغ الصحيح كاملاً.",
   fee_fix_hint:"أدخل الفريق الإداري الإيراد (ويبقى المبلغ مخفياً). لتصحيحه اكتب المبلغ الصحيح كاملاً، أو اترك الخانة فارغة للإبقاء عليه.",
   fee_entered_hidden:"أدخل قسم المالية أو أحد الشركاء الإيراد. لا يراه أو يغيّره غيرهم.",
-  fee_bad:"أدخل الإيراد رقماً (صفر أو أكثر).", l_status:"الحالة", l_description:"الوصف",
+  fee_bad:"أدخل الإيراد رقماً (صفر أو أكثر).",
+  fee_head_hidden:"يرى رؤساء المراجعة الإيراد لخدمات المراجعة فقط.", audit_rev_only:"إيراد المراجعة فقط", l_status:"الحالة", l_description:"الوصف",
   m_rates_title:"أسعار الصرف ← الجنيه", rates_hint:"وحدة واحدة من كل عملة = هذا العدد بالجنيه. تُستخدم لتحويل جميع الإيرادات إلى الجنيه.",
   rate_line:"1 {c} = ؟ ج.م", approx_egp:"≈ {v}  (1 {ccy} = {rate} ج.م)",
   m_assign_title:"إسناد موظفين إلى {name}", m_assign_client:"إسناد موظفين إلى العميل",
@@ -2157,7 +2159,12 @@ function setupChrome(){
 }
 
 /* ============ HELPERS ============ */
-function toEGP(e){const c=clientById(e.client_id);return (Number(e.revenue)||0)*rateFor(c&&c.contract_currency);}
+function isAuditService(s){return deptOf(s)==='Audit & Assurance'}
+// audit heads see revenue for audit services only (the database already leaves the rest out for them)
+function feeHidden(e){return (limitedHead()&&!isAuditService(e.service_line))||(e.revenue==null&&can('seeFinancials'))}
+function feeOf(e){return feeHidden(e)?0:(Number(e.revenue)||0)}
+function feeCell(){return `<td class="num money hint" title="${esc(t('fee_head_hidden'))}">—</td>`}
+function toEGP(e){const c=clientById(e.client_id);return feeOf(e)*rateFor(c&&c.contract_currency);}
 function clientById(id){return data.clients.find(c=>c.id===id)||(data.formerClients||[]).find(c=>c.id===id)}
 function engForClient(id){const l=data.engagements.filter(e=>e.client_id===id);return l.length?l:(data.formerEngagements||[]).filter(e=>e.client_id===id)}
 function allEngs(){return data.engagements.concat(data.formerEngagements||[])}
@@ -2358,6 +2365,13 @@ function fillServices(sel,selected){
 function updateDueVisibility(){
   const on=isDeadlineService($('eService').value);
   $('eDueWrap').classList.toggle('hidden',!on); $('eDueHint').classList.toggle('hidden',!on);
+  updateHeadFee();
+}
+function updateHeadFee(){   // audit heads see and enter revenue for audit services only
+  if(!can('seeFinancials')||!limitedHead())return;
+  const sv=$('eService').value, off=!!sv&&!isAuditService(sv);   // no service picked yet: keep the box
+  $('eRevWrap').classList.toggle('hidden',off); $('eEgpHint').classList.toggle('hidden',off);
+  $('eFeeNote').textContent=off?t('fee_head_hidden'):''; $('eFeeNote').classList.toggle('hidden',!off);
 }
 // KYC and A&C checks shared by the readiness light, the follow-up page and the home page.
 // sev: 'over' = past its renewal date (urgent, red) · 'soon' = renewal coming up (yellow)
@@ -2567,7 +2581,7 @@ function renderStats(){
   let topId=null,topV=-1; Object.entries(totals).forEach(([k,v])=>{if(v>topV){topV=v;topId=k;}});
   const top=clientById(topId);
   el.innerHTML=`
-    <div class="card"><div class="lbl">${t('total_signed')}</div><div class="val">${money(total)}</div><div class="sub">${t('all_eng_egp')}${state.role==='partner_ne'?' · <b>'+t('your_portfolio')+'</b>':''}</div></div>
+    <div class="card"><div class="lbl">${t('total_signed')}</div><div class="val">${money(total)}</div><div class="sub">${t('all_eng_egp')}${state.role==='partner_ne'?' · <b>'+t('your_portfolio')+'</b>':''}${limitedHead()?' · '+t('audit_rev_only'):''}</div></div>
     <div class="card"><div class="lbl">${t('clients')}</div><div class="val">${clients}</div><div class="sub">${t('n_engagements',{n:data.engagements.length})}</div></div>
     <div class="card"><div class="lbl">${t('top_client')}</div><div class="val" style="font-size:17px">${top?esc(top.name):'—'}</div><div class="sub">${top?money(topV):''}</div></div>
     <div class="card"><div class="lbl">${t('avg_client')}</div><div class="val">${clients?money(total/clients):money(0)}</div><div class="sub">${t('mean_revenue')}</div></div>`;
@@ -2631,7 +2645,7 @@ function renderEng(){
     list.map(({e,c})=>`<tr><td><span class="linkname" onclick="openClient('${e.client_id}')">${esc(c.name||'—')}</span></td>
       <td><span class="chip">${esc(e.service_line||'—')}</span></td>
       <td class="num">${esc(e.year||'')}</td>
-      ${fin?`<td class="num money">${money(toEGP(e))}${c.contract_currency&&c.contract_currency!=='EGP'?`<div class="sub2">${moneyCcy(e.revenue,c.contract_currency)}</div>`:''}</td>`:''}
+      ${fin?(feeHidden(e)?feeCell():`<td class="num money">${money(toEGP(e))}${c.contract_currency&&c.contract_currency!=='EGP'?`<div class="sub2">${moneyCcy(e.revenue,c.contract_currency)}</div>`:''}</td>`):''}
       <td>${statusChip(e.status)}</td></tr>`).join('')}</tbody></table>`;
 }
 
@@ -3221,7 +3235,7 @@ function renderClient(){
      ${st.level==='green'?`<div class="hint">${t('all_clear')}</div>`:`<ul style="margin:4px 0 0;padding-inline-start:18px">${st.reasons.map(r=>'<li class="rlabel" style="font-size:12.5px">'+esc(r)+'</li>').join('')}</ul>`}
    </div></div>
    ${fin?`<div class="stats" style="margin-top:0">
-     <div class="card"><div class="lbl">${t('open_revenue')}</div><div class="val">${money(openEgp)}</div><div class="sub">${fx?moneyCcy(open.reduce((s,e)=>s+(+e.revenue||0),0),ccy):t('open_engs_sub')}</div></div>
+     <div class="card"><div class="lbl">${t('open_revenue')}</div><div class="val">${money(openEgp)}</div><div class="sub">${fx?moneyCcy(open.reduce((s,e)=>s+feeOf(e),0),ccy):t('open_engs_sub')}</div></div>
      <div class="card"><div class="lbl">${t('lifetime_revenue')}</div><div class="val">${money(totalEgp)}</div><div class="sub">${t('n_engagements',{n:eng.length})}</div></div>
      <div class="card"><div class="lbl">${t('open_word')}</div><div class="val">${open.length}</div><div class="sub">${t('n_closed',{n:closed.length})}</div></div>
    </div>`:''}`:''}
@@ -3261,7 +3275,7 @@ function engRows(list,ccy,rate,fin){
     list.map(e=>`<tr><td><span class="chip">${esc(e.service_line||'—')}</span>${(e.billing_frequency||e.letter_file)?`<div class="sub2">${e.billing_frequency?freqLabel(e.billing_frequency):''}${(e.billing_frequency&&e.letter_file)?' · ':''}${e.letter_file?`📎 <a href="#" onclick="openLetter('${esc(e.letter_file)}');return false">${t('view_file')}</a>`:''}</div>`:''}${(e.engagement_partner||e.engagement_manager)?`<div class="sub2">${[e.engagement_partner?t('eng_partner_short')+': '+esc(staffName(e.engagement_partner)):'',e.engagement_manager?t('eng_manager_short')+': '+esc(staffName(e.engagement_manager)):''].filter(Boolean).join(' · ')}</div>`:''}</td>
       <td class="num">${esc(e.year||'')}</td>
       <td>${dueCell(e)}</td>
-      ${fin?`<td class="num money">${money((+e.revenue||0)*rate)}${fx?`<div class="sub2">${moneyCcy(e.revenue,ccy)}</div>`:''}</td>`:''}
+      ${fin?(feeHidden(e)?feeCell():`<td class="num money">${money((+e.revenue||0)*rate)}${fx?`<div class="sub2">${moneyCcy(e.revenue,ccy)}</div>`:''}</td>`):''}
       <td>${statusChip(e.status)}</td>
       <td>${biText(e.description)}</td>
       <td class="rowact"><button onclick="openEngModal('${e.client_id}','${e.id}')">${t('edit')}</button>
@@ -3550,6 +3564,7 @@ function openEngModal(clientId,engId,year){
   $('eRevenue').placeholder=feeSet?'':'50000';   // no sample figure that could pass for the hidden amount
   $('eRevenue').classList.toggle('hidden',feeLocked); $('eEgpHint').classList.toggle('hidden',feeLocked);
   $('eFeeNote').textContent=feeIn?t(feeLocked?'fee_entered_hidden':feeSet?'fee_fix_hint':'fee_enter_hint'):''; $('eFeeNote').classList.toggle('hidden',!feeIn);
+  updateHeadFee();
   updateEngFx();
   $('ovEng').classList.add('show');
 }
@@ -3568,7 +3583,7 @@ async function saveEngagement(more){   // more = keep the form open for the clie
     due_date:isDeadlineService($('eService').value)?($('eDue').value||null):null, // deadlines only for audit-type work
     letter_signed:$('eLetter').value==='yes',letter_signed_date:$('eLetterDate').value||null,
     description:trVal($('eDesc'))||null};
-  if(can('seeFinancials')) payload.revenue=parseFloat($('eRevenue').value)||0;
+  if(can('seeFinancials')&&!(limitedHead()&&!isAuditService(payload.service_line))) payload.revenue=parseFloat($('eRevenue').value)||0;   // audit heads: audit revenue only
   else if(can('enterFees')&&!$('eRevWrap').classList.contains('hidden')&&!$('eRevenue').classList.contains('hidden')&&$('eRevenue').value.trim()!==''){
     const fee=parseFloat($('eRevenue').value); if(!(fee>=0)){alert(t('fee_bad'));$('eRevenue').focus();return}
     payload.revenue=fee;}   // the database keeps it only if none was entered, or the admin team entered it
