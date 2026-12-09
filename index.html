@@ -925,7 +925,7 @@ const I18N={
   pending_invites:"Pending invitations ({n})", active_users:"Active users ({n})", you:"you",
   users_hint:"“No access” blocks a user. Audit managers also need clients assigned (Client list → Assign). You can't change your own role here (a safety guard).",
   role_partner:"Partner (full admin)", role_finance:"Finance", role_office_admin:"Office admin (no financials)",
-  role_manager:"Audit manager (own portfolio)", role_none:"No access",
+  role_manager:"Audit manager (own portfolio, no financials)", role_none:"No access",
   role_compliance:"Compliance staff (KYC, no financials)", role_compliance_officer:"Compliance officer (approves KYC/A&C)",
   role_partner_ne:"Partner — non-equity (own portfolio)", rs_partner_ne:"Partner (non-equity)",
   all_services:"All services", no_services_yet:"No services yet", svc_using:"Using", svc_not_using:"Not using",
@@ -1357,7 +1357,7 @@ const I18N={
   pending_invites:"الدعوات المعلّقة ({n})", active_users:"المستخدمون النشطون ({n})", you:"أنت",
   users_hint:"«بدون صلاحية» يمنع المستخدم. مديرو التدقيق يحتاجون أيضاً إلى إسناد عملاء (قائمة العملاء ← إسناد). لا يمكنك تغيير صلاحيتك بنفسك (إجراء وقائي).",
   role_partner:"شريك (صلاحيات كاملة)", role_finance:"المالية", role_office_admin:"إداري (بدون بيانات مالية)",
-  role_manager:"مدير تدقيق (محفظته فقط)", role_none:"بدون صلاحية",
+  role_manager:"مدير تدقيق (محفظته فقط، بدون بيانات مالية)", role_none:"بدون صلاحية",
   role_compliance:"موظف امتثال (KYC، بدون بيانات مالية)", role_compliance_officer:"مسؤول الامتثال (يعتمد KYC والقبول والاستمرار)",
   role_partner_ne:"شريك غير مساهم (محفظته فقط)", rs_partner_ne:"شريك (غير مساهم)",
   all_services:"كل الخدمات", no_services_yet:"بدون خدمات حالية", svc_using:"يستخدم", svc_not_using:"لا يستخدم",
@@ -1698,7 +1698,7 @@ const rankOpen=new Set(); let memberSel=new Set();
 let clientYearFilter=null; // null = current year default; 'all' = show every year
 
 const CAP={
-  seeFinancials:['partner','finance','manager','partner_ne'],
+  seeFinancials:['partner','finance','partner_ne'],   // managers: no fees for now (9 Dec 2026); the database enforces it too
   enterFees:['office_admin'],          // type revenue in, never see it; may correct the admin team's own amounts
   seePortfolioDash:['partner','partner_ne'], // summary cards, client ranking, clients by manager (non-equity: own portfolio only) allClients:['partner','finance','office_admin','compliance','compliance_officer'],
   manageRates:['partner','finance'], manageUsers:['partner'], assignClients:['partner'], // only the equity partners distribute clients / assign engagement partner & manager
