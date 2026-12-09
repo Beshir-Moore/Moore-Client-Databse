@@ -538,7 +538,7 @@
       <div class="field"><label data-i18n="l_year">Year *</label><select id="eYear"></select></div>
       <div class="field" id="eRevWrap"><label id="eRevLabel">Revenue *</label><input id="eRevenue" type="number" step="0.01" placeholder="50000" oninput="updateEngFx()"></div>
     </div>
-    <div class="field"><span class="hint" id="eEgpHint"></span></div>
+    <div class="field"><span class="hint" id="eEgpHint"></span><span class="hint hidden" id="eFeeNote" style="display:block;margin-top:2px"></span></div>
     <div class="row2">
       <div class="field"><label data-i18n="l_status">Status</label><select id="eStatus"><option value="Open" data-i18n="st_open">Open</option><option value="Closed" data-i18n="st_closed">Closed</option></select></div>
       <div class="field"><label data-i18n="l_billing_freq">Billing frequency</label>
@@ -910,7 +910,11 @@ const I18N={
   cl_partial:"The client was saved, but the new services or logo may not have been. Press “Save client” to try again. The client and its services won't be added twice.\n\n",
   en_partial:"The engagement was saved, but its letter may not have been. Press “Save engagement” to try again. The engagement won't be added twice.\n\n",
   m_add_eng:"Add engagement", m_edit_eng:"Edit engagement", l_service_line:"Service line *", l_year:"Year *",
-  l_revenue:"Revenue *", l_status:"Status", l_description:"Description",
+  l_revenue:"Revenue *",
+  fee_enter_hint:"You won't see this amount after saving. If it's wrong, open the engagement again and type the full correct amount.",
+  fee_fix_hint:"Revenue has been entered by the admin team (the amount stays hidden). To correct it, type the full correct amount; leave the box empty to keep it.",
+  fee_entered_hidden:"Revenue has been entered by finance or a partner. Only they can see or change it.",
+  fee_bad:"Enter the revenue as a number (0 or more).", l_status:"Status", l_description:"Description",
   m_rates_title:"Exchange rates → EGP", rates_hint:"1 unit of each currency = this many EGP. Used to convert all revenue to EGP.",
   rate_line:"1 {c} = ? EGP", approx_egp:"≈ {v}  (1 {ccy} = {rate} EGP)",
   m_assign_title:"Assign staff to {name}", m_assign_client:"Assign staff to client",
@@ -1337,7 +1341,11 @@ const I18N={
   cl_partial:"تم حفظ العميل، لكن ربما لم تُحفظ الخدمات الجديدة أو الشعار. اضغط «حفظ العميل» للمحاولة مرة أخرى. لن تتكرر إضافة العميل أو خدماته.\n\n",
   en_partial:"تم حفظ التكليف، لكن ربما لم يُحفظ الخطاب. اضغط «حفظ التكليف» للمحاولة مرة أخرى. لن تتكرر إضافة التكليف.\n\n",
   m_add_eng:"إضافة تكليف", m_edit_eng:"تعديل التكليف", l_service_line:"خط الخدمة *", l_year:"السنة *",
-  l_revenue:"الإيراد *", l_status:"الحالة", l_description:"الوصف",
+  l_revenue:"الإيراد *",
+  fee_enter_hint:"لن تتمكن من رؤية هذا المبلغ بعد الحفظ. إذا كان خاطئاً، افتح التكليف مرة أخرى واكتب المبلغ الصحيح كاملاً.",
+  fee_fix_hint:"أدخل الفريق الإداري الإيراد (ويبقى المبلغ مخفياً). لتصحيحه اكتب المبلغ الصحيح كاملاً، أو اترك الخانة فارغة للإبقاء عليه.",
+  fee_entered_hidden:"أدخل قسم المالية أو أحد الشركاء الإيراد. لا يراه أو يغيّره غيرهم.",
+  fee_bad:"أدخل الإيراد رقماً (صفر أو أكثر).", l_status:"الحالة", l_description:"الوصف",
   m_rates_title:"أسعار الصرف ← الجنيه", rates_hint:"وحدة واحدة من كل عملة = هذا العدد بالجنيه. تُستخدم لتحويل جميع الإيرادات إلى الجنيه.",
   rate_line:"1 {c} = ؟ ج.م", approx_egp:"≈ {v}  (1 {ccy} = {rate} ج.م)",
   m_assign_title:"إسناد موظفين إلى {name}", m_assign_client:"إسناد موظفين إلى العميل",
@@ -1689,6 +1697,7 @@ let clientYearFilter=null; // null = current year default; 'all' = show every ye
 
 const CAP={
   seeFinancials:['partner','finance','manager','partner_ne'],
+  enterFees:['office_admin'],          // type revenue in, never see it; may correct the admin team's own amounts
   seePortfolioDash:['partner','partner_ne'], // summary cards, client ranking, clients by manager (non-equity: own portfolio only) allClients:['partner','finance','office_admin','compliance','compliance_officer'],
   manageRates:['partner','finance'], manageUsers:['partner'], assignClients:['partner'], // only the equity partners distribute clients / assign engagement partner & manager
   editClients:['partner','finance','office_admin','compliance','compliance_officer'], addClients:['partner','finance','office_admin','compliance','compliance_officer'],
@@ -1707,7 +1716,7 @@ const CAP={
 function kycPrep(){const p=state.profile||{};return !!(p.kyc_prepare||p.kyc_approve)}
 function kycSign(){return !!(state.profile||{}).kyc_approve}
 // an audit head sees only their own portfolio, whatever role their login has (the database enforces it), so these are off for them
-const HEAD_OFF=['addClients','editClients','requestRemoval','seeRemovalRequests','requestRename','seeTiers'];
+const HEAD_OFF=['addClients','editClients','requestRemoval','seeRemovalRequests','requestRename','seeTiers','enterFees'];
 function can(c){
   if(HEAD_OFF.includes(c)&&limitedHead()) return false;
   if(c==='doCompliance') return kycPrep();                                   // prepare questionnaires, upload documents
@@ -3534,7 +3543,13 @@ function openEngModal(clientId,engId,year){
   const cur=$('eFileCurrent');
   if(e&&e.letter_file){cur.innerHTML=`📎 <a href="#" onclick="openLetter('${esc(e.letter_file)}');return false">${esc(e.letter_file_name||t('view_file'))}</a> · <a href="#" style="color:#c0392b" onclick="removeLetter('${e.id}','${esc(e.letter_file)}');return false">${t('remove_file')}</a>`;}
   else{cur.textContent=t('no_file');}
-  $('eRevWrap').classList.toggle('hidden',!can('seeFinancials'));
+  // office admins: a box to type revenue in, never the amount; locked once finance or a partner has entered or changed it
+  const fin=can('seeFinancials'), feeIn=!fin&&can('enterFees'), feeSet=feeIn&&!!(e&&e.has_fee), feeLocked=feeSet&&!e.fee_by_admin;
+  $('eRevWrap').classList.toggle('hidden',!(fin||feeIn)||feeLocked);
+  if(feeIn)$('eRevenue').value='';
+  $('eRevenue').placeholder=feeSet?'':'50000';   // no sample figure that could pass for the hidden amount
+  $('eRevenue').classList.toggle('hidden',feeLocked); $('eEgpHint').classList.toggle('hidden',feeLocked);
+  $('eFeeNote').textContent=feeIn?t(feeLocked?'fee_entered_hidden':feeSet?'fee_fix_hint':'fee_enter_hint'):''; $('eFeeNote').classList.toggle('hidden',!feeIn);
   updateEngFx();
   $('ovEng').classList.add('show');
 }
@@ -3554,6 +3569,9 @@ async function saveEngagement(more){   // more = keep the form open for the clie
     letter_signed:$('eLetter').value==='yes',letter_signed_date:$('eLetterDate').value||null,
     description:trVal($('eDesc'))||null};
   if(can('seeFinancials')) payload.revenue=parseFloat($('eRevenue').value)||0;
+  else if(can('enterFees')&&!$('eRevWrap').classList.contains('hidden')&&!$('eRevenue').classList.contains('hidden')&&$('eRevenue').value.trim()!==''){
+    const fee=parseFloat($('eRevenue').value); if(!(fee>=0)){alert(t('fee_bad'));$('eRevenue').focus();return}
+    payload.revenue=fee;}   // the database keeps it only if none was entered, or the admin team entered it
   if(!payload.service_line||!payload.year){alert(t('a_eng_required'));return}
   const file=$('eFile').files&&$('eFile').files[0];
   const btn=$('btnSaveEng'); if(btn){btn.disabled=true; btn.textContent=t('saving');}
