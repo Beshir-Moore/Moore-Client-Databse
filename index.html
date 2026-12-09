@@ -4270,7 +4270,8 @@ async function bkTable(R,name,key){   // every row, checked against the database
     const rows=[]; let total=null;
     for(;;){
       const from=rows.length, r=await bkTry(R,()=>{
-        let q=sb.from(name).select('*',from?{}:{count:'exact'}); key.split(',').forEach(k=>{q=q.order(k)}); return q.range(from,from+999);});
+        let q=name==='engagements'?sb.rpc('backup_engagements',{},from?{}:{count:'exact'})   // amounts can't be read from the table directly: the partners-only copy
+          :sb.from(name).select('*',from?{}:{count:'exact'}); key.split(',').forEach(k=>{q=q.order(k)}); return q.range(from,from+999);});
       if(r.error)throw bkErr('bk_e_recs',{x:name});
       if(!from)total=r.count;
       rows.push(...r.data);
