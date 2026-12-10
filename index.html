@@ -825,10 +825,10 @@ const I18N={
   add_client:"+ Add client", exchange_rates:"💱 Exchange rates", settings:"⚙ Settings", search_ph:"Search client or service…",
   tab_clients:"Client ranking",tab_eng:"All engagements", tab_list:"Client list", settings_title:"Settings — users & access",
   clients:"Clients", in_your_view:"in your view", engagements:"Engagements", total_word:"total",
-  total_signed:"Total signed revenue", all_eng_egp:"all engagements, EGP", n_engagements:"{n} engagements",
+  total_signed:"Total signed revenue", all_eng_egp:"open engagements, EGP", n_engagements:"{n} engagements",
   top_client:"Top client", avg_client:"Avg / client", mean_revenue:"mean revenue",
   clients_ranked_title:"Clients — ranked by revenue (EGP)", clients_plain:"Clients",
-  th_code:"Code", th_client:"Client", th_total_rev:"Total revenue (EGP)", th_engagements:"Engagements",
+  th_code:"Code", th_client:"Client", th_total_rev:"Revenue, open engagements (EGP)", th_engagements:"Engagements",
   th_service_lines:"Service lines", th_service_line:"Service line", th_year:"Year", th_revenue_egp:"Revenue (EGP)",
   th_status:"Status", th_industry:"Industry", th_legal:"Legal", th_currency:"Currency", th_desc:"Description",
   th_name_email:"Name / email", th_role:"Role", th_active:"Active",
@@ -1067,11 +1067,11 @@ const I18N={
   dlog_merged:"Merged into {to}", dlog_deleted:"Deleted", dlog_empty:"Nothing has been deleted or merged yet.",
   close:"Close",
   ye_missing:"Year-end not set", more_for:"More actions for {n}", more_tip:"Year-end, first audit, Listed / FRA / PIE, risk, remove", risk_change:"Change risk…", alloc_for:"Partner for {n}",
-  tab_team:"Audit team", tm_th:"Team {y}", tm_btn:"Team {n}", tm_none:"No team", tm_for:"Team for {n}", tm_title:"Team for #{c} {n}",
+  tab_team:"Audit team", tm_th:"Team {y}", tm_btn:"Team {n}", tm_none:"No team", tm_for:"Team for {n}", tm_title:"Team for #{c} {n}", ic_label:"In charge (engagement manager)", ic_hint_head:"For every year. You can choose yourself, or a manager or director from your own team.", ic_hint_eq:"For every year.", ic_other:"from another team (keep, or choose someone from your team)", ic_change:"Change who is in charge",
   tm_year:"Audit year", tm_year_tip:"The year the client's financial year ends in", tm_of:"{n}'s team", tm_nohead:"No audit head", tm_oldhead:"{n} (no longer an audit head)",
   tm_client1:"1 client", tm_clients:"{n} clients", tm_off:"not in this team", tm_n_off:"{n} not in this team", tm_left:"left", tm_n_left:"{n} left – replace",
   tm_hint_eq:"Audit heads see only their own staff and clients, and pick only from their own team. Managers can only look at the teams of clients they are in charge of. Only equity partners can put someone from another team on a client. To move staff to another head, tick them or a whole team. HR admins can do this too, and can add or edit staff in any team.",
-  tm_hint_head:"Keep your staff list up to date (HR can add and edit people too), then set a team for each client allocated to you. You see only your own staff and clients. To move someone to or from another team, ask HR.",
+  tm_hint_head:"Keep your staff list up to date (HR can add and edit people too), then set a team for each client allocated to you, and choose who is in charge of it. You see only your own staff and clients. To move someone to or from another team, ask HR.",
   tm_hint_mgr:"Below are the teams for the clients you are in charge of. The audit heads choose the teams.", tm_clients_view:"Your clients' teams", tm_no_clients_mgr:"You aren't in charge of any audit clients yet.",
   th_hr:"HR access", hr_tip:"Can add, edit and move audit staff, on top of their normal role", hr_in_role:"Already included in this role", hr_not_head:"Audit heads can't have HR access",
   hr_perm_hint:"HR access can be given in two ways. “HR admin” as the role: they see only the Audit team page, with no clients. The “HR access” tick: they keep their normal role and can also add, edit and move audit staff.",
@@ -1096,7 +1096,7 @@ const I18N={
   mt_hint:"Each person can be in only one mini team. If you tick someone who is in another one, they move to this one when you save.", mt_in:"in {n}", mt_lead:"Leader", mt_lead_opt:"Leader (optional)", mt_no_lead:"No leader",
   mt_empty:"No one is in this mini team yet.", mt_pick_first:"Choose a team to see its staff.", mt_dup:"This audit head already has a mini team with that name.", mt_del:"Delete mini team",
   mt_confirm_del:"Delete the mini team “{n}”? Its members stay in {h}'s team, and client teams don't change.", mt_move_note:"Anyone in a mini team will be taken out of it.",
-  mt_tip:"You can also split a team into mini teams. Its audit head can see them but can't change them. Mini teams don't change client teams or who can open which clients.", mt_tip_head:"HR and the equity partners set up your mini teams.",
+  mt_tip:"You can also split a team into mini teams (audit heads can do this for their own team too). Mini teams don't change client teams or who can open which clients.", mt_tip_head:"You can split your team into mini teams with \"+ Mini team\" (HR and the equity partners can too). Mini teams don't change client teams or who can open which clients.",
   mt_tick_all:"Tick all", mt_untick_all:"Untick all", mt_tick_tip:"Ticks or unticks everyone in this mini team, except anyone marked as “left”. Nothing is saved until you press Save.",
   tab_counts:"Inventory counts", tab_plan:"Audit plan", cal_load_err:"Could not load the calendars: ",
   cal_hint_eq:"You can see and change every audit head's calendar. Choose a head to see only theirs. “Changes” shows who changed what.",
@@ -1257,10 +1257,10 @@ const I18N={
   add_client:"+ إضافة عميل", exchange_rates:"💱 أسعار الصرف", settings:"⚙ الإعدادات", search_ph:"ابحث عن عميل أو خدمة…",
   tab_clients:"ترتيب العملاء", tab_eng:"جميع التكليفات", tab_list:"قائمة العملاء", settings_title:"الإعدادات — المستخدمون والصلاحيات",
   clients:"العملاء", in_your_view:"ضمن نطاقك", engagements:"التكليفات", total_word:"الإجمالي",
-  total_signed:"إجمالي الإيرادات المتعاقد عليها", all_eng_egp:"جميع التكليفات، بالجنيه", n_engagements:"{n} تكليف",
+  total_signed:"إجمالي الإيرادات المتعاقد عليها", all_eng_egp:"التكليفات المفتوحة، بالجنيه", n_engagements:"{n} تكليف",
   top_client:"أعلى عميل", avg_client:"المتوسط لكل عميل", mean_revenue:"متوسط الإيراد",
   clients_ranked_title:"العملاء — مرتّبون حسب الإيراد (ج.م)", clients_plain:"العملاء",
-  th_code:"الكود", th_client:"العميل", th_total_rev:"إجمالي الإيراد (ج.م)", th_engagements:"التكليفات",
+  th_code:"الكود", th_client:"العميل", th_total_rev:"إيراد التكليفات المفتوحة (ج.م)", th_engagements:"التكليفات",
   th_service_lines:"خطوط الخدمة", th_service_line:"خط الخدمة", th_year:"السنة", th_revenue_egp:"الإيراد (ج.م)",
   th_status:"الحالة", th_industry:"المجال", th_legal:"الكيان القانوني", th_currency:"العملة", th_desc:"الوصف",
   th_name_email:"الاسم / البريد", th_role:"الصلاحية", th_active:"مُفعّل",
@@ -1499,11 +1499,11 @@ const I18N={
   dlog_merged:"دُمج في {to}", dlog_deleted:"حُذف", dlog_empty:"لم يُحذف أو يُدمج أي عميل بعد.",
   close:"إغلاق",
   ye_missing:"نهاية السنة غير محددة", more_for:"إجراءات أخرى: {n}", more_tip:"نهاية السنة، أول مراجعة، مُدرجة / الهيئة / مصلحة عامة، المخاطر، الإزالة", risk_change:"تغيير المخاطر…", alloc_for:"الشريك: {n}",
-  tab_team:"فريق المراجعة", tm_th:"فريق {y}", tm_btn:"الفريق {n}", tm_none:"بدون فريق", tm_for:"فريق {n}", tm_title:"فريق العميل #{c} {n}",
+  tab_team:"فريق المراجعة", tm_th:"فريق {y}", tm_btn:"الفريق {n}", tm_none:"بدون فريق", tm_for:"فريق {n}", tm_title:"فريق العميل #{c} {n}", ic_label:"المسؤول (مدير التكليف)", ic_hint_head:"لكل السنوات. يمكنك اختيار نفسك، أو مديرًا أو مدير إدارة من فريقك.", ic_hint_eq:"لكل السنوات.", ic_other:"من فريق آخر (أبقِه، أو اختر شخصًا من فريقك)", ic_change:"تغيير المسؤول",
   tm_year:"سنة المراجعة", tm_year_tip:"السنة التي تنتهي فيها السنة المالية للعميل", tm_of:"فريق {n}", tm_nohead:"بدون رئيس مراجعة", tm_oldhead:"{n} (لم يعد من رؤساء المراجعة)",
   tm_client1:"عميل واحد", tm_clients:"عدد العملاء: {n}", tm_off:"ليس من هذا الفريق", tm_n_off:"ليسوا من هذا الفريق: {n}", tm_left:"ترك العمل", tm_n_left:"تركوا العمل: {n} – يلزم البديل",
   tm_hint_eq:"يرى كل رئيس مراجعة فريقه وعملاءه فقط، ويختار من فريقه فقط. ويمكن للمديرين الاطلاع فقط على فرق العملاء المسؤولين عنهم. لا يمكن إضافة شخص من فريق آخر إلى عميل إلا بواسطة الشركاء أصحاب الحصص. لنقل أفراد إلى رئيس مراجعة آخر، حددهم أو حدد الفريق كله. ويمكن لمسؤول الموارد البشرية القيام بذلك أيضًا، وإضافة الأفراد وتعديل بياناتهم في أي فريق.",
-  tm_hint_head:"حدّث قائمة فريقك (ويمكن للموارد البشرية أيضًا إضافة الأفراد وتعديل بياناتهم)، ثم حدد فريقًا لكل عميل موزّع عليك. ترى فريقك وعملاءك فقط. لنقل شخص من فريقك أو إليه، تواصل مع الموارد البشرية.",
+  tm_hint_head:"حدّث قائمة فريقك (ويمكن للموارد البشرية أيضًا إضافة الأفراد وتعديل بياناتهم)، ثم حدد فريقًا لكل عميل موزّع عليك واختر المسؤول عنه. ترى فريقك وعملاءك فقط. لنقل شخص من فريقك أو إليه، تواصل مع الموارد البشرية.",
   tm_hint_mgr:"بالأسفل فرق العملاء المسؤول عنهم. يختار رؤساء المراجعة هذه الفرق.", tm_clients_view:"فرق عملائك", tm_no_clients_mgr:"لست مسؤولًا عن أي عميل مراجعة بعد.",
   th_hr:"صلاحية الموارد البشرية", hr_tip:"يمكنه إضافة أفراد المراجعة وتعديل بياناتهم ونقلهم بين الفرق بالإضافة إلى صلاحيته الأساسية", hr_in_role:"متضمنة بالفعل في هذه الصلاحية", hr_not_head:"لا يمكن منح صلاحية الموارد البشرية لرئيس مراجعة",
   hr_perm_hint:"يمكن منح صلاحية الموارد البشرية بطريقتين: اختيار صلاحية «مسؤول الموارد البشرية»، فيرى صفحة فريق المراجعة فقط بدون عملاء، أو تحديد مربع «صلاحية الموارد البشرية»، فيحتفظ بصلاحيته الأساسية ويمكنه أيضًا إضافة الأفراد وتعديل بياناتهم ونقلهم بين الفرق.",
@@ -1528,7 +1528,7 @@ const I18N={
   mt_hint:"يمكن أن يكون كل شخص في فريق فرعي واحد فقط. إذا حددت شخصًا موجودًا في فريق فرعي آخر، فسينتقل إلى هذا الفريق عند الحفظ.", mt_in:"في {n}", mt_lead:"قائد الفريق", mt_lead_opt:"قائد الفريق (اختياري)", mt_no_lead:"بدون قائد",
   mt_empty:"لا يوجد أحد في هذا الفريق الفرعي بعد.", mt_pick_first:"اختر فريقًا لعرض أفراده.", mt_dup:"يوجد بالفعل فريق فرعي بهذا الاسم لدى رئيس المراجعة.", mt_del:"حذف الفريق الفرعي",
   mt_confirm_del:"حذف الفريق الفرعي «{n}»؟ سيبقى أعضاؤه في فريق {h}، ولن تتغير فرق العملاء.", mt_move_note:"سيتم إخراج أي شخص موجود في فريق فرعي منه.",
-  mt_tip:"يمكنك أيضًا تقسيم الفريق إلى فرق فرعية. يستطيع رئيس المراجعة رؤيتها دون تعديلها. ولا تغيّر الفرق الفرعية فرق العملاء أو من يمكنه فتح ملفات العملاء.", mt_tip_head:"تُعِد الموارد البشرية والشركاء أصحاب الحصص الفرق الفرعية في فريقك.",
+  mt_tip:"يمكنك أيضًا تقسيم الفريق إلى فرق فرعية (ويمكن لرئيس المراجعة ذلك أيضًا لفريقه). ولا تغيّر الفرق الفرعية فرق العملاء أو من يمكنه فتح ملفات العملاء.", mt_tip_head:"يمكنك تقسيم فريقك إلى فرق فرعية بزر «+ فريق فرعي» (ويمكن ذلك أيضًا للموارد البشرية والشركاء أصحاب الحصص). ولا تغيّر الفرق الفرعية فرق العملاء أو من يمكنه فتح ملفات العملاء.",
   mt_tick_all:"تحديد الكل", mt_untick_all:"إلغاء تحديد الكل", mt_tick_tip:"يحدّد كل أفراد هذا الفريق الفرعي أو يلغي تحديدهم، باستثناء من ترك العمل. لا يُحفظ شيء حتى تضغط «حفظ».",
   tab_counts:"جرد المخزون", tab_plan:"خطة المراجعة", cal_load_err:"تعذّر تحميل التقويمات: ",
   cal_hint_eq:"يمكنك الاطلاع على تقويم كل رئيس مراجعة وتعديله. اختر رئيس مراجعة لعرض تقويمه فقط. تعرض «التغييرات» من غيّر ماذا.",
@@ -2169,6 +2169,7 @@ function feeCell(){return `<td class="num money hint" title="${esc(t('fee_head_h
 function engCcy(e){if(e.currency)return e.currency;const c=clientById(e.client_id);return (c&&c.contract_currency)||'EGP'}   // empty = the client's currency
 function toEGP(e){return feeOf(e)*rateFor(engCcy(e));}
 function clientById(id){return data.clients.find(c=>c.id===id)||(data.formerClients||[]).find(c=>c.id===id)}
+function isOpenEng(e){return (e.status||'Open')==='Open'}   // fees on the Clients page count open engagements only (10 Dec 2026)
 function engForClient(id){const l=data.engagements.filter(e=>e.client_id===id);return l.length?l:(data.formerEngagements||[]).filter(e=>e.client_id===id)}
 function allEngs(){return data.engagements.concat(data.formerEngagements||[])}
 function searchTerm(){return $('search').value.trim().toLowerCase()}
@@ -2579,7 +2580,7 @@ function renderStats(){
       <div class="card"><div class="lbl">${t('engagements')}</div><div class="val">${data.engagements.length}</div><div class="sub">${t('total_word')}</div></div>`;
     return;
   }
-  const totals={}; data.engagements.forEach(e=>{totals[e.client_id]=(totals[e.client_id]||0)+toEGP(e);});
+  const totals={}; data.engagements.forEach(e=>{if(isOpenEng(e))totals[e.client_id]=(totals[e.client_id]||0)+toEGP(e);});
   const total=Object.values(totals).reduce((s,v)=>s+v,0);
   let topId=null,topV=-1; Object.entries(totals).forEach(([k,v])=>{if(v>topV){topV=v;topId=k;}});
   const top=clientById(topId);
@@ -2592,7 +2593,7 @@ function renderStats(){
 
 function setRankMode(m){rankMode=m;renderClients();}
 function toggleRankGroup(id){rankOpen.has(id)?rankOpen.delete(id):rankOpen.add(id);renderClients();}
-function clientRankRow(c){const eng=engForClient(c.id);return {c,total:eng.reduce((s,e)=>s+toEGP(e),0),count:eng.length,services:[...new Set(eng.map(e=>e.service_line).filter(Boolean))]};}
+function clientRankRow(c){const eng=engForClient(c.id);return {c,total:eng.filter(isOpenEng).reduce((s,e)=>s+toEGP(e),0),count:eng.length,services:[...new Set(eng.map(e=>e.service_line).filter(Boolean))]};}
 function renderClients(){
   const el=$('clientsTable'); const fin=can('seeFinancials');
   const clients=filteredClients();
@@ -3228,7 +3229,7 @@ function renderClient(){
    </div></div>
    <div class="panel cstrip"><div class="facts">
        <div class="f"><span class="l">#${c.client_code}</span>${esc(c.name)}</div>
-       ${fact(t('dist_partner'),esc(personName(c.partner_person)||t('not_assigned')))}${fact(t('dist_incharge'),esc(personName(c.incharge_person)||t('not_assigned')))}
+       ${fact(t('dist_partner'),esc(personName(c.partner_person)||t('not_assigned')))}${fact(t('dist_incharge'),esc(personName(c.incharge_person)||t('not_assigned'))+(state.role!=='partner'&&canInCharge(c)&&teamOn()&&canStaff(c)?` <button class="morebtn" title="${esc(t('ic_change'))}" aria-label="${esc(t('ic_change'))}" onclick="openTeam('${c.id}')">✎</button>`:''))}
        ${can('seePortfolioDash')?fact(t('th_risk'),riskBadge(c)):''}${can('seeTiers')&&!c.former?fact(t('th_tier'),clientTierCell(c)):''}
        ${fact(t('th_ye'),esc(yeLabel(c.year_end_month)||'—'))}${c.first_audit_year?fact(t('th_first_audit'),`<span class="badge fa">${esc(firstAuditLabel(c))}</span>`):''}</div>
      <div class="csecs">${[['overview',t('cs_overview')],['engagements',`${t('cs_eng')} (${eng.length})`],['kyc',t('cs_kyc')],['letters',`${t('cs_letters')} (${eng.filter(e=>e.letter_signed).length}/${eng.length})`]].map(x=>`<button class="${clientSec===x[0]?'active':''}" onclick="setClientSec('${x[0]}')">${x[1]}</button>`).join('')}</div></div>
@@ -4422,11 +4423,23 @@ function teamUser(){return state.role==='partner'||isHr()||(state.role!=='none'&
 function teamOn(){return !!data.teamReady&&teamUser()}
 function teamTab(){return teamUser()&&(!!data.teamReady||!!data.teamErr)}
 function canStaff(c){return state.role==='partner'||(state.role!=='none'&&myPeople().some(p=>p.audit_signer&&c.partner_person===p.id))}   // set its team
+function canInCharge(c){return !!c&&!!data.teamReady&&(state.role==='partner'||isMyHead(c.partner_person))}   // who is in charge of this client: equity partners, and its audit head (10 Dec 2026)
+function inChargeOptions(c,cur){   // a head: themselves, or a manager or director on their own staff list (the database checks the same)
+  const none=`<option value="">${t('dist_none')}</option>`;
+  if(state.role==='partner')return personOptions('incharge',cur,none);
+  const own=(data.persons||[]).filter(p=>p.id===c.partner_person||(p.active&&!p.audit_signer&&(p.title==='Manager'||p.title==='Director')
+    &&(data.auditStaff||[]).some(m=>m.active&&m.head_person===c.partner_person&&(m.full_name||'').toLowerCase()===(p.full_name||'').toLowerCase())))
+    .sort((a,b)=>(a.id===c.partner_person)-(b.id===c.partner_person)||(a.full_name||'').localeCompare(b.full_name||''));
+  const lbl=p=>esc(p.full_name)+' — '+esc(t('title_'+(p.title||'Manager').toLowerCase()));
+  return none+(cur&&!own.some(p=>p.id===cur)?`<option value="${cur}">${esc(personName(cur)||'—')} — ${t('ic_other')}</option>`:'')
+    +own.map(p=>`<option value="${p.id}">${lbl(p)}</option>`).join('');
+}
 function canSeeTeam(c){return canStaff(c)||(isMgr()&&myPeople().some(p=>p.title==='Manager'&&c.incharge_person===p.id))}   // managers look only
 function canEditHead(pid){return state.role==='partner'||isHr()||isMyHead(pid)}   // add or edit staff in this head's team: the head, HR and equity partners
 function canMoveStaff(){return state.role==='partner'||isHr()}            // move people between heads
 function seesHead(pid){return canMoveStaff()||isMyHead(pid)}              // whose staff list I see: every head for equity partners and HR, my own for a head
-function canGroup(){return !!data.miniReady&&canMoveStaff()}              // create and change mini teams, and add managers (audit heads only see their own mini teams)
+function canGroup(){return !!data.miniReady&&canMoveStaff()}              // mini teams in every team, and adding managers: equity partners and HR
+function canMini(hid){return !!data.miniReady&&(canMoveStaff()||isMyHead(hid))}   // this head's mini teams: also the head (10 Dec 2026)
 function miniById(id){return (data.miniTeams||[]).find(x=>x.id===id)}
 function miniOf(hid){return (data.miniTeams||[]).filter(x=>x.head_person===hid).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}))}
 // one head's staff, split into their mini teams (leader first), then everyone else. No mini teams: one plain list.
@@ -4544,10 +4557,10 @@ function renderTeam(){
           <div class="ld">${nClients(n)}<span class="ldbar"><i style="width:${Math.min(100,Math.round(n/max*100))}%"></i></span></div>${canEditHead(m.head_person)?`<button class="morebtn" aria-label="${esc(t('edit')+': '+m.full_name)}" title="${esc(t('edit'))}" onclick="openStaff('${m.id}')">✎</button>`:''}</div>`;};
     const miniHd=p=>{const n=p.staff.filter(m=>m.active).length;
       if(!p.mini)return p.staff.length?`<div class="mthd"><span>${t('mt_none')} <span class="hint">(${n})</span></span></div>`:'';
-      return `<div class="mthd"><span>${esc(p.mini.name)} <span class="hint">(${n})</span></span>${canGroup()?`<button class="morebtn" aria-label="${esc(t('mt_edit')+': '+p.mini.name)}" title="${esc(t('mt_edit'))}" onclick="openMini('${p.mini.id}')">✎</button>`:''}</div>${
+      return `<div class="mthd"><span>${esc(p.mini.name)} <span class="hint">(${n})</span></span>${canMini(p.mini.head_person)?`<button class="morebtn" aria-label="${esc(t('mt_edit')+': '+p.mini.name)}" title="${esc(t('mt_edit'))}" onclick="openMini('${p.mini.id}')">✎</button>`:''}</div>${
         p.staff.length?'':`<div class="hint" style="padding:8px 16px">${t('mt_empty')}</div>`}`;};
     return `<div class="panel"><h3>${mover&&act.length?`<input type="checkbox" id="mvt_${g.id}" aria-label="${esc(t('tm_mv_team',{n:g.title}))}" title="${esc(t('tm_mv_team',{n:g.title}))}" ${act.every(m=>moveSel.has(m.id))?'checked':''} onchange="moveTickTeam('${g.id}',this.checked)">`:''}<span>${esc(g.title)} <span class="hint">(${g.staff.filter(m=>m.active).length})</span>${eq&&g.person&&!g.person.user_id?`<div class="hint" style="font-weight:400">${t('tm_no_login')}</div>`:''}</span>${
-      g.person&&canEditHead(g.id)?`<button onclick="openStaff(null,'${g.id}')">${t('tm_add')}</button>`:''}</h3>${g.person&&canGroup()?`<div class="mtnew"><button onclick="openMini(null,'${g.id}')">${t('mt_add')}</button></div>`:''}${
+      g.person&&canEditHead(g.id)?`<button onclick="openStaff(null,'${g.id}')">${t('tm_add')}</button>`:''}</h3>${g.person&&canMini(g.id)?`<div class="mtnew"><button onclick="openMini(null,'${g.id}')">${t('mt_add')}</button></div>`:''}${
       parts.map(p=>(parts.length>1?miniHd(p):'')+p.staff.map(m=>row(m,!!p.mini&&p.mini.lead_staff===m.id)).join('')).join('')||`<div class="hint" style="padding:12px 16px">${t('tm_no_staff')}</div>`}</div>`;}).join('');
   const bar=mover&&moveSel.size?`<div class="panel movebar"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px">
       <b>${t('n_selected',{n:moveSel.size})}</b> <select aria-label="${esc(t('tm_mv_to'))}" onchange="moveTo=this.value"><option value="">${t('tm_mv_to')}</option>${auditSigners().map(p=>`<option value="${p.id}"${moveTo===p.id?' selected':''}>${esc(t('tm_of',{n:p.full_name}))}</option>`).join('')}</select>
@@ -4575,7 +4588,7 @@ function renderTeam(){
       <td><span class="code">#${c.client_code}</span> <span class="linkname" onclick="openClient('${c.id}')">${esc(c.name)}</span>${groupChip(groupOf(c))}${firstAuditBadge(c)}${distLine(c)||`<div class="sub2">${t('not_assigned')}</div>`}</td>
       <td>${teamMembers(c.id).map(m=>`<span class="chip${m.active?'':' gone'}" title="${esc(gradeLabel(m.grade))}">${esc(m.full_name)}${m.active?offTeam(m,c)?' · '+t('tm_off'):'':' · '+t('tm_left')}</span>`).join('')||'<span class="hint">—</span>'}</td>
       <td>${canStaff(c)?teamBtn(c):''}</td></tr>`).join('');
-  const hint=(eq?['tm_hint_eq']:head?['tm_hint_head']:[hr?'tm_hint_hr':'',mgr?'tm_hint_mgr':'']).concat(canGroup()?'mt_tip':head&&(data.miniTeams||[]).length?'mt_tip_head':'').filter(Boolean);
+  const hint=(eq?['tm_hint_eq']:head?['tm_hint_head']:[hr?'tm_hint_hr':'',mgr?'tm_hint_mgr':'']).concat(canGroup()?'mt_tip':head?'mt_tip_head':'').filter(Boolean);
   el.innerHTML=`
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
       <span class="hint" style="flex:1 1 320px">${hint.map(k=>t(k)).join(' ')}</span>
@@ -4600,7 +4613,7 @@ async function copyTeams(){
 let tmEdit=null;
 function openTeam(cid){
   const c=clientById(cid); if(!c||!teamOn()||!canStaff(c))return;
-  tmEdit={cid,year:teamYear,orig:new Set(teamIds(cid)),sel:new Set(teamIds(cid))};
+  tmEdit={cid,year:teamYear,orig:new Set(teamIds(cid)),sel:new Set(teamIds(cid)),inch:c.incharge_person||''};
   renderTeamPicker(); $('ovTeam').classList.add('show');
 }
 function renderTeamPicker(){
@@ -4608,14 +4621,17 @@ function renderTeamPicker(){
   const prev=teamMembers(c.id,e.year-1).filter(m=>carries(m,c)&&!e.sel.has(m.id));
   $('tmTitle').textContent=t('tm_title',{c:c.client_code,n:c.name});
   $('tmTop').innerHTML=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="hint">${t('tm_year')} <b>${e.year}</b> · ${esc(c.partner_person?t('dist_partner')+': '+personName(c.partner_person):t('not_assigned'))}</span>
-    ${prev.length?`<button style="margin-inline-start:auto;padding:5px 10px;font-size:12px" onclick="tickLastTeam()">${t('tm_tick_prev',{y:e.year-1,n:prev.length})}</button>`:''}</div>`;
+    ${prev.length?`<button style="margin-inline-start:auto;padding:5px 10px;font-size:12px" onclick="tickLastTeam()">${t('tm_tick_prev',{y:e.year-1,n:prev.length})}</button>`:''}</div>`
+    +(canInCharge(c)?`<div class="tminch" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><label for="tmInch" style="font-weight:600;font-size:13px">${t('ic_label')}</label>
+      <select id="tmInch" style="width:auto;max-width:100%" onchange="tmEdit.inch=this.value">${inChargeOptions(c,c.incharge_person||'')}</select><span class="hint">${t(state.role==='partner'?'ic_hint_eq':'ic_hint_head')}</span></div>`:'');
   const html=pickGroups(c).map(g=>{
     const list=g.staff.filter(m=>m.active||e.orig.has(m.id)); if(!list.length)return '';   // someone who left shows only if they are on this team
     const parts=miniSplit(g,list).filter(p=>p.staff.length), subs=parts.some(p=>p.mini);
     return `<div><div class="pkhd">${esc(g.title)}${g.note?`<div class="hint" style="font-weight:400">${esc(g.note)}</div>`:''}</div>${parts.map(p=>(subs?`<div class="pksub"><span>${p.mini?esc(p.mini.name):t('mt_none')}</span>${p.mini&&p.staff.some(m=>m.active)?`<button type="button" data-all="${p.mini.id}" title="${esc(t('mt_tick_tip'))}" onclick="tickAll('${p.mini.id}')"></button>`:''}</div>`:'')+p.staff.map(m=>`<label class="pk"><input type="checkbox" ${p.mini&&m.active?`data-mini="${p.mini.id}" value="${m.id}" `:''}${e.sel.has(m.id)?'checked':''} onchange="tickStaff('${m.id}',this.checked)"><span>${esc(m.full_name)}<span class="sub2" style="display:block;margin:0">${esc(gradeLabel(m.grade))}${p.mini&&p.mini.lead_staff===m.id?' · '+t('mt_lead'):''}</span></span>${
       m.active&&offTeam(m,c)&&!g.note?`<span class="chip bw">${t('tm_off')}</span>`:''}${m.active?'':`<span class="chip gone">${t('tm_left')}</span>`}${seesHead(m.head_person)?`<span class="ld">${nClients(staffLoad(m.id))}</span>`:''}</label>`).join('')).join('')}</div>`;}).join('');
   $('tmGrid').innerHTML=html||`<div class="hint">${t('tm_empty_list')}</div>`;
-  $('tmSave').disabled=!html; tickCount();
+  if($('tmInch'))$('tmInch').value=e.inch;
+  $('tmSave').disabled=!html&&!canInCharge(c); tickCount();
 }
 // equity partners can pick from every team; everyone else only from the client's own team, plus people already on this client's
 // team from elsewhere (they can be taken off, but not added back)
@@ -4641,12 +4657,21 @@ function tickLastTeam(){const c=clientById(tmEdit.cid);teamMembers(c.id,tmEdit.y
 async function saveTeam(){
   const e=tmEdit; if(!e)return;
   const add=[...e.sel].filter(x=>!e.orig.has(x)), rem=[...e.orig].filter(x=>!e.sel.has(x));   // only what changed
-  if(!add.length&&!rem.length){closeModal('ovTeam');return}
+  const c=clientById(e.cid), icCh=!!c&&canInCharge(c)&&e.inch!==(c.incharge_person||'');   // who is in charge: only if it was changed
+  if(!add.length&&!rem.length&&!icCh){closeModal('ovTeam');return}
+  if($('tmSave').disabled)return;
   $('tmSave').disabled=true;
-  const {error}=await sb.rpc('save_audit_team',{cid:e.cid,yr:e.year,add_ids:add,remove_ids:rem});
+  if(icCh){
+    const {error}=await sb.rpc('set_client_incharge',{cid:e.cid,person:e.inch||null});
+    if(error){$('tmSave').disabled=false;alert(t('a_could_not_save')+error.message);return}
+    c.incharge_person=e.inch||null;
+  }
+  if(add.length||rem.length){
+    const {error}=await sb.rpc('save_audit_team',{cid:e.cid,yr:e.year,add_ids:add,remove_ids:rem});
+    if(error){$('tmSave').disabled=false;alert(t('a_could_not_save')+error.message);if(icCh){renderAll();rerenderDetail();}return}
+  }
   $('tmSave').disabled=false;
-  if(error){alert(t('a_could_not_save')+error.message);return}
-  closeModal('ovTeam'); await reloadTeams();
+  closeModal('ovTeam'); await reloadTeams(); if(icCh){renderAll();rerenderDetail();}
 }
 /* add or edit one staff member */
 let stEdit=null;
@@ -4665,7 +4690,7 @@ function openStaff(id,headId){
 }
 function savedMini(m,h){return m&&m.head_person===h&&miniOf(h).some(x=>x.id===m.mini_team)?m.mini_team:''}   // '' = none in that head's team
 function staffMinis(){   // the mini teams of the head chosen in this window
-  const m=stEdit?staffById(stEdit):null, h=$('stHead').value, l=canGroup()?miniOf(h):[];
+  const m=stEdit?staffById(stEdit):null, h=$('stHead').value, l=canMini(h)?miniOf(h):[];
   $('stMiniF').classList.toggle('hidden',!l.length);
   $('stMini').innerHTML=`<option value="">${t('mt_none')}</option>`+l.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
   $('stMini').value=savedMini(m,h);
@@ -4685,7 +4710,7 @@ async function saveStaff(){
   const dup=(data.auditStaff||[]).find(x=>x.id!==stEdit&&x.full_name.toLowerCase()===name.toLowerCase()&&(canMoveStaff()||x.head_person===head));
   if(dup&&!confirm(t('tm_dup',{n:dup.full_name,h:personName(dup.head_person)||t('tm_nohead'),s:dup.active?'':' ('+t('tm_left')+')'})))return;
   const row={full_name:name,grade,head_person:head}, mini=$('stMini').value;
-  if(canGroup()&&mini!==savedMini(m,head))row.mini_team=mini||null;   // only if it was changed; a new head takes them out of the old one
+  if(canMini(head)&&mini!==savedMini(m,head))row.mini_team=mini||null;   // only if it was changed; a new head takes them out of the old one
   await writeStaff(m?sb.from('audit_staff').update(row).eq('id',m.id).select('id'):sb.from('audit_staff').insert(row).select('id'));
 }
 async function toggleStaffLeft(){
@@ -4695,14 +4720,14 @@ async function toggleStaffLeft(){
   await writeStaff(sb.from('audit_staff').update({active:!m.active}).eq('id',m.id).select('id'));
 }
 
-/* mini teams: groups inside one audit head's team. Equity partners and HR change them; heads only see their own. */
+/* mini teams: groups inside one audit head's team. Equity partners and HR change them in every team, an audit head in their own. */
 let mnEdit=null;
 function openMini(id,headId){
-  const x=id?miniById(id):null; if(!canGroup()||(id&&!x))return;
+  const x=id?miniById(id):null; if((id&&!x)||!canMini(x?x.head_person:headId||''))return;
   const now=x?(data.auditStaff||[]).filter(m=>m.active&&m.mini_team===x.id).map(m=>m.id):[];
   mnEdit={id:x?x.id:'',head:x?x.head_person:headId||'',orig:new Set(now),sel:new Set(now),lead:(x&&x.lead_staff)||''};
   $('mnTitle').textContent=t(x?'mt_edit':'mt_new'); $('mnName').value=x?x.name:'';
-  $('mnHead').innerHTML=`<option value="">${t('tm_pick_head')}</option>`+auditSigners().map(p=>`<option value="${p.id}">${esc(p.full_name)}</option>`).join('');
+  $('mnHead').innerHTML=`<option value="">${t('tm_pick_head')}</option>`+auditSigners().filter(p=>canMini(p.id)).map(p=>`<option value="${p.id}">${esc(p.full_name)}</option>`).join('');
   $('mnHead').value=mnEdit.head; $('mnHead').disabled=!!x; $('mnDel').classList.toggle('hidden',!x); $('mnSave').disabled=$('mnDel').disabled=false;
   renderMini(); $('ovMini').classList.add('show'); $('mnName').focus();
 }
